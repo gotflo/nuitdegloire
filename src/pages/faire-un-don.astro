@@ -1,0 +1,131 @@
+---
+import Page from '../layouts/Page.astro';
+import Lampe from '../components/Lampe.astro';
+import { event } from '../data/event.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+
+// Même fonctionnement que la page « Faire un don » de vasesdhonneurchicoutimi.org :
+// mêmes montants, mêmes désignations, même compte PayPal de l'église.
+const montants = [5, 10, 20, 50, 100, 500];
+const parDefaut = 100;
+const designations = [
+  { group: 'Nuit de Gloire', items: ['Offrande de la Nuit de Gloire'] },
+  { group: 'Offrandes et dîmes', items: ['Offrandes', 'Dîmes', 'Prémices', 'Partenaires'] },
+  { group: 'Projets', items: ['Terrain', 'Construction'] },
+  { group: 'Adoration et mission', items: ["Autel d'adoration", 'Champs missionnaires'] },
+];
+---
+<Page
+  title="Donner en ligne | Nuit de Gloire 26-27, Église Vases d'Honneur Chicoutimi"
+  description="Soutiens la Nuit de Gloire et la mission de l'Église Vases d'Honneur Chicoutimi : don en ligne sécurisé par PayPal, carte de crédit acceptée sans compte PayPal. Montants en dollars canadiens."
+  active="don"
+  jsonLd={breadcrumbJsonLd([{ name: 'Donner', path: '/faire-un-don' }])}
+>
+  <header class="tete-page nuit lueur don-tete">
+    <div class="cadre don-tete-grille">
+      <div>
+        <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Donner</span></nav>
+        <p class="repere">Donner</p>
+        <h1>De l'huile pour les lampes.</h1>
+        <p class="chapo">Chaque don aide à préparer la Nuit de Gloire et à faire vivre l'église toute l'année : l'accueil, la louange, la mission, et le terrain de notre future maison.</p>
+        <blockquote class="verset-don">
+          <p>« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. »</p>
+          <cite>2 Corinthiens 9:7</cite>
+        </blockquote>
+      </div>
+      <div class="don-lampe" aria-hidden="true"><Lampe id="lampe-don" /></div>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-label="Formulaire de don">
+    <div class="cadre don-grille">
+      <form class="don-carte" id="donate-form" novalidate>
+        <fieldset class="don-montants">
+          <legend class="don-legende">Le montant <span>(en dollars canadiens)</span></legend>
+          <div class="don-choix" role="group" aria-label="Montant du don">
+            {montants.map((m) => (
+              <button type="button" class={`donate-amount ${m === parDefaut ? 'active' : ''}`} data-amount={m} aria-pressed={m === parDefaut ? 'true' : 'false'}>{m} $</button>
+            ))}
+          </div>
+          <div class="don-libre">
+            <label for="donate-custom-input">Ou un autre montant</label>
+            <div class="don-libre-champ">
+              <input type="number" min="1" step="1" inputmode="numeric" id="donate-custom-input" placeholder="Ex. : 75" />
+              <span aria-hidden="true">$</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="champ">
+          <label for="donate-designation">Pour</label>
+          <select id="donate-designation" name="designation">
+            {designations.map((g) => (
+              <optgroup label={g.group}>
+                {g.items.map((it) => <option value={it}>{it}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <label class="coche"><input type="checkbox" id="donate-comment-toggle" /> <span>Ajouter un mot pour l'équipe</span></label>
+        <textarea id="donate-comment-text" rows="3" hidden placeholder="Ton message (facultatif)" aria-label="Ton message pour l'équipe" maxlength="100"></textarea>
+
+        <button type="submit" class="btn donate-submit">Continuer</button>
+        <div id="paypal-button-container" hidden></div>
+
+        <p class="don-sur">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7.5a4 4 0 0 1 8 0V11" /></svg>
+          Paiement sécurisé par PayPal. Carte de crédit acceptée, sans compte PayPal. PayPal t'envoie un reçu par courriel.
+        </p>
+        <div class="avis" id="donate-notice" hidden role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="don-autres pile">
+        <p class="repere">Autres façons de donner</p>
+        <p><strong>Pendant la soirée.</strong> Il y aura un temps d'offrande : tu pourras donner sur place.</p>
+        <p><strong>Une question sur un don ?</strong> Écris à <a href={`mailto:${event.email}`}>{event.email}</a> ou appelle le <a href={event.phoneHref}>{event.phone}</a>.</p>
+        <p class="discret petit">Les dons sont reçus par l'{event.host}, la même église que sur <a href={event.links.main}>vasesdhonneurchicoutimi.org</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { mountDon } from '../scripts/don.js';
+  mountDon({ clientId: import.meta.env.PUBLIC_PAYPAL_CLIENT_ID, currency: 'CAD', locale: 'fr_CA' });
+</script>
+
+<style>
+  .don-tete-grille { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 960px) { .don-tete-grille { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+  .don-lampe { max-width: 26rem; justify-self: end; width: 100%; }
+  @media (max-width: 959px) { .don-lampe { display: none; } }
+  .verset-don { margin: 2rem 0 0; padding-left: 1.3rem; border-left: 2px solid var(--terracotta); max-width: 34rem; }
+  .verset-don p { font-style: italic; font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .verset-don cite { font-style: normal; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--or); }
+
+  .don-grille { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  @media (min-width: 960px) { .don-grille { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); } }
+  .don-carte { display: grid; gap: 1.6rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: rgba(255, 252, 245, 0.7); border-radius: 4px 14px 6px 12px; box-shadow: 0 30px 60px -40px rgba(42, 24, 16, 0.8); }
+  .don-montants { border: 0; padding: 0; margin: 0; display: grid; gap: 1.2rem; }
+  .don-legende { font-family: var(--f-titre); font-size: 1.6rem; margin-bottom: 0.4rem; padding: 0; }
+  .don-legende span { font-family: var(--f-texte); font-size: 0.9rem; color: var(--encre-douce); }
+  .don-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .donate-amount {
+    min-height: 3.4rem; font: inherit; font-family: var(--f-titre); font-size: 1.45rem; color: var(--encre); cursor: pointer;
+    background: transparent; border: 1px solid rgba(42, 24, 16, 0.25); border-radius: var(--rayon);
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--doux);
+  }
+  .donate-amount:hover { border-color: var(--terracotta); transform: translateY(-1px); }
+  .donate-amount.active { background: var(--terracotta-fonce); border-color: var(--terracotta-fonce); color: #fff8ec; }
+  .don-libre { display: grid; gap: 0.4rem; }
+  .don-libre label { font-weight: 600; font-size: 0.98rem; }
+  .don-libre-champ { position: relative; }
+  .don-libre-champ span { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--encre-douce); }
+  .donate-submit { justify-content: center; }
+  #paypal-button-container { min-height: 3rem; }
+  .don-sur { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--encre-douce); margin: 0; }
+  .don-sur svg { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; }
+  .don-autres { font-size: 1.02rem; }
+  #donate-comment-text { margin-top: -0.6rem; }
+</style>

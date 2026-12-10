@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import Lampe from '../components/Lampe.astro';
+---
+<Page title="Page introuvable | Nuit de Gloire Chicoutimi" description="Cette page n'existe pas ou plus." noindex>
+  <section class="tete-page nuit lueur introuvable">
+    <div class="cadre">
+      <div class="introuvable-lampe" aria-hidden="true"><Lampe id="lampe-404" eteinte /></div>
+      <p class="repere">Erreur 404</p>
+      <h1>Cette page s'est éteinte.</h1>
+      <p class="chapo">Le lien est peut-être ancien, ou il manque une lettre. La soirée, elle, est toujours bien là.</p>
+      <div class="actions" style="margin-top: 2rem">
+        <a class="btn" href="/">Retour à l'accueil</a>
+        <a class="btn btn-trait" href="/infos-pratiques">Bon à savoir</a>
+      </div>
+    </div>
+  </section>
+</Page>
+<style>
+  .introuvable { min-height: 80svh; }
+  .introuvable-lampe { width: min(18rem, 60%); margin-bottom: 1rem; opacity: 0.85; }
+</style>

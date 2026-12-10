@@ -1,0 +1,22 @@
+# build
+dist/
+.astro/
+node_modules/
+
+# environnement (identifiant PayPal public, mais propre a chaque poste)
+.env
+.env.production
+
+# outils locaux, jamais en ligne
+docs/
+tests/
+
+# IDE / systeme
+.vscode/
+.idea/
+.DS_Store
+*.swp
+npm-debug.log*
+
+# fichiers de travail des scripts
+scripts/.identite-tmp/

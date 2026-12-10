@@ -1,0 +1,128 @@
+---
+import Page from '../layouts/Page.astro';
+import TraitMain from '../components/TraitMain.astro';
+import { event } from '../data/event.js';
+import { temoignages } from '../data/temoignages.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+---
+<Page
+  title="Témoignages | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Ce que Dieu a fait cette année : partage ton témoignage avec l'Église Vases d'Honneur Chicoutimi avant ou après la Nuit de Gloire du 31 décembre. Rien n'est publié sans ton accord."
+  active="temoignages"
+  jsonLd={breadcrumbJsonLd([{ name: 'Témoignages', path: '/temoignages' }])}
+>
+  <header class="tete-page nuit lueur">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Témoignages</span></nav>
+      <p class="repere">Témoignages</p>
+      <h1>Ce que Dieu a fait cette année, raconte-le.</h1>
+      <p class="chapo">Une guérison, une porte ouverte, un enfant revenu, une paix retrouvée. Ce que tu as vécu peut redonner courage à quelqu'un d'autre.</p>
+      <div class="actions" style="margin-top: 2rem">
+        <a class="btn" href="#raconter">Partager mon témoignage</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-labelledby="titre-voix">
+    <div class="cadre">
+      <p class="repere apparait">Les voix de Chicoutimi</p>
+      <h2 id="titre-voix" class="apparait" data-delai="1">Ils racontent.</h2>
+      <TraitMain />
+      {temoignages.length ? (
+        <div class="voix">
+          {temoignages.map((t, i) => (
+            <figure class="voix-carte apparait" data-delai={String(i % 3)}>
+              <blockquote><p>{t.texte}</p></blockquote>
+              <figcaption><span class="main">{t.prenom}</span>{t.ville ? `, ${t.ville}` : ''}{t.mois ? ` · ${t.mois}` : ''}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="vide apparait" data-delai="2">
+          <p class="vide-mot main">la page est encore blanche</p>
+          <p class="colonne">
+            Les premiers témoignages de notre assemblée seront publiés ici, toujours avec l'accord de la personne.
+            Nous n'inventons ni nom ni citation. Le tien sera peut-être le premier.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="bloc nuit-2" id="raconter" aria-labelledby="titre-raconter">
+    <div class="cadre grille-2 decale">
+      <div class="pile colle">
+        <p class="repere apparait">Raconter</p>
+        <h2 id="titre-raconter" class="apparait" data-delai="1">Écris-le simplement, comme tu le dirais.</h2>
+        <p class="apparait discret" data-delai="2">
+          Ton témoignage arrive directement à l'équipe de l'église. Rien n'est publié sans ton accord,
+          et tu peux demander qu'il soit retiré à tout moment.
+        </p>
+        <p class="apparait discret petit" data-delai="3">
+          Tu préfères en parler de vive voix ? Appelle-nous au <a href={event.phoneHref}>{event.phone}</a>.
+          <a href={event.links.privacy}>Confidentialité</a>
+        </p>
+      </div>
+
+      <form class="formulaire pile" data-temoignage action="/api/temoignage.php" method="post" novalidate>
+        <div class="champ">
+          <label for="t-prenom">Ton prénom</label>
+          <input id="t-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="80" required />
+          <p class="champ-erreur" data-erreur="prenom" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="t-ville">Ta ville ou ton assemblée <span class="discret">(facultatif)</span></label>
+          <input id="t-ville" name="ville" type="text" maxlength="80" />
+        </div>
+        <div class="champ">
+          <label for="t-texte">Ton témoignage</label>
+          <textarea id="t-texte" name="temoignage" rows="7" maxlength="4000" required placeholder="Ce qui s'est passé, et ce que Dieu a fait."></textarea>
+          <p class="aide"><span data-compteur>0</span> / 4000 caractères</p>
+          <p class="champ-erreur" data-erreur="temoignage" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="t-contact">Un courriel ou un téléphone pour te répondre <span class="discret">(facultatif)</span></label>
+          <input id="t-contact" name="contact" type="text" autocomplete="email" maxlength="120" />
+          <p class="champ-erreur" data-erreur="contact" hidden></p>
+        </div>
+        <label class="coche"><input type="checkbox" name="accord" value="oui" data-accord /> <span>J'accepte que mon témoignage soit publié sur ce site ou lu pendant la soirée.</span></label>
+        <label class="coche" data-anonyme-ligne hidden><input type="checkbox" name="anonyme" value="oui" /> <span>Sans mon prénom, s'il vous plaît.</span></label>
+        <div class="piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="ouvert" value="" data-ouvert />
+        <div class="actions">
+          <button class="btn btn-or" type="submit" data-envoyer>Envoyer mon témoignage</button>
+        </div>
+        <div class="avis" data-reponse hidden role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloc bloc-serre nuit" aria-label="En vidéo">
+    <div class="cadre video">
+      <p class="video-mot">Revoir nos cultes et nos messages</p>
+      <a class="btn btn-trait" href={event.links.youtube} target="_blank" rel="noopener">Notre chaîne YouTube</a>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { mountTemoignage } from '../scripts/temoignage.js';
+  mountTemoignage();
+</script>
+
+<style>
+  .colle { align-self: start; }
+  @media (min-width: 900px) { .colle { position: sticky; top: 7rem; } }
+  .vide { margin-top: 2.5rem; display: grid; gap: 1rem; max-width: 40rem; }
+  .vide-mot { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); transform: rotate(-2deg); transform-origin: left; }
+  .voix { margin-top: 2.5rem; columns: 20rem 3; column-gap: 2rem; }
+  .voix-carte { break-inside: avoid; margin: 0 0 2rem; padding: 1.6rem; background: rgba(255, 252, 245, 0.6); border-radius: var(--rayon); box-shadow: 0 18px 30px -24px rgba(42, 24, 16, 0.6); }
+  .voix-carte:nth-child(odd) { transform: rotate(-0.6deg); }
+  .voix-carte:nth-child(even) { transform: rotate(0.5deg); }
+  .voix-carte blockquote { margin: 0; font-style: italic; font-size: 1.1rem; }
+  .voix-carte figcaption { margin-top: 1rem; font-size: 0.9rem; color: var(--encre-douce); }
+  .voix-carte figcaption .main { font-size: 1.6rem; margin-right: 0.2rem; }
+  .formulaire .btn { min-width: 14rem; justify-content: center; }
+  .video { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+  .video-mot { font-family: var(--f-titre); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.3rem); margin: 0; }
+</style>

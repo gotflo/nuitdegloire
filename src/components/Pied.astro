@@ -1,0 +1,79 @@
+---
+import { event } from '../data/event.js';
+import { page } from '../data/pages.js';
+const annee = 2026;
+---
+<footer class="pied nuit-2">
+  <div class="cadre">
+    <div class="pied-haut">
+      <p class="pied-mot">On garde une place<br />pour toi. <span class="main">et pour la personne que tu amènes</span></p>
+      <div class="actions">
+        <a class="btn" href="/infos-pratiques">Préparer ma venue</a>
+        <a class="btn btn-trait" href={event.links.ics} download>Ajouter à mon agenda</a>
+      </div>
+    </div>
+
+    <div class="pied-grille">
+      <div>
+        <p class="repere">Où</p>
+        <p>{event.place.name}<br />{event.place.street}<br />{event.place.locality} (Saguenay), {event.place.region} {event.place.postalCode}</p>
+        <p><a href={page('venir').href}>Voir l'itinéraire</a></p>
+      </div>
+      <div>
+        <p class="repere">Quand</p>
+        <p>{event.dateLabel}<br />{event.doorsLabel}<br />{event.entry}</p>
+      </div>
+      <div>
+        <p class="repere">Une question</p>
+        <p><a href={event.phoneHref}>{event.phone}</a><br /><a href={`mailto:${event.email}`}>{event.email}</a></p>
+      </div>
+      <div>
+        <p class="repere">Nous suivre</p>
+        <ul class="pied-liens">
+          <li><a href={event.links.facebook} rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href={event.links.instagram} rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href={event.links.youtube} rel="noopener" target="_blank">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied-eglise">
+      <a class="pied-vh" href={event.links.main} aria-label={`${event.host}, le site de l'église`}>
+        <img src="/img/vh-or.png" width="229" height="198" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="pied-eglise-nom"><a href={event.links.main}>{event.host}</a></p>
+        <p class="pied-eglise-assemblee">{event.hostAlt} · {event.pastorRole} : {event.pastor.replace('Pasteur ', '')}</p>
+        <p class="pied-devise main">« {event.tagline} »</p>
+      </div>
+    </div>
+
+    <div class="pied-bas">
+      <p>La Nuit de Gloire est la Traversée 26-27 des Églises Vases d'Honneur, vécue à Chicoutimi, rue Racine.</p>
+      <p><a href={event.links.privacy}>Confidentialité</a> · © {annee} {event.host} · {event.hostAlt}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied { padding: clamp(4rem, 9vw, 7rem) var(--bord) calc(2rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(230, 207, 163, 0.08); }
+  .pied-haut { display: grid; gap: 2rem; align-items: end; padding-bottom: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid rgba(230, 207, 163, 0.12); }
+  @media (min-width: 900px) { .pied-haut { grid-template-columns: 1fr auto; } }
+  .pied-mot { font-family: var(--f-titre); font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.2rem); line-height: 1; margin: 0; }
+  .pied-mot .main { display: block; font-size: 0.42em; margin-top: 0.9rem; transform: rotate(-2deg); transform-origin: left; }
+  .pied-grille { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); padding-block: clamp(2.5rem, 5vw, 3.5rem); font-size: 1rem; }
+  .pied-grille .repere { margin-bottom: 0.6rem; }
+  .pied-liens { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .pied-eglise { display: flex; align-items: center; gap: 1.4rem; padding-bottom: clamp(2rem, 4vw, 2.8rem); }
+  .pied-eglise p { margin: 0; }
+  .pied-vh { flex: none; display: block; padding-right: 1.4rem; border-right: 1px solid rgba(230, 207, 163, 0.16); }
+  .pied-vh img { display: block; width: auto; height: clamp(3.6rem, 3rem + 2vw, 4.6rem); filter: drop-shadow(0 0 14px rgba(242, 207, 99, 0.22)); }
+  .pied-eglise-nom { font-family: var(--f-titre); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); line-height: 1.1; }
+  .pied-eglise-nom a { text-decoration: none; }
+  .pied-eglise-nom a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .pied-eglise-assemblee { font-size: 0.95rem; color: color-mix(in srgb, var(--champagne) 75%, transparent); margin-top: 0.3rem !important; }
+  .pied-devise { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); color: var(--or); margin-top: 0.5rem !important; transform: rotate(-1.5deg); transform-origin: left; }
+  @media (max-width: 520px) { .pied-eglise { align-items: flex-start; gap: 1rem; } .pied-vh { padding-right: 1rem; } }
+  .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; font-size: 0.88rem; color: color-mix(in srgb, var(--champagne) 66%, transparent); border-top: 1px solid rgba(230, 207, 163, 0.12); padding-top: 1.6rem; }
+  .pied-bas p { margin: 0; }
+</style>

@@ -1,0 +1,43 @@
+---
+// Compte à rebours écrit comme une phrase. Les valeurs de départ sont calculées au build,
+// puis mises à jour chaque seconde dans le navigateur.
+import { event } from '../data/event.js';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const diff = Math.max(0, Date.parse(event.start) - Date.now());
+const s = Math.floor(diff / 1000);
+const nuits = Math.floor(s / 86400);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<p class={`compte only-avant ${cls}`} data-countdown>
+  <span class="compte-mot">Encore</span>
+  <span class="compte-nb" data-unit="nuits">{nuits}</span>
+  <span class="compte-unite"><span data-label="nuits">{nuits > 1 ? 'nuits' : 'nuit'}</span>,</span>
+  <span class="compte-nb" data-unit="heures">{pad(Math.floor((s % 86400) / 3600))}</span><span class="compte-unite">h</span>
+  <span class="compte-nb" data-unit="minutes">{pad(Math.floor((s % 3600) / 60))}</span><span class="compte-unite">min</span>
+  <span class="compte-sec"><span data-unit="secondes">{pad(s % 60)}</span>&nbsp;s</span>
+  <span class="compte-fin">avant d'allumer les lampes.</span>
+  <span class="sr-only" aria-live="polite" data-live></span>
+</p>
+
+<script>
+  import { mountCountdown } from '../scripts/countdown.js';
+  mountCountdown();
+</script>
+
+<style>
+  .compte { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35rem; row-gap: 0.1rem; margin: 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
+  .compte-nb {
+    font-family: var(--f-titre); font-size: clamp(2.4rem, 1.7rem + 2.6vw, 3.6rem); line-height: 1;
+    color: var(--or-vif); font-variant-numeric: tabular-nums lining-nums; display: inline-block; min-width: 1.1ch; text-align: right;
+  }
+  .compte-unite { margin-right: 0.35rem; }
+  .compte-sec { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--champagne) 60%, transparent); font-size: 0.92em; min-width: 3.4ch; }
+  .compte-fin { flex-basis: 100%; font-style: italic; margin-top: 0.15rem; }
+  :global(.papier) .compte-nb { color: var(--terracotta); }
+  :global(.papier) .compte-sec { color: var(--encre-douce); }
+  @media (prefers-reduced-motion: no-preference) {
+    .compte :global(.tick) { animation: monte 0.55s var(--doux); }
+  }
+  @keyframes monte { from { opacity: 0.25; transform: translateY(0.18em); } }
+</style>

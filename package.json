@@ -1,0 +1,25 @@
+{
+  "name": "evh-nuitdegloire",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nuit de Gloire 26-27, Eglise Vases d'Honneur Chicoutimi",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "images": "node scripts/images.mjs",
+    "check-text": "node scripts/check-text.mjs",
+    "identite": "node scripts/identite.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/waiting-for-the-sunrise": "^5.3.1",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

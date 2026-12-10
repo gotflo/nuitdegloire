@@ -1,0 +1,17 @@
+---
+// Petit trait tracé à la main (séparateur ou soulignement). Il se dessine quand il apparaît.
+interface Props { class?: string; forme?: 'vague' | 'boucle' }
+const { class: cls = '', forme = 'vague' } = Astro.props;
+const d = forme === 'boucle'
+  ? 'M3 14 C40 4 70 18 104 10 C128 4 140 18 128 20 C118 22 116 8 140 6 C170 4 200 14 237 8'
+  : 'M3 12 C38 6 62 15 98 10 C132 5 160 15 196 9 C212 7 226 9 237 11';
+---
+<svg class={`trait-main ${cls}`} viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true">
+  <path d={d} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" pathLength="1" />
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .trait-main path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--doux) 0.2s; }
+    :global(.js .vu) .trait-main path, :global(.js) .trait-main.vu path { stroke-dashoffset: 0; }
+  }
+</style>

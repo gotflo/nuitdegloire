@@ -1,0 +1,53 @@
+# Sous-domaine nuitdegloire.vasesdhonneurchicoutimi.org (dossier public_html/nuitdegloire).
+# Ce fichier a son propre RewriteEngine : les regles de reecriture du .htaccess
+# de public_html ne s'appliquent donc pas ici. Les autres reglages du parent
+# (fichiers caches refuses, etc.) restent valables.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+AddType text/calendar .ics
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Une seule adresse : ce dossier est aussi joignable par vasesdhonneurchicoutimi.org/nuitdegloire/
+  # et par www. ; tout est renvoye vers le sous-domaine, pour ne pas avoir deux fois les memes pages.
+  RewriteCond %{HTTP_HOST} !^nuitdegloire\.vasesdhonneurchicoutimi\.org$ [NC]
+  RewriteRule ^(.*)$ https://nuitdegloire.vasesdhonneurchicoutimi.org/$1 [R=301,L]
+
+  # Dossiers et fichiers caches refuses (sauf .well-known).
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+
+  # /index.html devient /, /page.html devient /page
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?#]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/([a-z0-9-]+)\.html[\s?#]
+  RewriteCond %1 !^404$
+  RewriteRule ^([a-z0-9-]+)\.html$ /$1 [R=301,L]
+
+  # Adresses sans extension : /infos-pratiques sert infos-pratiques.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/calendar application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <FilesMatch "\.(html|xml|txt|ics|json)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

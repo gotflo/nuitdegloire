@@ -1,0 +1,12 @@
+[out:json][timeout:60];
+(
+  way["highway"~"^(primary|secondary|tertiary|residential|unclassified|pedestrian|living_street|service)$"](48.4225,-71.0760,48.4335,-71.0560);
+  way["natural"="water"](48.4225,-71.0760,48.4335,-71.0560);
+  relation["natural"="water"](48.4225,-71.0760,48.4335,-71.0560);
+  way["waterway"](48.4225,-71.0760,48.4335,-71.0560);
+  way["amenity"="parking"](48.4225,-71.0760,48.4335,-71.0560);
+  node["amenity"="parking"](48.4225,-71.0760,48.4335,-71.0560);
+  way["leisure"="park"](48.4225,-71.0760,48.4335,-71.0560);
+  node["highway"="bus_stop"](48.4225,-71.0760,48.4335,-71.0560);
+);
+out geom tags;

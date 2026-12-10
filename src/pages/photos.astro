@@ -1,0 +1,100 @@
+---
+import Page from '../layouts/Page.astro';
+import { event } from '../data/event.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+// Le lien de l'album se règle sans refaire le site : public/data/photos.json
+// (sur le serveur : public_html/nuitdegloire/data/photos.json). Champs : url, label, note.
+---
+<Page
+  title="Album photo de la Nuit de Gloire 26-27 | Église Vases d'Honneur Chicoutimi"
+  description="L'album photo de la Nuit de Gloire du 31 décembre 2026 à Chicoutimi : retrouve et enregistre tes photos de la soirée."
+  active="photos"
+  jsonLd={breadcrumbJsonLd([{ name: 'Album photo', path: '/photos' }])}
+>
+  <header class="tete-page nuit lueur">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Album photo</span></nav>
+      <p class="repere">Album photo</p>
+      <h1>Les visages de la nuit.</h1>
+      <p class="chapo">Les sourires de minuit, les familles en terracotta, les accolades du Nouvel An : l'album de la soirée sera ici.</p>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-labelledby="titre-album">
+    <div class="cadre grille-2 decale-inverse album">
+      <div class="pile-l">
+        <!-- état 1 : album pas encore en ligne -->
+        <div class="pile" data-album-attente>
+          <p class="repere">L'album</p>
+          <h2 id="titre-album">Il arrive après la soirée.</h2>
+          <p class="only-avant">Le soir du 31, une équipe photographiera la soirée. Dans les jours qui suivent, l'album complet sera mis en ligne et le lien apparaîtra sur cette page.</p>
+          <p class="only-pendant">La soirée est en cours. Les photos seront triées puis mises en ligne dans les jours qui suivent : reviens sur cette page.</p>
+          <p class="only-apres">L'équipe trie les photos. Le lien de l'album apparaîtra ici dès qu'il sera prêt, et il sera aussi partagé sur nos réseaux.</p>
+          <div class="actions">
+            <a class="btn btn-trait" href={event.links.facebook} target="_blank" rel="noopener">Facebook</a>
+            <a class="btn btn-trait" href={event.links.instagram} target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+
+        <!-- état 2 : album en ligne (rempli depuis data/photos.json) -->
+        <div class="pile" data-album-pret hidden>
+          <p class="repere">L'album est en ligne</p>
+          <h2>Tes photos t'attendent.</h2>
+          <p data-album-note></p>
+          <div class="actions">
+            <a class="btn btn-or" data-album-lien href="#" target="_blank" rel="noopener">Ouvrir l'album</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="conseils pile">
+        <p class="repere">Pour enregistrer une photo</p>
+        <ol class="etapes">
+          <li><span class="main">1</span> Ouvre l'album et touche la photo que tu veux.</li>
+          <li><span class="main">2</span> Sur téléphone, appuie longuement sur la photo, ou touche les trois points en haut, puis « Télécharger ».</li>
+          <li><span class="main">3</span> Sur ordinateur, ouvre la photo puis clique sur « Télécharger ».</li>
+        </ol>
+        <p class="discret petit">
+          Tu vois une photo de toi que tu préfères retirer ? Écris-nous à <a href={`mailto:${event.email}`}>{event.email}</a>, on l'enlève sans poser de question.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc bloc-serre nuit" aria-label="Partager">
+    <div class="cadre partage">
+      <p class="partage-mot">Tu as pris de belles photos toi aussi ? Garde-les pour ton témoignage.</p>
+      <a class="btn btn-trait" href="/temoignages#raconter">Raconter ma soirée</a>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Lit data/photos.json (modifiable sur le serveur, sans refaire le site).
+  (async () => {
+    try {
+      const r = await fetch('/data/photos.json', { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      const url = typeof d.url === 'string' ? d.url.trim() : '';
+      if (!/^https:\/\//i.test(url)) return;
+      const lien = document.querySelector<HTMLAnchorElement>('[data-album-lien]');
+      const note = document.querySelector<HTMLElement>('[data-album-note]');
+      if (!lien) return;
+      lien.href = url;
+      if (d.label) lien.textContent = String(d.label).slice(0, 60);
+      if (note) note.textContent = d.note ? String(d.note).slice(0, 300) : "Clique sur le bouton pour ouvrir l'album de la soirée. Tu peux enregistrer les photos que tu veux.";
+      document.querySelector<HTMLElement>('[data-album-attente]')!.hidden = true;
+      document.querySelector<HTMLElement>('[data-album-pret]')!.hidden = false;
+    } catch { /* l'état « en attente » reste affiché */ }
+  })();
+</script>
+
+<style>
+  .album { align-items: start; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .etapes li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; align-items: baseline; }
+  .etapes .main { font-size: 2rem; color: var(--terracotta); }
+  .partage { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+  .partage-mot { font-family: var(--f-titre); font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.2rem); margin: 0; max-width: 34rem; line-height: 1.15; }
+</style>

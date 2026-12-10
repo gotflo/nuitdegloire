@@ -1,0 +1,406 @@
+---
+import Page from '../layouts/Page.astro';
+import Lampe from '../components/Lampe.astro';
+import Compte from '../components/Compte.astro';
+import TraitMain from '../components/TraitMain.astro';
+import Tissus from '../components/Tissus.astro';
+import Veille from '../components/Veille.astro';
+import { event } from '../data/event.js';
+import { eventJsonLd, websiteJsonLd } from '../data/seo.js';
+import { googleCalendarUrl } from '../data/calendar.js';
+import { pages, page } from '../data/pages.js';
+
+const invitation = `Le 31 décembre, viens passer minuit avec moi à la Nuit de Gloire, à l'église Vases d'Honneur de Chicoutimi (70, rue Racine Est). Accueil dès 21 h, entrée libre. Tout est ici : https://nuitdegloire.vasesdhonneurchicoutimi.org`;
+
+const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resume }));
+---
+<Page
+  title="Nuit de Gloire 26-27 à Chicoutimi | 31 décembre dès 21 h, 70 rue Racine Est"
+  description="Le 31 décembre 2026, passe minuit dans la louange et la prière à l'Église Vases d'Honneur Chicoutimi, 70 rue Racine Est. Accueil dès 21 h, entrée libre, sans inscription. Viens entrer en 2027 avec Dieu."
+  active="accueil"
+  jsonLd={[eventJsonLd(), websiteJsonLd()]}
+>
+  <Veille />
+
+  <!-- ============ OUVERTURE ============ -->
+  <section class="ouverture nuit lueur" aria-labelledby="titre-nuit" data-veille="21 h">
+    <div class="ouverture-grille cadre">
+      <div class="ouverture-texte">
+        <p class="mot-perso main" data-perso hidden></p>
+        <p class="repere apparait">L'Église Vases d'Honneur Chicoutimi t'invite</p>
+        <h1 id="titre-nuit" class="ouverture-titre apparait" data-delai="1">
+          <span class="l1">Nuit de</span>
+          <span class="l2">Gloire <span class="annee main" aria-label="26-27">26-27</span></span>
+        </h1>
+
+        <div class="only-avant">
+          <p class="chapo apparait" data-delai="2">
+            Le 31 décembre, on passe minuit ensemble, dans la louange et la prière.
+            Viens entrer en 2027 avec Dieu, chez nous, au 70, rue Racine Est.
+          </p>
+          <div class="apparait" data-delai="3"><Compte class="ouverture-compte" /></div>
+          <div class="actions apparait" data-delai="4">
+            <a class="btn" href="/infos-pratiques">Préparer ma venue</a>
+            <a class="btn btn-trait" href="/inviter">{page('inviter').label}</a>
+          </div>
+        </div>
+
+        <div class="only-pendant">
+          <p class="chapo">C'est ce soir. Les portes sont ouvertes depuis 21 h, au 70, rue Racine Est. Il reste de la place, viens comme tu es.</p>
+          <div class="actions">
+            <a class="btn btn-or" href={event.links.directions} rel="noopener" target="_blank">Itinéraire jusqu'à l'église</a>
+            <a class="btn btn-trait" href="/mon-verset">{page('verset').label}</a>
+          </div>
+        </div>
+
+        <div class="only-apres">
+          <p class="chapo">Merci d'avoir traversé avec nous. Que 2027 soit une année de gloire pour toi et ta maison.</p>
+          <div class="actions">
+            <a class="btn btn-or" href="/photos">Voir l'album photo</a>
+            <a class="btn btn-trait" href="/temoignages">Raconter ma soirée</a>
+            <a class="btn btn-trait" href="/mon-verset">{page('verset').label}</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="ouverture-lampe apparait" data-delai="2">
+        <Lampe id="lampe-ouverture" />
+        <figcaption class="main">« Au milieu de la nuit... » <span>Matthieu 25:6</span></figcaption>
+      </figure>
+    </div>
+
+    <dl class="reperes cadre apparait" data-delai="3">
+      <div><dt>Quand</dt><dd>Jeudi 31 décembre 2026</dd></div>
+      <div><dt>Accueil</dt><dd>Dès 21 h</dd></div>
+      <div><dt>Où</dt><dd><a href="/comment-se-rendre">70, rue Racine Est, Chicoutimi</a></dd></div>
+      <div><dt>Entrée</dt><dd>Libre, sans billet ni inscription</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ AU MILIEU DE LA NUIT ============ -->
+  <section class="bloc nuit-2" aria-labelledby="titre-milieu" data-veille="22 h">
+    <div class="cadre grille-2 decale-inverse milieu">
+      <div class="pile-l">
+        <p class="repere apparait">La Nuit de Gloire</p>
+        <h2 id="titre-milieu" class="apparait" data-delai="1">Une famille qui veille, et une place pour toi.</h2>
+        <div class="colonne pile apparait" data-delai="2">
+          <p>
+            Chaque 31 décembre, les Églises Vases d'Honneur se rassemblent pour la Nuit de Gloire.
+            Pendant que la ville compte les dernières secondes de l'année, nous, on choisit de les vivre devant Dieu :
+            on le remercie pour le chemin parcouru, on lui confie l'année qui vient, et on passe minuit ensemble.
+          </p>
+          <p>
+            Ici, on la vit chez nous, dans notre salle de la rue Racine, là où l'on se retrouve chaque semaine pour le culte.
+            Que tu viennes chaque dimanche ou que tu n'aies jamais mis les pieds dans une église, tu es attendu.
+          </p>
+        </div>
+        <blockquote class="verset apparait" data-delai="3">
+          <p>« Au milieu de la nuit, on cria : Voici l'époux, allez à sa rencontre ! »</p>
+          <cite>Matthieu 25:6</cite>
+        </blockquote>
+      </div>
+      <figure class="milieu-photo apparait" data-delai="2">
+        <div class="photo photo-arche">
+          <img src="/img/louange-mains-1200.webp" srcset="/img/louange-mains-640.webp 640w, /img/louange-mains-1200.webp 1200w, /img/louange-mains-1800.webp 1800w"
+               sizes="(min-width: 900px) 40vw, 92vw" width="1200" height="674" loading="lazy" decoding="async"
+               alt="L'assemblée de Chicoutimi debout, mains levées, pendant la louange" />
+        </div>
+        <figcaption class="legende">un culte chez nous, rue Racine</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ LA TRAVERSÉE ============ -->
+  <section class="bloc papier traversee" aria-labelledby="titre-traversee" data-veille="23 h">
+    <div class="cadre">
+      <div class="traversee-tete">
+        <p class="repere apparait">Traversée 26-27</p>
+        <h2 id="titre-traversee" class="apparait" data-delai="1">La <em>Traversée</em></h2>
+        <TraitMain forme="boucle" />
+        <div class="colonne pile apparait" data-delai="2">
+          <p class="chapo">
+            Chaque 31 décembre, les Églises Vases d'Honneur vivent la Traversée : la nuit où l'on passe d'une année à l'autre devant Dieu.
+            Cette année, elle porte un nom, la Nuit de Gloire.
+          </p>
+          <p>
+            On laisse derrière soi ce qui doit rester derrière, et on avance avec lui vers ce qu'il a préparé.
+            À Abidjan comme à Chicoutimi, c'est la même famille qui traverse, à quelques heures d'écart.
+          </p>
+          <blockquote class="verset verset-papier">
+            <p>« Si tu traverses les eaux, je serai avec toi ; et les fleuves, ils ne te submergeront point. »</p>
+            <cite>Ésaïe 43:2</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <ol class="fil" aria-label="Le fil de la soirée">
+        <li class="apparait"><span class="fil-heure main">21 h</span><h3>On arrive</h3><p>On s'installe, on se salue, on enlève les manteaux. À cette heure-là, Abidjan est déjà en 2027.</p></li>
+        <li class="apparait" data-delai="1"><span class="fil-heure main">ensuite</span><h3>On loue</h3><p>On chante ce que Dieu a fait pendant l'année, le bon comme le difficile.</p></li>
+        <li class="apparait" data-delai="2"><span class="fil-heure main">puis</span><h3>On prie</h3><p>On lui confie 2027 : nos familles, nos projets, notre ville, notre région.</p></li>
+        <li class="apparait fil-minuit" data-delai="3"><span class="fil-heure main">minuit</span><h3>On traverse</h3><p>Les premières minutes de la nouvelle année, on les donne à Dieu, ensemble.</p></li>
+        <li class="apparait" data-delai="4"><span class="fil-heure main">après</span><h3>On se retrouve</h3><p>Les vœux, les accolades, les photos. On repart le cœur rempli.</p></li>
+      </ol>
+      <p class="fil-note petit discret apparait">Le déroulement détaillé de la soirée sera partagé sur nos réseaux à l'approche du 31.</p>
+    </div>
+  </section>
+
+  <!-- ============ LES COULEURS ============ -->
+  <section class="bloc nuit couleurs" id="tenue" aria-labelledby="titre-couleurs" data-veille="23 h 30">
+    <div class="cadre grille-2 decale">
+      <div class="pile-l">
+        <p class="repere apparait">Le code vestimentaire</p>
+        <h2 id="titre-couleurs" class="apparait" data-delai="1">Habillés d'argile et de lumière.</h2>
+        <div class="colonne pile apparait" data-delai="2">
+          <p>
+            Cette saison, on porte le <strong>terracotta</strong>, la couleur de l'argile, celle des lampes et des vases de terre.
+            On l'associe au <strong>champagne</strong> ou à l'<strong>or</strong>.
+          </p>
+          <p>
+            Une robe, une chemise, une cravate, un foulard ou juste un détail : chacun compose à sa façon.
+            L'important, c'est d'être là.
+          </p>
+          <p><a class="lien-main" href="/img/affiche-couleurs-traversee.jpg" target="_blank" rel="noopener">Voir l'affiche des couleurs<svg class="trait" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C60 2 120 9 218 4" /></svg></a></p>
+        </div>
+      </div>
+      <div class="apparait" data-delai="2"><Tissus /></div>
+    </div>
+  </section>
+
+  <!-- ============ CHEZ NOUS ============ -->
+  <section class="bloc nuit-2 maison" aria-labelledby="titre-maison" data-veille="23 h 45">
+    <div class="cadre grille-2 decale-inverse">
+      <div class="pile-l">
+        <p class="repere apparait">Qui te reçoit</p>
+        <h2 id="titre-maison" class="apparait" data-delai="1">Une église du centre-ville, une famille dans le monde.</h2>
+        <div class="colonne pile apparait" data-delai="2">
+          <p>
+            L'<strong>{event.host}</strong>, {event.hostAlt}, se réunit au 70, rue Racine Est.
+            Elle fait partie de la famille des Églises Vases d'Honneur, présidée par l'Apôtre Mohammed Sanogo.
+          </p>
+          <p>
+            Ici, on croit que la foi se vit ensemble, et que chacun peut y trouver sa place, sa famille,
+            et la présence de Dieu. Le 31, ce sont les mêmes visages que le dimanche qui t'ouvriront la porte.
+          </p>
+        </div>
+        <div class="devise apparait" data-delai="3">
+          <img src="/img/vh-or.png" width="229" height="198" alt="Le logo des Églises Vases d'Honneur, les lettres V et H avec une goutte d'huile" loading="lazy" />
+          <p class="main">« {event.tagline} »</p>
+        </div>
+        <div class="semaine apparait" data-delai="3">
+          <p class="semaine-titre"><strong>Et après le 31 ?</strong> La lampe ne s'éteint pas le 1er janvier. On se retrouve chaque semaine :</p>
+          <ul>
+            {event.semaine.map((r) => (
+              <li><span class="semaine-jour">{r.jour}</span><span class="semaine-heure">{r.heure}</span><span class="semaine-quoi">{r.quoi}</span></li>
+            ))}
+          </ul>
+          <a class="lien-main" href={event.links.main}>Découvrir l'église<svg class="trait" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C60 2 120 9 218 4" /></svg></a>
+        </div>
+      </div>
+
+      <figure class="pasteur apparait" data-delai="2">
+        <div class="pasteur-cadre">
+          <div class="photo">
+            <img src="/img/pasteur-abraham-andebi-800.webp" srcset="/img/pasteur-abraham-andebi-480.webp 480w, /img/pasteur-abraham-andebi-800.webp 800w"
+                 sizes="(min-width: 900px) 32vw, 86vw" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Le pasteur Abraham Andebi, souriant, en veston gris" />
+          </div>
+        </div>
+        <figcaption>
+          <blockquote>
+            <p>« Notre maison est ouverte à tous ceux qui cherchent à rencontrer Christ, à grandir dans la foi, et à porter Sa lumière dans leur génération. Vous êtes attendus comme on attend un frère, une sœur. »</p>
+          </blockquote>
+          <p class="pasteur-nom"><span class="main">Abraham Andebi</span>{event.pastorRole}</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ SOMMAIRE ============ -->
+  <section class="bloc papier" aria-labelledby="titre-sommaire" data-veille="minuit">
+    <div class="cadre grille-2 decale">
+      <div class="pile colle">
+        <p class="repere apparait">Pour ta venue</p>
+        <h2 id="titre-sommaire" class="apparait" data-delai="1">Tout ce qu'il faut savoir, page par page.</h2>
+        <p class="apparait discret" data-delai="2">
+          Et si une question reste sans réponse, appelle-nous au <a href={event.phoneHref}>{event.phone}</a>.
+          Une vraie personne te répondra.
+        </p>
+      </div>
+      <ol class="index">
+        {sommaire.map((s, i) => (
+          <li class="apparait" data-delai={String(Math.min(i, 4))}>
+            <a href={s.href}>
+              <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="index-titre">{s.titre}</span>
+              <span class="index-note">{s.note}</span>
+              <svg class="index-goutte" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1 C15 9 22 14 21 21 C20 28 4 28 3 21 C2 14 9 9 12 1 Z" /></svg>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ INVITER ============ -->
+  <section class="bloc nuit lueur inviter-appel" style="--lx: 18%; --ly: 55%" aria-labelledby="titre-inviter" data-veille="1 h">
+    <div class="cadre grille-2">
+      <div class="inviter-lampes apparait" aria-hidden="true">
+        <Lampe id="lampe-a" class="petite-lampe" />
+        <Lampe id="lampe-b" class="petite-lampe deuxieme" />
+      </div>
+      <div class="pile-l">
+        <p class="repere apparait">{page('inviter').label}</p>
+        <h2 id="titre-inviter" class="apparait" data-delai="1">Une lampe en allume une autre.</h2>
+        <p class="chapo apparait" data-delai="2">
+          Pense à quelqu'un qui passerait le 31 seul, à un collègue, une voisine, un ami qui cherche un nouveau départ.
+          Une invitation personnelle, ça change tout.
+        </p>
+        <div class="actions apparait" data-delai="3">
+          <a class="btn btn-or" href="/inviter">Préparer son invitation</a>
+          <a class="btn btn-trait" href={`https://wa.me/?text=${encodeURIComponent(invitation)}`} target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+        </div>
+        <p class="apparait petit discret" data-delai="4">
+          Tu préfères l'agenda ? <a href={event.links.ics} download>Fichier pour iPhone et Outlook</a> ou <a href={googleCalendarUrl} target="_blank" rel="noopener">Google Agenda</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Arrivée par une invitation personnelle (?pour=Marie&de=Paul) : un mot écrit à la main.
+  const q = new URLSearchParams(location.search);
+  const net = (v: string | null) => (v || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  const pour = net(q.get('pour'));
+  const de = net(q.get('de'));
+  const el = document.querySelector<HTMLElement>('[data-perso]');
+  if (el && (pour || de)) {
+    el.textContent = pour && de ? `${pour}, c'est ${de} qui t'invite. On te garde une place.`
+      : pour ? `${pour}, quelqu'un pense à toi. On te garde une place.`
+      : `${de} t'invite. On te garde une place.`;
+    el.hidden = false;
+  }
+</script>
+
+<style>
+  .mot-perso { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); color: var(--or-vif); transform: rotate(-2deg); transform-origin: left; margin: 0; max-width: 30rem; }
+  @media (prefers-reduced-motion: no-preference) { .mot-perso { animation: ecrit 1.6s var(--doux) 0.4s both; } }
+  @keyframes ecrit { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+  /* ---------- Ouverture ---------- */
+  .ouverture { --lx: 76%; --ly: 38%; position: relative; overflow: hidden; padding: clamp(7rem, 15vw, 10rem) var(--bord) clamp(2.5rem, 5vw, 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .ouverture-grille { display: grid; gap: 1.5rem; width: 100%; align-items: center; }
+  @media (min-width: 900px) { .ouverture-grille { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; } }
+  .ouverture-texte { display: grid; gap: 1.6rem; }
+  .ouverture-texte > div { display: grid; gap: 1.6rem; }
+  .ouverture-titre { font-size: clamp(3.6rem, 1.2rem + 10.5vw, 9.6rem); line-height: 0.88; letter-spacing: -0.025em; }
+  .ouverture-titre .l1, .ouverture-titre .l2 { display: block; }
+  .ouverture-titre .l2 { padding-left: 0.42em; position: relative; }
+  .ouverture-titre .annee {
+    position: absolute; font-size: 0.42em; letter-spacing: 0; line-height: 1; white-space: nowrap;
+    margin-left: 0.12em; top: -0.5em; transform: rotate(-10deg); color: var(--or-vif);
+    text-shadow: 0 0 22px rgba(242, 207, 99, 0.45);
+  }
+  .ouverture-compte { margin-top: 0.2rem; }
+  .ouverture-lampe { margin: 0; justify-self: end; width: min(100%, 34rem); }
+  .ouverture-lampe figcaption { font-size: 1.5rem; color: var(--or); text-align: right; margin-top: -0.4rem; padding-right: 8%; transform: rotate(-3deg); }
+  .ouverture-lampe figcaption span { font-family: var(--f-texte); font-size: 0.85rem; letter-spacing: 0.08em; color: color-mix(in srgb, var(--champagne) 70%, transparent); display: block; transform: none; }
+  @media (max-width: 899px) {
+    .ouverture-lampe { order: -1; width: min(70%, 22rem); margin-bottom: -2.5rem; margin-right: -4%; }
+    .ouverture-lampe figcaption { display: none; }
+  }
+
+  .reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid rgba(230, 207, 163, 0.18); width: 100%; }
+  .reperes > div { padding: 1.2rem 1.4rem 0.4rem 0; }
+  .reperes dt { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or); margin-bottom: 0.3rem; }
+  .reperes dd { margin: 0; font-family: var(--f-titre); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.15; }
+  .reperes dd a { text-decoration: none; background: linear-gradient(var(--or), var(--or)) 0 100% / 100% 1px no-repeat; }
+  @media (min-width: 900px) { .reperes > div + div { padding-left: 1.4rem; border-left: 1px solid rgba(230, 207, 163, 0.12); } }
+
+  /* ---------- Au milieu de la nuit ---------- */
+  .milieu { align-items: center; }
+  .milieu-photo { margin: 0; }
+  .milieu-photo .photo { aspect-ratio: 4 / 5; }
+  @media (min-width: 900px) { .milieu-photo { margin-top: 4rem; } }
+
+  .verset { margin: 0; padding-left: 1.4rem; border-left: 2px solid var(--terracotta); max-width: 32rem; }
+  .verset p { font-style: italic; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.35; margin-bottom: 0.6rem; }
+  .verset cite { font-style: normal; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--or); }
+  .verset-papier { border-left-color: var(--terracotta); margin-top: 2rem; }
+  .verset-papier cite { color: var(--terracotta-fonce); }
+
+  /* ---------- La Traversée ---------- */
+  .traversee-tete { display: grid; gap: 1.2rem; max-width: 46rem; }
+  .traversee h2 { font-size: clamp(3rem, 1.6rem + 7vw, 7.5rem); }
+  .traversee h2 em { font-style: italic; font-family: var(--f-texte); font-weight: 380; color: var(--terracotta); letter-spacing: -0.03em; }
+
+  .fil { list-style: none; margin: clamp(3.5rem, 8vw, 6rem) 0 0; padding: 0; display: grid; gap: 0; position: relative; counter-reset: fil; }
+  .fil li { position: relative; padding: 0 0 2.2rem 2.4rem; }
+  .fil li::before { content: ''; position: absolute; left: 0.32rem; top: 0.5rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--papier); border: 1.5px solid var(--terracotta); z-index: 1; }
+  .fil li::after { content: ''; position: absolute; left: 0.66rem; top: 0.9rem; bottom: -0.5rem; width: 1.5px; background: repeating-linear-gradient(to bottom, var(--terracotta) 0 6px, transparent 6px 11px); }
+  .fil li:last-child::after { display: none; }
+  .fil-heure { display: block; font-size: 1.55rem; color: var(--terracotta); margin-bottom: 0.15rem; transform: rotate(-2deg); transform-origin: left; }
+  .fil h3 { margin-bottom: 0.5rem; }
+  .fil p { font-size: 1rem; max-width: 22rem; }
+  .fil-minuit::before { background: var(--or-vif) !important; border-color: var(--terracotta-fonce) !important; box-shadow: 0 0 0 5px rgba(216, 178, 63, 0.28), 0 0 22px rgba(216, 178, 63, 0.7); }
+  .fil-minuit h3 { color: var(--terracotta-fonce); }
+  @media (min-width: 900px) {
+    .fil { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+    .fil li { padding: 2.4rem 0 0; }
+    .fil li::before { left: 0; top: 0; }
+    .fil li::after { left: 0.7rem; right: -1.5rem; top: 0.34rem; bottom: auto; width: auto; height: 1.5px; background: repeating-linear-gradient(to right, var(--terracotta) 0 6px, transparent 6px 11px); }
+  }
+  .fil-note { margin-top: 1rem; }
+
+  /* ---------- Couleurs ---------- */
+  .couleurs .grille-2 { align-items: center; }
+
+  /* ---------- Chez nous ---------- */
+  .maison .grille-2 { align-items: center; }
+  .devise { display: flex; align-items: center; gap: 1.1rem; }
+  .devise img { width: auto; height: 3.4rem; flex: none; filter: drop-shadow(0 0 12px rgba(242, 207, 99, 0.25)); }
+  .devise p { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); color: var(--or-vif); transform: rotate(-2deg); transform-origin: left; max-width: 22rem; }
+  .semaine { border-top: 1px solid rgba(230, 207, 163, 0.16); padding-top: 1.6rem; max-width: var(--mesure); }
+  .semaine-titre { margin: 0 0 1rem; }
+  .semaine ul { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 0.2rem; }
+  .semaine li { display: grid; grid-template-columns: 7.5rem 4.5rem 1fr; gap: 0.6rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px dashed rgba(230, 207, 163, 0.16); }
+  .semaine-jour { font-weight: 600; }
+  .semaine-heure { font-family: var(--f-titre); font-size: 1.2rem; color: var(--or-vif); font-variant-numeric: lining-nums; }
+  .semaine-quoi { color: color-mix(in srgb, var(--champagne) 80%, transparent); }
+  @media (max-width: 480px) { .semaine li { grid-template-columns: 1fr auto; } .semaine-quoi { grid-column: 1 / -1; } }
+
+  .pasteur { margin: 0; }
+  .pasteur-cadre { position: relative; max-width: 24rem; margin-inline: auto; }
+  .pasteur-cadre::before {
+    content: ''; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem; border: 1.5px solid var(--terracotta);
+    border-radius: 6px; z-index: 0;
+  }
+  .pasteur-cadre .photo { position: relative; z-index: 1; aspect-ratio: 4 / 5; border-radius: 6px; }
+  .pasteur figcaption { max-width: 26rem; margin: 2.6rem auto 0; }
+  .pasteur blockquote { margin: 0; }
+  .pasteur blockquote p { font-style: italic; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.5; margin: 0; }
+  .pasteur-nom { margin: 1rem 0 0; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--champagne) 72%, transparent); }
+  .pasteur-nom .main { display: block; font-size: 1.9rem; letter-spacing: 0; text-transform: none; color: var(--or-vif); transform: rotate(-2deg); transform-origin: left; margin-bottom: 0.2rem; }
+
+  /* ---------- Sommaire ---------- */
+  @media (min-width: 900px) { .colle { position: sticky; top: 7rem; } }
+  .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(42, 24, 16, 0.2); }
+  .index li { border-bottom: 1px solid rgba(42, 24, 16, 0.2); }
+  .index a {
+    display: grid; grid-template-columns: 2.4rem 1fr 1.2rem; column-gap: 1rem; row-gap: 0.25rem; align-items: baseline;
+    padding: 1.25rem 0.2rem; text-decoration: none; position: relative;
+  }
+  .index-num { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--terracotta-fonce); font-variant-numeric: lining-nums tabular-nums; }
+  .index-titre { font-family: var(--f-titre); font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.05; transition: transform 0.55s var(--doux), color 0.3s; }
+  .index-note { grid-column: 2; font-size: 0.98rem; color: var(--encre-douce); }
+  .index-goutte { grid-column: 3; grid-row: 1; width: 0.75rem; height: 1rem; fill: var(--terracotta); align-self: center; opacity: 0.25; transform: scale(0.7); transition: opacity 0.4s, transform 0.5s var(--doux), fill 0.4s; }
+  .index a:hover .index-titre, .index a:focus-visible .index-titre { transform: translateX(0.5rem); color: var(--terracotta-fonce); }
+  .index a:hover .index-goutte, .index a:focus-visible .index-goutte { opacity: 1; transform: scale(1); fill: var(--or); filter: drop-shadow(0 0 6px rgba(216, 178, 63, 0.8)); }
+
+  /* ---------- Inviter ---------- */
+  .inviter-appel .grille-2 { align-items: center; }
+  .inviter-lampes { position: relative; height: clamp(12rem, 30vw, 20rem); }
+  .inviter-lampes :global(.petite-lampe) { position: absolute; width: 62%; left: 0; bottom: 0; }
+  .inviter-lampes :global(.petite-lampe.deuxieme) { width: 46%; left: 52%; bottom: 18%; transform: scaleX(-1); }
+  .inviter-lampes :global(.deuxieme .lampe-flamme) { animation-delay: 1.4s, 3s; }
+</style>

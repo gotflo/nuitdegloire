@@ -1,0 +1,149 @@
+---
+import Page from '../layouts/Page.astro';
+import Lampe from '../components/Lampe.astro';
+import { event } from '../data/event.js';
+import { eventJsonLd, breadcrumbJsonLd } from '../data/seo.js';
+
+const mots = [
+  "Le 31 décembre, je vais à la Nuit de Gloire pour passer minuit avec Dieu. J'aimerais beaucoup que tu viennes avec moi.",
+  "Cette année a été bien remplie. Et si on la terminait ensemble, dans la prière et la louange ? Viens avec moi le 31 au soir.",
+  "On entre en 2027 ensemble ? Je t'invite à la Nuit de Gloire, le soir du 31 décembre. Je te garde une place à côté de moi.",
+];
+---
+<Page
+  title="Inviter quelqu'un à la Nuit de Gloire | 31 décembre à Chicoutimi"
+  description="Prépare une invitation à son prénom pour la Nuit de Gloire du 31 décembre à Chicoutimi, puis envoie-la par WhatsApp, Messenger, texto ou courriel, ou en image."
+  active="inviter"
+  jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: "Inviter quelqu'un", path: '/inviter' }])]}
+>
+  <header class="tete-page nuit lueur" style="--lx: 80%; --ly: 40%">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Inviter quelqu'un</span></nav>
+      <p class="repere">Inviter quelqu'un</p>
+      <h1>Qui aimerais-tu voir à tes côtés à minuit ?</h1>
+      <p class="chapo">Écris son prénom, choisis ton mot, et envoie-lui une invitation faite pour elle ou pour lui. Ça prend une minute.</p>
+    </div>
+  </header>
+
+  <section class="bloc papier atelier" aria-label="Préparer l'invitation">
+    <div class="cadre atelier-grille">
+      <form class="atelier-form pile-l" data-invitation novalidate>
+        <div class="champ">
+          <label for="inv-pour">Son prénom</label>
+          <input id="inv-pour" name="pour" type="text" autocomplete="off" maxlength="40" placeholder="Par exemple : Marie" />
+        </div>
+        <div class="champ">
+          <label for="inv-de">Ton prénom</label>
+          <input id="inv-de" name="de" type="text" autocomplete="given-name" maxlength="40" placeholder="Pour signer l'invitation" />
+        </div>
+
+        <fieldset class="mots">
+          <legend class="etiquette">Ton mot</legend>
+          {mots.map((m, i) => (
+            <label class="mot">
+              <input type="radio" name="mot" value={String(i)} checked={i === 0} />
+              <span>{m}</span>
+            </label>
+          ))}
+          <label class="mot">
+            <input type="radio" name="mot" value="libre" />
+            <span>J'écris le mien</span>
+          </label>
+          <div class="champ" data-mot-libre hidden>
+            <label class="sr-only" for="inv-libre">Ton message</label>
+            <textarea id="inv-libre" name="libre" maxlength="400" rows="4" placeholder="Avec tes mots à toi"></textarea>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="atelier-apercu">
+        <p class="repere">Ce qu'elle ou il recevra</p>
+        <article class="carton" data-carton aria-live="polite">
+          <div class="carton-lampe"><Lampe id="lampe-carton" /></div>
+          <p class="carton-salut main" data-salut>Bonjour,</p>
+          <p class="carton-mot" data-mot>{mots[0]}</p>
+          <dl class="carton-infos">
+            <div><dt>Quand</dt><dd>Jeudi 31 décembre, dès 21 h</dd></div>
+            <div><dt>Où</dt><dd>70, rue Racine Est, Chicoutimi</dd></div>
+            <div><dt>Entrée</dt><dd>Libre</dd></div>
+          </dl>
+          <p class="carton-signe main" data-signe></p>
+          <p class="carton-titre">Nuit de Gloire <span>26-27</span></p>
+        </article>
+
+        <div class="envoyer">
+          <p class="etiquette">L'envoyer</p>
+          <div class="actions">
+            <button type="button" class="btn" data-partager hidden>Partager</button>
+            <a class="btn" data-lien="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-trait" data-lien="sms" href="#">Texto</a>
+            <a class="btn btn-trait" data-lien="courriel" href="#">Courriel</a>
+            <a class="btn btn-trait" data-lien="messenger" href="#" target="_blank" rel="noopener" hidden>Messenger</a>
+          </div>
+          <div class="actions envoyer-plus">
+            <button type="button" class="btn btn-trait" data-copier>Copier le message</button>
+            <button type="button" class="btn btn-trait" data-image>Télécharger en image</button>
+          </div>
+          <p class="envoyer-etat main" data-etat aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc nuit-2 bloc-serre" aria-labelledby="titre-idees">
+    <div class="cadre grille-2">
+      <div class="pile">
+        <p class="repere">Quelques idées</p>
+        <h2 id="titre-idees">Penser à quelqu'un.</h2>
+      </div>
+      <ul class="idees">
+        <li>Un voisin ou une voisine qui fête souvent seul.</li>
+        <li>Un ami qui traverse une année difficile.</li>
+        <li>Un étudiant loin de sa famille pour les Fêtes.</li>
+        <li>Un collègue qui t'a déjà posé des questions sur ta foi.</li>
+        <li>Quelqu'un de ta famille que tu n'as pas vu depuis longtemps.</li>
+      </ul>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { mountInvitation } from '../scripts/invitation.js';
+  mountInvitation();
+</script>
+
+<style>
+  .atelier-grille { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+  @media (min-width: 960px) { .atelier-grille { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } .atelier-apercu { position: sticky; top: 6.5rem; } }
+  .etiquette { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.7rem; display: block; }
+  .mots { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .mot { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.8rem; padding: 0.9rem 1rem; border: 1px solid rgba(42, 24, 16, 0.2); border-radius: var(--rayon); cursor: pointer; font-size: 1rem; line-height: 1.45; transition: border-color 0.3s, background-color 0.3s; }
+  .mot input { accent-color: var(--terracotta-fonce); width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; }
+  .mot:has(input:checked) { border-color: var(--terracotta); background: rgba(192, 92, 51, 0.07); }
+  .mot:hover { border-color: rgba(154, 69, 38, 0.6); }
+
+  .carton {
+    position: relative; overflow: hidden; color: var(--champagne);
+    background: radial-gradient(120% 70% at 85% 10%, rgba(242, 207, 99, 0.16), transparent 60%), linear-gradient(170deg, #241510, #160c08 70%);
+    border-radius: 4px 14px 6px 12px; padding: clamp(1.6rem, 4vw, 2.6rem); margin-top: 0.8rem;
+    box-shadow: 0 40px 70px -40px rgba(42, 24, 16, 0.9), 0 0 0 1px rgba(230, 207, 163, 0.08) inset;
+    transform: rotate(0.8deg);
+  }
+  .carton-lampe { width: 42%; max-width: 13rem; margin: -0.5rem -0.8rem 0.4rem auto; }
+  .carton-salut { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem); margin: 0 0 0.6rem; transform: rotate(-2deg); transform-origin: left; }
+  .carton-mot { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); font-style: italic; line-height: 1.5; max-width: 28rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .carton-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.8rem 1.4rem; margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(230, 207, 163, 0.16); }
+  .carton-infos dt { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or); }
+  .carton-infos dd { margin: 0.2rem 0 0; font-size: 0.98rem; }
+  .carton-signe { font-size: 1.9rem; text-align: right; margin: 1.2rem 0 0; min-height: 1em; transform: rotate(-3deg); }
+  .carton-titre { font-family: var(--f-titre); font-size: 1.1rem; margin: 1.4rem 0 0; color: color-mix(in srgb, var(--champagne) 70%, transparent); }
+  .carton-titre span { font-family: var(--f-main); color: var(--or-vif); font-size: 1.3rem; }
+
+  .envoyer { margin-top: 2.2rem; }
+  .envoyer .btn { min-height: 2.9rem; }
+  .envoyer-plus { margin-top: 0.8rem; }
+  .envoyer-etat { font-size: 1.5rem; min-height: 1.8rem; margin-top: 0.8rem; color: var(--terracotta-fonce); transform: rotate(-1.5deg); transform-origin: left; }
+
+  .idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }
+  .idees li { padding: 1rem 0; border-bottom: 1px solid rgba(230, 207, 163, 0.14); font-size: 1.1rem; }
+</style>

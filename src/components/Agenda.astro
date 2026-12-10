@@ -1,0 +1,48 @@
+---
+// « Ajouter à mon agenda » : un fichier .ics (iPhone, Outlook, la plupart des téléphones) et Google Agenda.
+import { event } from '../data/event.js';
+import { googleCalendarUrl, outlookCalendarUrl } from '../data/calendar.js';
+interface Props { class?: string; trait?: boolean }
+const { class: cls = '', trait = true } = Astro.props;
+---
+<details class={`agenda ${cls}`}>
+  <summary class={`btn ${trait ? 'btn-trait' : ''}`}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></svg>
+    Ajouter à mon agenda
+  </summary>
+  <ul class="agenda-choix">
+    <li><a href={event.links.ics} download>iPhone, Mac ou Outlook</a></li>
+    <li><a href={googleCalendarUrl} target="_blank" rel="noopener">Google Agenda</a></li>
+    <li><a href={outlookCalendarUrl} target="_blank" rel="noopener">Outlook.com</a></li>
+  </ul>
+</details>
+
+<style>
+  .agenda { position: relative; display: inline-block; }
+  .agenda summary { list-style: none; }
+  .agenda summary::-webkit-details-marker { display: none; }
+  .agenda-choix {
+    position: absolute; z-index: 5; left: 0; top: calc(100% + 0.4rem); min-width: 15rem;
+    list-style: none; margin: 0; padding: 0.4rem; background: var(--papier); color: var(--encre);
+    border-radius: var(--rayon); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  }
+  .agenda-choix a { display: block; padding: 0.7rem 0.8rem; text-decoration: none; border-radius: 4px; font-weight: 500; }
+  .agenda-choix a:hover, .agenda-choix a:focus-visible { background: rgba(192, 92, 51, 0.12); }
+  @media (prefers-reduced-motion: no-preference) {
+    .agenda[open] .agenda-choix { animation: tombe 0.35s var(--doux); }
+  }
+  @keyframes tombe { from { opacity: 0; transform: translateY(-4px); } }
+</style>
+
+<script>
+  // Ferme le petit menu quand on clique ailleurs ou qu'on appuie sur Échap.
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLDetailsElement>('details.agenda[open]').forEach((d) => {
+      if (!d.contains(e.target as Node)) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('details.agenda[open]').forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
+  });
+</script>

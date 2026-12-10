@@ -1,0 +1,146 @@
+---
+import Page from '../layouts/Page.astro';
+import Carte from '../components/Carte.astro';
+import { event, addressLine } from '../data/event.js';
+import { stationnements, autobus, nuit } from '../data/acces.js';
+import { eventJsonLd, breadcrumbJsonLd } from '../data/seo.js';
+
+const adresseTexte = `${event.place.name}, ${addressLine}`;
+const partage = `On se retrouve à la Nuit de Gloire le 31 décembre dès 21 h : ${event.place.street}, ${event.place.locality}. Itinéraire : ${event.links.directions}`;
+const covoit = `Je vais à la Nuit de Gloire le 31 décembre (70, rue Racine Est, Chicoutimi, dès 21 h). J'ai de la place dans ma voiture : qui veut venir avec moi ?`;
+---
+<Page
+  title="Itinéraire et stationnement | Nuit de Gloire au 70 rue Racine Est, Chicoutimi"
+  description="Itinéraire, carte du centre-ville, stationnement, autobus de la STS et covoiturage pour venir à la Nuit de Gloire du 31 décembre 2026, au 70 rue Racine Est à Chicoutimi (Saguenay)."
+  active="venir"
+  jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: 'Itinéraire', path: '/comment-se-rendre' }])]}
+>
+  <header class="tete-page nuit lueur">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Itinéraire</span></nav>
+      <p class="repere">Itinéraire</p>
+      <h1>70, rue Racine Est. On laisse la lumière allumée.</h1>
+      <p class="chapo">Au cœur du centre-ville de Chicoutimi, là où l'on se retrouve chaque semaine. Voici comment y arriver sans stress, même par grand froid.</p>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-labelledby="titre-carte">
+    <div class="cadre grille-2 decale-inverse carte-grille">
+      <div class="apparait"><Carte /></div>
+      <div class="pile-l">
+        <div class="pile">
+          <p class="repere apparait">L'adresse</p>
+          <h2 id="titre-carte" class="apparait adresse" data-delai="1">{event.place.street}<br /><span>{event.place.locality} (Saguenay), {event.place.region} {event.place.postalCode}</span></h2>
+        </div>
+        <div class="ouvrir apparait" data-delai="2">
+          <p class="etiquette">Ouvrir l'itinéraire dans</p>
+          <div class="actions">
+            <a class="btn" href={event.links.directions} target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-trait" href={event.links.apple} target="_blank" rel="noopener">Plans (iPhone)</a>
+            <a class="btn btn-trait" href={event.links.waze} target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+        <div class="actions apparait" data-delai="3">
+          <button class="btn btn-trait petit-btn" type="button" data-copier={adresseTexte}>Copier l'adresse</button>
+          <a class="btn btn-trait petit-btn" href={`https://wa.me/?text=${encodeURIComponent(partage)}`} target="_blank" rel="noopener">Envoyer l'adresse sur WhatsApp</a>
+        </div>
+        <p class="copie-ok main" data-copie-ok aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc nuit-2" aria-labelledby="titre-moyens">
+    <div class="cadre">
+      <p class="repere apparait">Les façons de venir</p>
+      <h2 id="titre-moyens" class="apparait" data-delai="1">En voiture, en autobus, ou ensemble.</h2>
+      <div class="avis nuit-avis apparait" data-delai="2" role="note">
+        <p class="avis-titre">Important : le stationnement après minuit</p>
+        <p>{nuit.regle}</p>
+        <p class="petit"><a href={nuit.source} target="_blank" rel="noopener">L'avis de la Ville de Saguenay</a></p>
+      </div>
+      <div class="moyens">
+        <article class="moyen moyen-fort apparait">
+          <span class="moyen-num main">le meilleur choix</span>
+          <h3>Venir ensemble</h3>
+          <p>Ce soir-là, le covoiturage règle tout : une seule voiture à garer, personne ne rentre seul. Fais-toi déposer devant la porte, ou propose des places à ceux qui n'ont pas de voiture.</p>
+          <p><a href={`https://wa.me/?text=${encodeURIComponent(covoit)}`} target="_blank" rel="noopener">Proposer des places sur WhatsApp</a></p>
+        </article>
+        <article class="moyen apparait" data-delai="1">
+          <span class="moyen-num main">en voiture</span>
+          <h3>Se garer</h3>
+          {stationnements.length ? (
+            <ul class="parcs">
+              {stationnements.map((s) => (
+                <li><strong>{s.nom}</strong> <span>{s.detail}</span></li>
+              ))}
+            </ul>
+          ) : (
+            <p>Avant 21 h, on trouve des places dans les rues et les stationnements du centre-ville. Pour savoir où laisser ta voiture après minuit, appelle-nous avant de venir : on te dira ce qui est prévu.</p>
+          )}
+          <p class="discret petit">Pneus d'hiver obligatoires. Garde du temps pour déneiger ta voiture au retour.</p>
+        </article>
+        <article class="moyen apparait" data-delai="2">
+          <span class="moyen-num main">en autobus</span>
+          <h3>Pas ce soir-là</h3>
+          <p>{autobus.note}</p>
+          <p class="discret petit">{autobus.adapte} <a href={autobus.horaire} target="_blank" rel="noopener">Horaire des Fêtes de la STS</a></p>
+        </article>
+        <article class="moyen apparait" data-delai="3">
+          <span class="moyen-num main">en hiver</span>
+          <h3>Le froid du 31</h3>
+          <p>Habille-toi en couches, garde des bottes aux pieds et des chaussures dans un sac. Charge ton téléphone, et si tu rentres en taxi, réserve-le à l'avance : la nuit du jour de l'An, ils sont très demandés.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc-serre bloc nuit" aria-label="Encore une question">
+    <div class="cadre aide">
+      <p class="aide-mot">Perdu en chemin ? Appelle-nous, on te guide.</p>
+      <a class="btn btn-or" href={event.phoneHref}>{event.phone}</a>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Copier l'adresse dans le presse-papiers.
+  document.querySelectorAll<HTMLButtonElement>('[data-copier]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const ok = document.querySelector<HTMLElement>('[data-copie-ok]');
+      try {
+        await navigator.clipboard.writeText(b.dataset.copier || '');
+        if (ok) ok.textContent = 'adresse copiée, tu peux la coller où tu veux';
+      } catch {
+        if (ok) ok.textContent = b.dataset.copier || '';
+      }
+    });
+  });
+</script>
+
+<style>
+  .carte-grille { align-items: center; }
+  .adresse { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); }
+  .adresse span { display: block; font-family: var(--f-texte); font-size: 0.38em; margin-top: 0.8rem; color: var(--encre-douce); letter-spacing: 0; }
+  .etiquette { font-weight: 600; margin-bottom: 0.7rem; }
+  .petit-btn { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.95rem; }
+  .copie-ok { font-size: 1.5rem; min-height: 1.6rem; transform: rotate(-2deg); transform-origin: left; }
+
+  .moyens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.5rem, 6vw, 4rem); }
+  .moyen { border-top: 1px solid rgba(230, 207, 163, 0.2); padding: 1.4rem 0 2rem; }
+  .moyen:nth-child(even) { margin-top: 0; }
+  @media (min-width: 1100px) { .moyen:nth-child(even) { margin-top: 3rem; } }
+  .nuit-avis { margin-top: clamp(2rem, 5vw, 3rem); max-width: 46rem; }
+  .avis-titre { font-family: var(--f-titre); font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--or-vif); }
+  .nuit-avis a { color: var(--or-vif); }
+  .moyen-fort .moyen-num { color: var(--or-vif); }
+  .moyen-fort h3 { color: var(--or-vif); }
+  .moyen-num { font-size: 1.6rem; display: block; transform: rotate(-3deg); transform-origin: left; margin-bottom: 0.4rem; }
+  .moyen h3 { margin-bottom: 1rem; }
+  .moyen p { font-size: 1.02rem; }
+  .moyen a { color: var(--or-vif); }
+  .parcs { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.7rem; font-size: 1rem; }
+  .parcs span { display: block; color: color-mix(in srgb, var(--champagne) 72%, transparent); font-size: 0.95rem; }
+
+  .aide { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+  .aide-mot { font-family: var(--f-titre); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); margin: 0; line-height: 1.1; }
+</style>

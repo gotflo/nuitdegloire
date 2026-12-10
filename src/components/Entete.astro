@@ -1,0 +1,155 @@
+---
+import { pages, page } from '../data/pages.js';
+import { event } from '../data/event.js';
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+
+// la barre du haut : les pages qu'on cherche le plus, l'invitation a son propre bouton
+const barre = pages.filter((p) => p.id !== 'inviter' && p.id !== 'verset');
+const inviter = page('inviter');
+---
+<header class="entete" data-entete>
+  <div class="entete-barre">
+    <a class="marque" href="/" aria-label="Nuit de Gloire 26-27, Église Vases d'Honneur Chicoutimi : accueil">
+      <img class="marque-vh" src="/img/vh-or.png" width="229" height="198" alt="" />
+      <span class="marque-texte">
+        <span class="marque-nom">Nuit de Gloire</span>
+        <span class="marque-lieu">Vases d'Honneur Chicoutimi</span>
+      </span>
+    </a>
+
+    <nav class="nav-large" aria-label="Navigation principale">
+      <ul>
+        {barre.map((l) => (
+          <li><a href={l.href} aria-current={active === l.id ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn-or entete-cta" href={inviter.href} aria-current={active === 'inviter' ? 'page' : undefined}>{inviter.label}</a>
+
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-plein" data-menu-bouton>
+      <span class="menu-mot">Menu</span>
+      <span class="menu-traits" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="menu-plein" id="menu-plein" data-menu hidden>
+    <nav aria-label="Toutes les pages">
+      <ol class="sommaire">
+        <li><a href="/" aria-current={active === 'accueil' ? 'page' : undefined}><span class="num">00</span><span class="titre">Accueil</span><span class="note main">la nuit du 31</span></a></li>
+        {pages.map((l, i) => (
+          <li><a href={l.href} aria-current={active === l.id ? 'page' : undefined}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="titre">{l.label}</span><span class="note main">{l.note}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="menu-pied">
+      <img src="/img/vh-or.png" width="229" height="198" alt="" loading="lazy" />
+      <p>
+        <a href={event.links.main}>{event.host}</a><br />
+        <span>{event.hostAlt} · 70, rue Racine Est · le 31 décembre dès 21 h</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .entete { position: fixed; inset: 0 0 auto 0; z-index: 50; }
+  .entete-barre {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 0.85rem var(--bord); padding-top: max(0.85rem, env(safe-area-inset-top));
+    color: var(--champagne);
+    transition: background-color 0.5s var(--doux), box-shadow 0.5s var(--doux), padding 0.5s var(--doux), color 0.4s;
+  }
+  :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .entete-barre { color: var(--encre); }
+  :global(.entete.defile) .entete-barre {
+    background: rgba(22, 12, 8, 0.94);
+    box-shadow: 0 1px 0 rgba(230, 207, 163, 0.1);
+    padding-block: 0.55rem;
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    :global(.entete.defile) .entete-barre { background: rgba(22, 12, 8, 0.86); backdrop-filter: blur(10px) saturate(1.2); }
+  }
+
+  .marque { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-right: auto; white-space: nowrap; min-height: 2.75rem; }
+  .marque-vh { width: auto; height: 2.3rem; filter: drop-shadow(0 0 10px rgba(242, 207, 99, 0.25)); transition: height 0.5s var(--doux); }
+  :global(.entete.defile) .marque-vh { height: 2rem; }
+  :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .marque-vh { filter: brightness(0.82) saturate(1.25); }
+  .marque-texte { display: grid; gap: 0.18rem; padding-left: 0.75rem; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .marque-nom { font-family: var(--f-titre); font-size: 1.22rem; line-height: 1; letter-spacing: -0.01em; }
+  .marque-lieu { font-size: 0.64rem; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or); }
+  :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .marque-lieu { color: var(--terracotta-fonce); }
+  @media (max-width: 360px) { .marque-texte { border-left: 0; padding-left: 0; } .marque { gap: 0.5rem; } .marque-lieu { letter-spacing: 0.08em; } }
+
+  .nav-large { display: none; }
+  .nav-large ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  .nav-large a { text-decoration: none; font-size: 0.98rem; font-weight: 500; position: relative; padding: 0.4rem 0; white-space: nowrap; }
+  .nav-large a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.05rem; height: 1.5px; background: var(--or);
+    transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--doux);
+  }
+  .nav-large a:hover::after, .nav-large a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .nav-large a::after { background: var(--terracotta); }
+
+  .entete-cta { min-height: 2.6rem; padding: 0.55rem 1rem; font-size: 0.95rem; display: none; }
+
+  .menu-bouton {
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 0.2rem 0.4rem 0.6rem;
+    background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .menu-traits { display: grid; gap: 5px; width: 1.4rem; }
+  .menu-traits span { height: 1.5px; background: currentColor; transition: transform 0.45s var(--doux); }
+  .menu-traits span:last-child { width: 70%; justify-self: end; }
+  .menu-bouton[aria-expanded='true'] .menu-traits span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-bouton[aria-expanded='true'] .menu-traits span:last-child { width: 100%; transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (min-width: 640px) { .entete-cta { display: inline-flex; } }
+  @media (min-width: 1180px) { .nav-large { display: block; } }
+  /* le mot « Menu » reste lu par les lecteurs d'écran, seul le pictogramme s'affiche */
+  @media (max-width: 439px), (min-width: 1180px) {
+    .menu-bouton { padding-inline: 0.5rem 0.1rem; min-width: 2.75rem; justify-content: center; }
+    .menu-bouton .menu-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+
+  .menu-plein {
+    position: fixed; inset: 0; z-index: -1; overflow-y: auto;
+    background: var(--nuit-2); color: var(--champagne);
+    padding: 6.5rem var(--bord) 2.5rem;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  }
+  .menu-plein[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-plein.ouvre { animation: menu-ouvre 0.55s var(--doux); }
+    .menu-plein.ouvre .sommaire li { animation: menu-ligne 0.7s var(--doux) both; }
+    .menu-plein.ouvre .sommaire li:nth-child(2) { animation-delay: 0.04s; }
+    .menu-plein.ouvre .sommaire li:nth-child(3) { animation-delay: 0.08s; }
+    .menu-plein.ouvre .sommaire li:nth-child(4) { animation-delay: 0.12s; }
+    .menu-plein.ouvre .sommaire li:nth-child(5) { animation-delay: 0.16s; }
+    .menu-plein.ouvre .sommaire li:nth-child(6) { animation-delay: 0.2s; }
+    .menu-plein.ouvre .sommaire li:nth-child(7) { animation-delay: 0.24s; }
+    .menu-plein.ouvre .sommaire li:nth-child(8) { animation-delay: 0.28s; }
+  }
+  @keyframes menu-ouvre { from { opacity: 0; } }
+  @keyframes menu-ligne { from { opacity: 0; transform: translateY(10px); } }
+
+  .sommaire { list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 60rem; border-top: 1px solid rgba(230, 207, 163, 0.14); }
+  .sommaire li { border-bottom: 1px solid rgba(230, 207, 163, 0.14); }
+  .sommaire a {
+    display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; column-gap: 0.8rem;
+    padding: 0.85rem 0; text-decoration: none;
+  }
+  .sommaire .num { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--or); font-variant-numeric: tabular-nums lining-nums; }
+  .sommaire .titre { font-family: var(--f-titre); font-size: clamp(1.75rem, 1.2rem + 3vw, 3.2rem); line-height: 1.05; transition: color 0.3s, transform 0.5s var(--doux); }
+  .sommaire .note { grid-column: 2; font-size: 1.25rem; color: color-mix(in srgb, var(--champagne) 62%, transparent); }
+  .sommaire a:hover .titre, .sommaire a[aria-current='page'] .titre { color: var(--or-vif); transform: translateX(0.4rem); }
+  @media (min-width: 760px) {
+    .sommaire a { grid-template-columns: 3rem 1fr auto; }
+    .sommaire .note { grid-column: 3; }
+  }
+  .menu-pied { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: left; font-size: 0.95rem; color: color-mix(in srgb, var(--champagne) 70%, transparent); }
+  .menu-pied img { width: auto; height: 2.6rem; flex: none; }
+  .menu-pied p { margin: 0; line-height: 1.45; }
+  .menu-pied a { color: var(--champagne); font-weight: 600; text-decoration: none; }
+  .menu-pied a:hover { text-decoration: underline; }
+  .menu-pied span { font-size: 0.88rem; }
+</style>

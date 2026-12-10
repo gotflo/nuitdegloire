@@ -1,0 +1,101 @@
+---
+// La lampe d'argile : un vase de terre rempli d'huile, allumé au milieu de la nuit.
+// Dessin fait main en SVG. La flamme s'allume au chargement puis vacille doucement.
+interface Props { id?: string; class?: string; eteinte?: boolean }
+const { id = 'lampe', class: cls = '', eteinte = false } = Astro.props;
+const g = (n: string) => `${id}-${n}`;
+---
+<svg class={`lampe ${cls} ${eteinte ? 'eteinte' : ''}`} viewBox="0 0 420 260" role="img" aria-label="Une lampe à huile en argile, allumée">
+  <defs>
+    <radialGradient id={g('argile')} cx="0.86" cy="0.32" r="0.95">
+      <stop offset="0" stop-color="#e58b5c" />
+      <stop offset="0.38" stop-color="#c05c33" />
+      <stop offset="0.8" stop-color="#8a3c1f" />
+      <stop offset="1" stop-color="#5e2713" />
+    </radialGradient>
+    <radialGradient id={g('halo')} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="#f2cf63" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#c05c33" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={g('flamme')} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c05c33" />
+      <stop offset="0.28" stop-color="#f2a93b" />
+      <stop offset="0.7" stop-color="#f2cf63" />
+      <stop offset="1" stop-color="#fff1c9" />
+    </linearGradient>
+    <filter id={g('main')} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="2.6" />
+    </filter>
+    <filter id={g('flou')}><feGaussianBlur stdDeviation="2.2" /></filter>
+  </defs>
+
+  <!-- lueur -->
+  <circle class="lampe-halo" cx="356" cy="112" r="150" fill={`url(#${g('halo')})`} />
+
+  <!-- ombre au sol -->
+  <ellipse cx="196" cy="236" rx="150" ry="9" fill="#000" opacity="0.35" filter={`url(#${g('flou')})`} />
+
+  <g filter={`url(#${g('main')})`}>
+    <!-- anse -->
+    <path d="M78 150 C34 138 28 196 74 188" fill="none" stroke="#7d3519" stroke-width="13" stroke-linecap="round" />
+    <path d="M78 150 C34 138 28 196 74 188" fill="none" stroke="#2a1810" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+    <!-- corps -->
+    <path d="M62 168 C60 126 122 110 186 110 C236 110 266 120 294 136 L350 143 C368 145 377 160 366 171 L304 180 C284 200 246 218 186 218 C116 218 64 204 62 168 Z"
+          fill={`url(#${g('argile')})`} stroke="#2a1810" stroke-width="2" stroke-linejoin="round" />
+    <!-- pied -->
+    <path d="M136 214 C150 226 226 226 240 214" fill="none" stroke="#2a1810" stroke-width="2" stroke-linecap="round" />
+    <!-- trou de remplissage -->
+    <ellipse cx="168" cy="125" rx="27" ry="6.5" fill="#2b1911" stroke="#2a1810" stroke-width="1.8" />
+    <path d="M144 127 C156 133 182 133 194 127" fill="none" stroke="#f0a679" stroke-width="1.4" opacity="0.5" />
+    <!-- décor gravé : une ligne de points, comme faite au bout du doigt -->
+    <path d="M86 176 C130 196 236 197 292 170" fill="none" stroke="#fbd3b4" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 11" opacity="0.55" />
+    <path d="M100 158 C140 168 230 168 280 150" fill="none" stroke="#2a1810" stroke-width="1.3" opacity="0.35" />
+    <!-- reflet de la flamme sur l'argile -->
+    <path d="M250 124 C276 130 300 138 320 141" fill="none" stroke="#ffd9a8" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+  </g>
+
+  <!-- flamme -->
+  <g class="lampe-flamme">
+    <g class="lampe-flamme-b">
+      <path d="M357 46 C371 82 392 104 381 130 C374 147 346 150 339 134 C330 112 349 90 357 46 Z" fill={`url(#${g('flamme')})`} />
+      <path d="M359 92 C366 108 374 118 368 131 C364 139 350 140 347 131 C343 120 353 110 359 92 Z" fill="#fff6dc" opacity="0.9" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .lampe { width: 100%; height: auto; overflow: visible; }
+  .lampe-flamme { transform-origin: 359px 140px; transform-box: view-box; }
+  .lampe-flamme-b { transform-origin: 359px 140px; transform-box: view-box; }
+  .lampe-halo { transform-origin: 356px 112px; transform-box: view-box; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lampe-flamme { animation: allume 1.6s var(--doux) 0.35s both, vacille 3.7s ease-in-out 2s infinite; }
+    .lampe-flamme-b { animation: danse 2.3s ease-in-out 2s infinite; }
+    .lampe-halo { animation: halo-allume 2.2s ease-out 0.4s both, halo 5.3s ease-in-out 2.6s infinite; }
+  }
+  /* la flamme s'allume quand la lampe arrive à l'écran */
+  :global(.js .apparait:not(.vu)) .lampe-flamme, :global(.js .apparait:not(.vu)) .lampe-flamme-b, :global(.js .apparait:not(.vu)) .lampe-halo { animation-play-state: paused; }
+  .eteinte .lampe-flamme, .eteinte .lampe-halo { animation: none; opacity: 0; }
+
+  @keyframes allume {
+    0% { transform: scale(0.05, 0.02); opacity: 0; }
+    45% { transform: scale(0.7, 1.12); opacity: 1; }
+    100% { transform: scale(1, 1); opacity: 1; }
+  }
+  @keyframes vacille {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    22% { transform: scale(0.97, 1.04) skewX(-2.2deg); }
+    51% { transform: scale(1.02, 0.97) skewX(1.6deg); }
+    77% { transform: scale(0.98, 1.03) skewX(-0.8deg); }
+  }
+  @keyframes danse {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(1.6deg); }
+    70% { transform: rotate(-1.4deg); }
+  }
+  @keyframes halo-allume { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes halo { 50% { opacity: 0.78; transform: scale(0.95); } }
+</style>

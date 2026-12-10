@@ -1,0 +1,56 @@
+---
+// La règle de la veillée : sur grand écran, une petite flamme descend de 21 h à 1 h
+// à mesure qu'on lit la page. Purement décoratif.
+const heures = ['21 h', '22 h', '23 h', 'minuit', '1 h'];
+---
+<div class="veille" aria-hidden="true" data-veille-regle>
+  <ol>
+    {heures.map((h) => <li class={h === 'minuit' ? 'minuit' : ''}>{h}</li>)}
+  </ol>
+  <span class="veille-flamme"></span>
+</div>
+
+<script>
+  const regle = document.querySelector<HTMLElement>('[data-veille-regle]');
+  if (regle && matchMedia('(min-width: 1280px)').matches) {
+    let prevu = false;
+    const maj = () => {
+      prevu = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      regle.style.setProperty('--p', p.toFixed(4));
+      regle.classList.toggle('apres-minuit', p >= 0.74);
+    };
+    addEventListener('scroll', () => { if (!prevu) { prevu = true; requestAnimationFrame(maj); } }, { passive: true });
+    addEventListener('resize', maj);
+    maj();
+  }
+</script>
+
+<style>
+  .veille { display: none; }
+  @media (min-width: 1280px) {
+    .veille {
+      --p: 0;
+      display: block; position: fixed; z-index: 40; left: 1.4rem; top: 50%; height: 46vh; transform: translateY(-50%);
+      width: 3.4rem; pointer-events: none;
+    }
+    .veille ol {
+      list-style: none; margin: 0; padding: 0; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-left: 1px solid rgba(201, 119, 79, 0.55);
+    }
+    .veille li { font-size: 0.72rem; letter-spacing: 0.08em; color: #c9774f; padding-left: 0.7rem; position: relative; line-height: 1; }
+    .veille li::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.4rem; height: 1px; background: rgba(201, 119, 79, 0.7); }
+    .veille li.minuit { font-family: var(--f-main); font-size: 1.15rem; letter-spacing: 0; color: #d8a93a; }
+    .veille-flamme {
+      position: absolute; left: -0.3rem; top: calc(var(--p) * 100%); width: 0.6rem; height: 0.8rem;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff1c9, #f2cf63 45%, #c05c33);
+      box-shadow: 0 0 10px 3px rgba(242, 207, 99, 0.55);
+      transform: translateY(-50%);
+      transition: top 0.25s linear, box-shadow 0.6s;
+    }
+    .veille.apres-minuit .veille-flamme { box-shadow: 0 0 16px 6px rgba(242, 207, 99, 0.8); }
+  }
+</style>

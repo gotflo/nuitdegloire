@@ -1,0 +1,116 @@
+---
+import Page from '../layouts/Page.astro';
+import Lampe from '../components/Lampe.astro';
+import { versets } from '../data/versets.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+// Le tirage s'ouvre à minuit, heure de Chicoutimi (?verset=ouvert pour essayer avant).
+const ouverture = '2027-01-01T00:00:00-05:00';
+---
+<Page
+  title="Un verset pour 2027 | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Après minuit, le 31 décembre, découvre ton verset pour 2027 et garde-le avec toi toute l'année. Une page de la Nuit de Gloire de l'Église Vases d'Honneur Chicoutimi."
+  active="verset"
+  jsonLd={breadcrumbJsonLd([{ name: 'Un verset pour 2027', path: '/mon-verset' }])}
+>
+  <header class="tete-page nuit lueur verset-tete" data-ouverture={ouverture}>
+    <div class="cadre verset-grille">
+      <div>
+        <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Un verset pour 2027</span></nav>
+        <p class="repere">Un verset pour 2027</p>
+        <h1 data-titre-ferme>Reviens après minuit.</h1>
+        <h1 data-titre-ouvert hidden>Une parole pour ton année.</h1>
+        <p class="chapo" data-texte-ferme>
+          Dans la nuit du 31 décembre, une fois passés les douze coups de minuit, cette page s'ouvre.
+          Tu écris ton prénom, et tu reçois un verset de la Bible à garder avec toi toute l'année 2027.
+        </p>
+        <p class="chapo" data-texte-ouvert hidden>
+          Prends un instant. Écris ton prénom, respire, et reçois le verset qui t'accompagnera en 2027.
+        </p>
+      </div>
+      <div class="verset-lampe" aria-hidden="true"><Lampe id="lampe-verset" /></div>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-label="Le tirage">
+    <div class="cadre">
+      <!-- fermé -->
+      <div class="ferme grille-2" data-ferme>
+        <div class="pile">
+          <p class="repere">Ouverture</p>
+          <p class="ferme-heure">1er janvier 2027, 0 h 00</p>
+          <p class="discret">Heure de Chicoutimi. Ajoute la page à tes favoris pour la retrouver vite, le soir venu.</p>
+        </div>
+        <ol class="etapes">
+          <li><span class="main">avant minuit</span> On prie, on loue, on traverse ensemble.</li>
+          <li><span class="main">après minuit</span> Tu reviens ici et tu écris ton prénom.</li>
+          <li><span class="main">et puis</span> Tu lis ton verset, tu le médites, tu le gardes. Tu peux l'envoyer ou l'enregistrer en image.</li>
+        </ol>
+      </div>
+
+      <!-- ouvert -->
+      <div class="ouvert" data-ouvert hidden>
+        <form class="tirage" data-tirage novalidate>
+          <div class="champ">
+            <label for="v-prenom">Ton prénom</label>
+            <input id="v-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="40" required />
+          </div>
+          <button class="btn" type="submit">Recevoir mon verset</button>
+        </form>
+
+        <article class="carte-verset" data-carte hidden aria-live="polite">
+          <p class="carte-pour main" data-pour></p>
+          <blockquote>
+            <p class="carte-texte" data-texte></p>
+            <cite data-ref></cite>
+          </blockquote>
+          <p class="carte-pied">Mon verset pour 2027 · Nuit de Gloire, Chicoutimi</p>
+        </article>
+        <div class="actions carte-actions" data-carte-actions hidden>
+          <a class="btn" data-verset-whatsapp href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+          <button class="btn btn-trait" type="button" data-verset-copier>Copier</button>
+          <button class="btn btn-trait" type="button" data-verset-image>Enregistrer en image</button>
+        </div>
+        <p class="main carte-etat" data-verset-etat aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script define:vars={{ versets }} is:inline>
+  window.__VERSETS__ = versets;
+</script>
+<script>
+  import { mountVerset } from '../scripts/verset.js';
+  mountVerset();
+</script>
+
+<style>
+  .verset-grille { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 960px) { .verset-grille { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+  .verset-lampe { max-width: 24rem; justify-self: end; width: 100%; }
+  @media (max-width: 959px) { .verset-lampe { display: none; } }
+  .ferme { align-items: start; }
+  .ferme-heure { font-family: var(--f-titre); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.05; margin: 0; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+  .etapes .main { display: block; font-size: 1.6rem; color: var(--terracotta); transform: rotate(-2deg); transform-origin: left; }
+
+  .tirage { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; max-width: 34rem; }
+  .tirage .champ { flex: 1 1 14rem; }
+  .carte-verset {
+    margin-top: clamp(2.5rem, 6vw, 4rem); max-width: 46rem; padding: clamp(1.8rem, 5vw, 3.2rem);
+    background: radial-gradient(120% 80% at 90% 0%, rgba(242, 207, 99, 0.18), transparent 55%), linear-gradient(170deg, #241510, #160c08 75%);
+    color: var(--champagne); border-radius: 4px 14px 6px 12px; box-shadow: 0 40px 70px -40px rgba(42, 24, 16, 0.9);
+  }
+  .carte-pour { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem); color: var(--or-vif); margin: 0 0 1rem; transform: rotate(-2deg); transform-origin: left; }
+  .carte-verset blockquote { margin: 0; }
+  .carte-texte { font-style: italic; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.4; margin-bottom: 1rem; }
+  .carte-verset cite { font-style: normal; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or); }
+  .carte-pied { margin: 2rem 0 0; font-size: 0.85rem; color: color-mix(in srgb, var(--champagne) 65%, transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .carte-verset:not([hidden]) { animation: devoile 1.4s var(--doux); }
+    .carte-verset:not([hidden]) .carte-texte { animation: devoile 1.8s var(--doux) 0.3s both; }
+  }
+  @keyframes devoile { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+  .carte-actions { margin-top: 1.6rem; }
+  .carte-etat { font-size: 1.5rem; min-height: 1.8rem; margin-top: 0.8rem; color: var(--terracotta-fonce); }
+</style>

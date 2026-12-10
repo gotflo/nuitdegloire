@@ -1,0 +1,156 @@
+---
+import Page from '../layouts/Page.astro';
+import Agenda from '../components/Agenda.astro';
+import TraitMain from '../components/TraitMain.astro';
+import { event } from '../data/event.js';
+import { faq } from '../data/faq.js';
+import { eventJsonLd, breadcrumbJsonLd, faqJsonLd } from '../data/seo.js';
+
+const liste = [
+  { id: 'agenda', html: 'Je note le <strong>jeudi 31 décembre, dès 21 h</strong>, dans mon agenda.' },
+  { id: 'tenue', html: 'Je choisis ma tenue : du <strong>terracotta</strong>, avec du champagne ou de l\'or.' },
+  { id: 'invite', html: 'J\'invite quelqu\'un à venir avec moi. <a href="/inviter">Préparer une invitation</a>' },
+  { id: 'trajet', html: 'Je prévois mon trajet et mon stationnement. <a href="/comment-se-rendre">Voir la carte</a>' },
+  { id: 'chaud', html: 'Je m\'habille chaudement, et je pense à des chaussures pour l\'intérieur.' },
+  { id: 'bible', html: 'J\'apporte ma Bible et de quoi noter ce que Dieu me dira pour 2027.' },
+  { id: 'retour', html: 'Je prévois mon retour après minuit : une voiture, un covoiturage ou un taxi.' },
+];
+---
+<Page
+  title="Bon à savoir : heure, tenue, questions | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Heure, lieu, entrée libre, code vestimentaire terracotta et champagne, enfants, froid, stationnement : tout ce qu'il faut savoir avant la Nuit de Gloire du 31 décembre 2026 à Chicoutimi."
+  active="infos"
+  jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: 'Bon à savoir', path: '/infos-pratiques' }]), faqJsonLd(faq)]}
+>
+  <header class="tete-page nuit lueur">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Bon à savoir</span></nav>
+      <p class="repere">Bon à savoir</p>
+      <h1>Tout pour arriver le cœur léger.</h1>
+      <p class="chapo">L'heure, la tenue, le froid, les enfants : voici ce qu'on aimerait que tu saches avant le 31. Le reste, on le vivra ensemble.</p>
+      <div class="actions" style="margin-top: 2rem">
+        <Agenda trait={false} />
+        <a class="btn btn-trait" href="/comment-se-rendre">Voir l'itinéraire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- L'essentiel -->
+  <section class="bloc papier" aria-labelledby="titre-essentiel">
+    <div class="cadre">
+      <p class="repere apparait">À retenir</p>
+      <h2 id="titre-essentiel" class="apparait" data-delai="1">L'essentiel, en six lignes.</h2>
+      <dl class="essentiel">
+        <div class="apparait"><dt>Le jour</dt><dd>{event.dateLabel}</dd><p>La dernière nuit de l'année.</p></div>
+        <div class="apparait" data-delai="1"><dt>L'heure</dt><dd>Dès 21 h</dd><p>Et on traverse minuit ensemble.</p></div>
+        <div class="apparait" data-delai="2"><dt>Le lieu</dt><dd>70, rue Racine Est</dd><p>Chicoutimi (Saguenay), {event.place.postalCode}. <a href="/comment-se-rendre">La carte</a></p></div>
+        <div class="apparait"><dt>L'entrée</dt><dd>Libre</dd><p>Sans billet ni inscription.</p></div>
+        <div class="apparait" data-delai="1"><dt>La tenue</dt><dd>Terracotta</dd><p>Avec du champagne ou de l'or. <a href="/#tenue">Les couleurs</a></p></div>
+        <div class="apparait" data-delai="2"><dt>Pour qui</dt><dd>Pour toi</dd><p>Seul, en famille, entre amis, croyant ou curieux.</p></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Ma liste -->
+  <section class="bloc nuit-2" id="preparer" aria-labelledby="titre-liste">
+    <div class="cadre grille-2 decale">
+      <div class="pile colle">
+        <p class="repere apparait">Ma liste avant de partir</p>
+        <h2 id="titre-liste" class="apparait" data-delai="1">Je me prépare dès maintenant.</h2>
+        <p class="apparait discret" data-delai="2">Coche au fur et à mesure. Ta liste reste enregistrée sur ce téléphone ou cet ordinateur, pour la reprendre plus tard.</p>
+        <p class="liste-etat main apparait" data-delai="3" data-liste-etat aria-live="polite">rien de coché pour l'instant</p>
+      </div>
+      <ul class="liste" data-liste>
+        {liste.map((it, i) => (
+          <li class="apparait" data-delai={String(Math.min(i, 4))}>
+            <label class="liste-ligne">
+              <input type="checkbox" name={it.id} data-liste-item />
+              <span class="liste-case" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M6 17 C9 19 11 22 13 25 C16 17 21 10 28 5" pathLength="1" /></svg>
+              </span>
+              <span class="liste-texte" set:html={it.html} />
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="bloc papier" id="questions" aria-labelledby="titre-questions">
+    <div class="cadre grille-2 decale">
+      <div class="pile colle">
+        <p class="repere apparait">Questions fréquentes</p>
+        <h2 id="titre-questions" class="apparait" data-delai="1">Les questions qu'on nous pose souvent.</h2>
+        <TraitMain />
+        <p class="apparait discret" data-delai="2">
+          Pas de réponse à ta question ? Appelle-nous au <a href={event.phoneHref}>{event.phone}</a>
+          ou écris à <a href={`mailto:${event.email}`}>{event.email}</a>.
+        </p>
+      </div>
+      <div class="questions apparait">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}<span class="plus" aria-hidden="true"></span></summary>
+            <div class="reponse"><p set:html={f.html} /></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  // Liste de préparation, gardée dans le navigateur (aucun envoi).
+  const CLE = 'ndg-liste-2026';
+  const boites = [...document.querySelectorAll<HTMLInputElement>('[data-liste-item]')];
+  const etat = document.querySelector<HTMLElement>('[data-liste-etat]');
+  let gardees: Record<string, boolean> = {};
+  try { gardees = JSON.parse(localStorage.getItem(CLE) || '{}'); } catch { gardees = {}; }
+
+  const phrase = (n: number, total: number) => {
+    if (n === 0) return "rien de coché pour l'instant";
+    if (n === total) return 'tout est prêt. on t\'attend le 31 !';
+    if (n >= total - 2) return `${n} sur ${total}, tu y es presque`;
+    return `${n} sur ${total}, c'est un bon début`;
+  };
+  const maj = () => {
+    const n = boites.filter((b) => b.checked).length;
+    if (etat) etat.textContent = phrase(n, boites.length);
+  };
+  boites.forEach((b) => {
+    b.checked = !!gardees[b.name];
+    b.addEventListener('change', () => {
+      gardees[b.name] = b.checked;
+      try { localStorage.setItem(CLE, JSON.stringify(gardees)); } catch { /* navigation privée */ }
+      maj();
+    });
+  });
+  maj();
+</script>
+
+<style>
+  .colle { align-self: start; }
+  @media (min-width: 900px) { .colle { position: sticky; top: 7rem; } }
+
+  .essentiel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0; margin: clamp(2.5rem, 6vw, 4rem) 0 0; border-top: 1px solid rgba(42, 24, 16, 0.22); }
+  .essentiel > div { padding: 1.5rem 1.5rem 1.6rem 0; border-bottom: 1px solid rgba(42, 24, 16, 0.22); }
+  .essentiel dt { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta-fonce); }
+  .essentiel dd { margin: 0.35rem 0 0.4rem; font-family: var(--f-titre); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.05; }
+  .essentiel p { font-size: 0.98rem; color: var(--encre-douce); margin: 0; }
+
+  .liste-etat { font-size: 1.7rem; transform: rotate(-2deg); transform-origin: left; min-height: 1.2em; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }
+  .liste li { border-bottom: 1px solid rgba(230, 207, 163, 0.14); }
+  .liste-ligne { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; align-items: start; padding: 1.15rem 0.2rem; cursor: pointer; }
+  .liste-ligne input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .liste-case { width: 2rem; height: 2rem; border: 1.5px solid rgba(230, 207, 163, 0.55); border-radius: 4px 9px 5px 7px; position: relative; transition: border-color 0.3s, background-color 0.3s; }
+  .liste-case svg { position: absolute; inset: -0.35rem -0.5rem -0.2rem -0.15rem; width: calc(100% + 0.65rem); height: calc(100% + 0.55rem); overflow: visible; }
+  .liste-case path { fill: none; stroke: var(--or-vif); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.55s var(--doux); }
+  .liste-ligne input:checked + .liste-case { border-color: var(--or); background: rgba(242, 207, 99, 0.08); }
+  .liste-ligne input:checked + .liste-case path { stroke-dashoffset: 0; }
+  .liste-ligne input:focus-visible + .liste-case { outline: 2px solid var(--or-vif); outline-offset: 3px; }
+  .liste-texte { padding-top: 0.2rem; transition: color 0.4s; }
+  .liste-ligne input:checked ~ .liste-texte { color: color-mix(in srgb, var(--champagne) 62%, transparent); }
+  .liste-texte :global(a) { color: var(--or-vif); margin-left: 0.3rem; white-space: nowrap; }
+</style>
