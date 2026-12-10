@@ -8,6 +8,7 @@ DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 
 AddType text/calendar .ics
+AddType application/manifest+json .webmanifest
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
