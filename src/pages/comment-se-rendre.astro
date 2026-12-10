@@ -10,8 +10,8 @@ const partage = `On se retrouve à la Nuit de Gloire le 31 décembre dès 21 h :
 const covoit = `Je vais à la Nuit de Gloire le 31 décembre (70, rue Racine Est, Chicoutimi, dès 21 h). J'ai de la place dans ma voiture : qui veut venir avec moi ?`;
 ---
 <Page
-  title="Itinéraire et stationnement | Nuit de Gloire au 70 rue Racine Est, Chicoutimi"
-  description="Itinéraire, carte du centre-ville, stationnement, autobus de la STS et covoiturage pour venir à la Nuit de Gloire du 31 décembre 2026, au 70 rue Racine Est à Chicoutimi (Saguenay)."
+  title="Itinéraire et stationnement | Nuit de Gloire, Chicoutimi"
+  description="Carte, stationnement de nuit et covoiturage pour venir à la Nuit de Gloire du 31 décembre 2026, au 70 rue Racine Est à Chicoutimi."
   active="venir"
   jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: 'Itinéraire', path: '/comment-se-rendre' }])]}
 >
@@ -20,7 +20,7 @@ const covoit = `Je vais à la Nuit de Gloire le 31 décembre (70, rue Racine Est
       <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Itinéraire</span></nav>
       <p class="repere">Itinéraire</p>
       <h1>70, rue Racine Est. On laisse la lumière allumée.</h1>
-      <p class="chapo">Au cœur du centre-ville de Chicoutimi, là où l'on se retrouve chaque semaine. Voici comment y arriver sans stress, même par grand froid.</p>
+      <p class="chapo">En plein centre-ville de Chicoutimi, là où l'on se retrouve chaque semaine. Voici comment y arriver sans stress, même par grand froid.</p>
     </div>
   </header>
 
@@ -83,7 +83,7 @@ const covoit = `Je vais à la Nuit de Gloire le 31 décembre (70, rue Racine Est
           <span class="moyen-num main">en autobus</span>
           <h3>Pas ce soir-là</h3>
           <p>{autobus.note}</p>
-          <p class="discret petit">{autobus.adapte} <a href={autobus.horaire} target="_blank" rel="noopener">Horaire des Fêtes de la STS</a></p>
+          <p class="discret petit">{autobus.adapte} Horaires des Fêtes de la STS : <a href={autobus.horaire} target="_blank" rel="noopener">autobus</a>, <a href={autobus.horaireAdapte} target="_blank" rel="noopener">transport adapté</a>.</p>
         </article>
         <article class="moyen apparait" data-delai="3">
           <span class="moyen-num main">en hiver</span>

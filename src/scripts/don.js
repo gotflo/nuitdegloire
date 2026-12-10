@@ -18,10 +18,10 @@ export function mountDon({ clientId, currency = 'CAD', locale = 'fr_CA' } = {}) 
     boutons.forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     if (custom) custom.value = '';
   }));
+  // Un montant écrit remplace les boutons ; 100 $ ne revient que si le champ est vidé.
   custom?.addEventListener('input', () => {
-    const libre = custom.value && Number(custom.value) >= 1;
     boutons.forEach((x) => { x.classList.toggle('active', false); x.setAttribute('aria-pressed', 'false'); });
-    if (!libre) { const d = boutons.find((x) => x.dataset.amount === '100'); d?.classList.add('active'); d?.setAttribute('aria-pressed', 'true'); }
+    if (!custom.value) { const d = boutons.find((x) => x.dataset.amount === '100'); d?.classList.add('active'); d?.setAttribute('aria-pressed', 'true'); }
   });
 
   // Mot pour l'équipe
@@ -47,7 +47,7 @@ export function mountDon({ clientId, currency = 'CAD', locale = 'fr_CA' } = {}) 
   // Repli : PayPal indisponible
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!montant()) { dire('Choisis ou écris un montant avant de continuer.', false); return; }
+    if (!montant()) { dire("Choisis un montant, ou écris un montant d'au moins 1 $.", false); return; }
     dire('Le paiement en ligne n\'est pas disponible pour le moment. Tu peux donner pendant la soirée, ou écrire à <a href="mailto:contact@evhca.com">contact@evhca.com</a> pour connaître les autres façons de donner.', false);
   });
 
@@ -58,9 +58,9 @@ export function mountDon({ clientId, currency = 'CAD', locale = 'fr_CA' } = {}) 
     submitBtn.style.display = 'none';
     container.hidden = false;
     window.paypal.Buttons({
-      style: { layout: 'vertical', shape: 'rect', color: 'gold', label: 'donate', tagline: false },
+      style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'donate', tagline: false },
       onClick: (data, actions) => {
-        if (!montant()) { dire('Choisis ou écris un montant avant de continuer.', false); return actions.reject(); }
+        if (!montant()) { dire("Choisis un montant, ou écris un montant d'au moins 1 $.", false); return actions.reject(); }
         return actions.resolve();
       },
       createOrder: (data, actions) => {

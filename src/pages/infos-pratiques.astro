@@ -17,8 +17,8 @@ const liste = [
 ];
 ---
 <Page
-  title="Bon à savoir : heure, tenue, questions | Nuit de Gloire 26-27 à Chicoutimi"
-  description="Heure, lieu, entrée libre, code vestimentaire terracotta et champagne, enfants, froid, stationnement : tout ce qu'il faut savoir avant la Nuit de Gloire du 31 décembre 2026 à Chicoutimi."
+  title="Bon à savoir | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Heure, entrée libre, tenue terracotta et champagne, enfants, froid, stationnement : tout pour préparer la Nuit de Gloire du 31 décembre à Chicoutimi."
   active="infos"
   jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: 'Bon à savoir', path: '/infos-pratiques' }]), faqJsonLd(faq)]}
 >
@@ -28,7 +28,7 @@ const liste = [
       <p class="repere">Bon à savoir</p>
       <h1>Tout pour arriver le cœur léger.</h1>
       <p class="chapo">L'heure, la tenue, le froid, les enfants : voici ce qu'on aimerait que tu saches avant le 31. Le reste, on le vivra ensemble.</p>
-      <div class="actions" style="margin-top: 2rem">
+      <div class="actions hide-apres" style="margin-top: 2rem">
         <Agenda trait={false} />
         <a class="btn btn-trait" href="/comment-se-rendre">Voir l'itinéraire</a>
       </div>
@@ -41,12 +41,12 @@ const liste = [
       <p class="repere apparait">À retenir</p>
       <h2 id="titre-essentiel" class="apparait" data-delai="1">L'essentiel, en six lignes.</h2>
       <dl class="essentiel">
-        <div class="apparait"><dt>Le jour</dt><dd>{event.dateLabel}</dd><p>La dernière nuit de l'année.</p></div>
-        <div class="apparait" data-delai="1"><dt>L'heure</dt><dd>Dès 21 h</dd><p>Et on traverse minuit ensemble.</p></div>
-        <div class="apparait" data-delai="2"><dt>Le lieu</dt><dd>70, rue Racine Est</dd><p>Chicoutimi (Saguenay), {event.place.postalCode}. <a href="/comment-se-rendre">La carte</a></p></div>
-        <div class="apparait"><dt>L'entrée</dt><dd>Libre</dd><p>Sans billet ni inscription.</p></div>
-        <div class="apparait" data-delai="1"><dt>La tenue</dt><dd>Terracotta</dd><p>Avec du champagne ou de l'or. <a href="/#tenue">Les couleurs</a></p></div>
-        <div class="apparait" data-delai="2"><dt>Pour qui</dt><dd>Pour toi</dd><p>Seul, en famille, entre amis, croyant ou curieux.</p></div>
+        <div class="apparait"><dt>Le jour</dt><dd>{event.dateLabel}</dd><dd class="detail">La dernière nuit de l'année.</dd></div>
+        <div class="apparait" data-delai="1"><dt>L'heure</dt><dd>Dès 21 h</dd><dd class="detail">Et on traverse minuit ensemble.</dd></div>
+        <div class="apparait" data-delai="2"><dt>Le lieu</dt><dd>70, rue Racine Est</dd><dd class="detail">Chicoutimi (Saguenay), {event.place.postalCode}. <a href="/comment-se-rendre">La carte</a></dd></div>
+        <div class="apparait"><dt>L'entrée</dt><dd>Libre</dd><dd class="detail">Sans billet ni inscription.</dd></div>
+        <div class="apparait" data-delai="1"><dt>La tenue</dt><dd>Terracotta</dd><dd class="detail">Avec du champagne ou de l'or. <a href="/#tenue">Les couleurs</a></dd></div>
+        <div class="apparait" data-delai="2"><dt>Pour qui</dt><dd>Pour toi</dd><dd class="detail">Seul, en famille, entre amis, croyant ou curieux.</dd></div>
       </dl>
     </div>
   </section>
@@ -110,7 +110,7 @@ const liste = [
 
   const phrase = (n: number, total: number) => {
     if (n === 0) return "rien de coché pour l'instant";
-    if (n === total) return 'tout est prêt. on t\'attend le 31 !';
+    if (n === total) return "tout est prêt, on t'attend le 31 !";
     if (n >= total - 2) return `${n} sur ${total}, tu y es presque`;
     return `${n} sur ${total}, c'est un bon début`;
   };
@@ -137,7 +137,7 @@ const liste = [
   .essentiel > div { padding: 1.5rem 1.5rem 1.6rem 0; border-bottom: 1px solid rgba(42, 24, 16, 0.22); }
   .essentiel dt { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta-fonce); }
   .essentiel dd { margin: 0.35rem 0 0.4rem; font-family: var(--f-titre); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.05; }
-  .essentiel p { font-size: 0.98rem; color: var(--encre-douce); margin: 0; }
+  .essentiel .detail { font-family: var(--f-texte); font-size: 0.98rem; line-height: 1.5; color: var(--encre-douce); margin: 0; }
 
   .liste-etat { font-size: 1.7rem; transform: rotate(-2deg); transform-origin: left; min-height: 1.2em; }
   .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }

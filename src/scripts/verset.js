@@ -4,7 +4,9 @@
 const SITE = 'https://nuitdegloire.vasesdhonneurchicoutimi.org';
 const CLE = 'ndg-verset-2027';
 
-const normal = (s) => (s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// accents retirés : Marié et Marie reçoivent le même verset (signes combinants U+0300 à U+036F)
+const accents = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+const normal = (s) => (s || '').trim().toLowerCase().normalize('NFD').replace(accents, '');
 
 export function mountVerset() {
   const tete = document.querySelector('[data-ouverture]');
@@ -14,8 +16,16 @@ export function mountVerset() {
   const ouvert = q.get('verset') === 'ouvert' || Date.now() >= Date.parse(tete.dataset.ouverture);
 
   const montre = (sel, oui) => document.querySelectorAll(sel).forEach((el) => { el.hidden = !oui; });
-  montre('[data-titre-ferme], [data-texte-ferme], [data-ferme]', !ouvert);
-  montre('[data-titre-ouvert], [data-texte-ouvert], [data-ouvert]', ouvert);
+  montre('[data-texte-ferme], [data-ferme]', !ouvert);
+  montre('[data-texte-ouvert], [data-ouvert]', ouvert);
+  // un seul titre dans la page : son texte change à l'ouverture
+  const titre = document.querySelector('[data-titre]');
+  if (ouvert && titre?.dataset.titreOuvertTexte) titre.textContent = titre.dataset.titreOuvertTexte;
+  if (!ouvert) {
+    // page laissée ouverte avant minuit : elle s'ouvre d'elle-même à l'heure
+    const reste = Date.parse(tete.dataset.ouverture) - Date.now();
+    if (reste > 0 && reste < 864e5) setTimeout(() => location.reload(), reste + 1000);
+  }
   if (!ouvert || !versets.length) return;
 
   const form = document.querySelector('[data-tirage]');

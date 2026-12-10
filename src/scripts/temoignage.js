@@ -3,8 +3,9 @@
 export function mountTemoignage() {
   const form = document.querySelector('[data-temoignage]');
   if (!form) return;
+  // Temps passé sur le formulaire, mesuré ici : l'horloge de l'appareil peut différer de celle du serveur.
   const ouvert = form.querySelector('[data-ouvert]');
-  if (ouvert) ouvert.value = String(Date.now());
+  const debut = Date.now();
   const texte = form.querySelector('#t-texte');
   const compteur = form.querySelector('[data-compteur]');
   const accord = form.querySelector('[data-accord]');
@@ -47,6 +48,7 @@ export function mountTemoignage() {
     bouton.disabled = true;
     bouton.textContent = 'Envoi en cours';
     try {
+      if (ouvert) ouvert.value = String(Date.now() - debut);
       const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.ok) {

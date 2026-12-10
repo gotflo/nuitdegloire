@@ -1,7 +1,7 @@
 // Les pages du site et leurs noms, au même endroit pour le menu, l'accueil et le pied de page.
 // Les adresses restent stables (référencement), seuls les noms affichés sont à nous.
 export const pages = [
-  { id: 'infos', href: '/infos-pratiques', label: 'Bon à savoir', note: 'heure, tenue, questions', resume: "L'heure, la tenue, ce qu'il faut prévoir, et les réponses à vos questions." },
+  { id: 'infos', href: '/infos-pratiques', label: 'Bon à savoir', note: 'heure, tenue, questions', resume: "L'heure, la tenue, ce qu'il faut prévoir, et les réponses à tes questions." },
   { id: 'venir', href: '/comment-se-rendre', label: 'Itinéraire', note: 'carte, stationnement, autobus', resume: 'La carte du centre-ville, où se garer cette nuit-là, le covoiturage.' },
   { id: 'inviter', href: '/inviter', label: "Inviter quelqu'un", note: 'une lampe en allume une autre', resume: 'Une invitation à son nom, à envoyer en deux gestes.' },
   { id: 'temoignages', href: '/temoignages', label: 'Témoignages', note: 'ce que Dieu a fait', resume: 'Raconte ce que Dieu a fait pour toi cette année.' },

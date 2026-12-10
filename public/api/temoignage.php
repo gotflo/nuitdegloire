@@ -33,15 +33,12 @@ if (!Http::isAllowedOrigin($config)) {
 }
 
 // Robot : champ caché rempli, ou formulaire envoyé en moins de 4 secondes.
+// « ouvert » est la durée passée sur le formulaire, mesurée par le navigateur (en millisecondes) :
+// on ne compare jamais l'horloge de l'appareil à celle du serveur.
 $trap = (string) ($_POST['site_web'] ?? '');
-$openedAt = (int) ($_POST['ouvert'] ?? 0);
-if ($trap !== '' || ($openedAt > 0 && (int) (microtime(true) * 1000) - $openedAt < 4000)) {
+$elapsed = (int) ($_POST['ouvert'] ?? 0);
+if ($trap !== '' || ($elapsed > 0 && $elapsed < 4000)) {
     Http::json(200, ['ok' => true]);
-}
-
-$limiter = new RateLimiter($config);
-if (!$limiter->attempt('ndg-temoignage:' . Http::clientIp(), 5, 3600)) {
-    Http::json(429, ['ok' => false, 'message' => 'Tu as déjà envoyé plusieurs messages. Réessaie dans une heure, ou écris-nous à contact@evhca.com.']);
 }
 
 $clean = static function (string $key, int $max): string {
@@ -78,6 +75,12 @@ if ($contact !== '') {
 }
 if ($errors) {
     Http::json(422, ['ok' => false, 'message' => 'Il manque quelque chose.', 'errors' => $errors]);
+}
+
+// La limite ne compte que les envois complets, pas les erreurs de saisie.
+$limiter = new RateLimiter($config);
+if (!$limiter->attempt('ndg-temoignage:' . Http::clientIp(), 5, 3600)) {
+    Http::json(429, ['ok' => false, 'message' => 'Tu as déjà envoyé plusieurs messages. Réessaie dans une heure, ou écris-nous à contact@evhca.com.']);
 }
 
 $to = $config->list('NDG_EMAIL_TO');

@@ -33,7 +33,8 @@ export function mountCountdown() {
   let timer;
   const update = () => {
     const forced = new URLSearchParams(location.search).get('phase');
-    const diff = forced ? 0 : start - Date.now();
+    // ?phase=pendant ou ?phase=apres arrêtent le compte ; ?phase=avant le laisse tourner
+    const diff = forced && forced !== 'avant' ? 0 : start - Date.now();
     if (diff <= 0) {
       applyPhase();
       clearInterval(timer);
@@ -52,7 +53,7 @@ export function mountCountdown() {
       if (u.nightsLabel) u.nightsLabel.textContent = nights > 1 ? 'nuits' : 'nuit';
       // Texte lu par les lecteurs d'écran, mis à jour à la minute seulement.
       if (u.live && seconds === 0) {
-        u.live.textContent = `Encore ${nights} ${nights > 1 ? 'nuits' : 'nuit'}, ${hours} heures et ${minutes} minutes.`;
+        u.live.textContent = `Encore ${nights} ${nights > 1 ? 'nuits' : 'nuit'}, ${hours} ${hours > 1 ? 'heures' : 'heure'} et ${minutes} ${minutes > 1 ? 'minutes' : 'minute'}.`;
       }
     }
   };

@@ -4,6 +4,8 @@ import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { event } from '../data/event.js';
 import { page } from '../data/pages.js';
+// la police des grands titres, préchargée pour que « Nuit de Gloire » s'affiche tout de suite
+import gloock from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -40,7 +42,7 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!noindex && <link rel="canonical" href={canonical} />}
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
   <meta name="theme-color" content="#160c08" />
   <meta name="color-scheme" content="dark light" />
@@ -49,6 +51,7 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href={gloock} as="font" type="font/woff2" crossorigin />
 
   <meta property="og:site_name" content="Nuit de Gloire Chicoutimi" />
   <meta property="og:locale" content="fr_CA" />
@@ -73,6 +76,8 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       var q = new URLSearchParams(location.search).get('phase');
       var s = Date.parse(r.dataset.start), a = Date.parse(r.dataset.after), n = Date.now();
       r.dataset.phase = (q === 'avant' || q === 'pendant' || q === 'apres') ? q : (n < s ? 'avant' : n < a ? 'pendant' : 'apres');
+      // Filet de sécurité : si le script des apparitions ne s'est pas lancé, on montre tout.
+      setTimeout(function () { if (!r.classList.contains('apparitions')) r.classList.remove('js'); }, 3500);
     })();
   </script>
 </head>
@@ -92,7 +97,11 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v5l3 2" /></svg>
       <span>{page('infos').label}</span>
     </a>
-    <a href="/inviter" class={`invite ${active === 'inviter' ? 'actif' : ''}`}>
+    <a href="/photos" class={`invite only-apres ${active === 'photos' ? 'actif' : ''}`}>
+      <svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" d="M12 2 C15 10 21 14 20.5 21 C20 28 4 28 3.5 21 C3 14 9 10 12 2 Z" /></svg>
+      <span>{page('photos').label}</span>
+    </a>
+    <a href="/inviter" class={`invite hide-apres ${active === 'inviter' ? 'actif' : ''}`}>
       <svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" d="M12 2 C15 10 21 14 20.5 21 C20 28 4 28 3.5 21 C3 14 9 10 12 2 Z" /></svg>
       <span>{page('inviter').label}</span>
     </a>

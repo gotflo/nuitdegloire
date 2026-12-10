@@ -15,8 +15,8 @@ const invitation = `Le 31 décembre, viens passer minuit avec moi à la Nuit de 
 const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resume }));
 ---
 <Page
-  title="Nuit de Gloire 26-27 à Chicoutimi | 31 décembre dès 21 h, 70 rue Racine Est"
-  description="Le 31 décembre 2026, passe minuit dans la louange et la prière à l'Église Vases d'Honneur Chicoutimi, 70 rue Racine Est. Accueil dès 21 h, entrée libre, sans inscription. Viens entrer en 2027 avec Dieu."
+  title="Nuit de Gloire 26-27 | 31 décembre à Chicoutimi, dès 21 h"
+  description="Le 31 décembre 2026, passe minuit dans la louange et la prière à l'Église Vases d'Honneur Chicoutimi, 70 rue Racine Est. Dès 21 h, entrée libre."
   active="accueil"
   jsonLd={[eventJsonLd(), websiteJsonLd()]}
 >
@@ -65,7 +65,7 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
 
       <figure class="ouverture-lampe apparait" data-delai="2">
         <Lampe id="lampe-ouverture" />
-        <figcaption class="main">« Au milieu de la nuit... » <span>Matthieu 25:6</span></figcaption>
+        <figcaption class="main">« Au milieu de la nuit, on cria » <span>Matthieu 25:6</span></figcaption>
       </figure>
     </div>
 
@@ -85,7 +85,7 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
         <h2 id="titre-milieu" class="apparait" data-delai="1">Une famille qui veille, et une place pour toi.</h2>
         <div class="colonne pile apparait" data-delai="2">
           <p>
-            Chaque 31 décembre, les Églises Vases d'Honneur se rassemblent pour la Nuit de Gloire.
+            Ce 31 décembre, les Églises Vases d'Honneur se rassemblent pour la Nuit de Gloire.
             Pendant que la ville compte les dernières secondes de l'année, nous, on choisit de les vivre devant Dieu :
             on le remercie pour le chemin parcouru, on lui confie l'année qui vient, et on passe minuit ensemble.
           </p>
@@ -270,7 +270,9 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
 <script>
   // Arrivée par une invitation personnelle (?pour=Marie&de=Paul) : un mot écrit à la main.
   const q = new URLSearchParams(location.search);
-  const net = (v: string | null) => (v || '').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  // les apostrophes typographiques des téléphones deviennent droites au lieu de disparaître
+  const apostrophes = new RegExp('[' + String.fromCharCode(0x2018, 0x2019, 0x2bc) + ']', 'g');
+  const net = (v: string | null) => (v || '').replace(apostrophes, "'").replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const pour = net(q.get('pour'));
   const de = net(q.get('de'));
   const el = document.querySelector<HTMLElement>('[data-perso]');
@@ -283,7 +285,7 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
 </script>
 
 <style>
-  .mot-perso { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); color: var(--or-vif); transform: rotate(-2deg); transform-origin: left; margin: 0; max-width: 30rem; }
+  .mot-perso { overflow-wrap: anywhere; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); color: var(--or-vif); transform: rotate(-2deg); transform-origin: left; margin: 0; max-width: 30rem; }
   @media (prefers-reduced-motion: no-preference) { .mot-perso { animation: ecrit 1.6s var(--doux) 0.4s both; } }
   @keyframes ecrit { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 

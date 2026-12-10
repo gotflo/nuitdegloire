@@ -109,7 +109,7 @@ h1 .l2{padding-left:.42em;position:relative}
 <div class="marque"><img src="data:image/png;base64,${logo.toString('base64')}" alt=""><p>Église Vases d'Honneur Chicoutimi<span>Assemblée Plénitude d'Amour</span></p></div>
 <h1><span>Nuit de</span><span class="l2">Gloire <span class="annee">26-27</span></span></h1>
 ${lampe}
-<p class="mot">« Au milieu de la nuit... »<span>Matthieu 25:6</span></p>
+<p class="mot">« Au milieu de la nuit, on cria »<span>Matthieu 25:6</span></p>
 <p class="infos"><b>Jeudi 31 décembre 2026</b>, accueil dès 21 h<br>70, rue Racine Est, Chicoutimi · entrée libre</p>
 </div></body></html>`;
 

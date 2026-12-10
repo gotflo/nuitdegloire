@@ -17,6 +17,7 @@ export const autobus = {
   reseau: 'Société de transport du Saguenay (STS)',
   site: 'https://sts.saguenay.ca/',
   horaire: 'https://sts.saguenay.ca/files/documents/Horaire-des-f%C3%AAtes-2026-TC.pdf',
+  horaireAdapte: 'https://sts.saguenay.ca/files/documents/Horaire_f%C3%AAtes-TA_2026.pdf',
   note: "Le 31 décembre, le dernier autobus part vers 18 h 45, et il n'y a pas de service le 1er janvier. L'autobus ne permet donc ni d'arriver pour 21 h ni de rentrer après la soirée.",
   adapte: "Le transport adapté roule le 31 de 7 h à 22 h, puis reprend le 2 janvier.",
 };

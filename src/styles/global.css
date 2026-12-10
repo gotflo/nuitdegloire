@@ -4,8 +4,8 @@
 
 @import '@fontsource/gloock/latin-400.css';
 @import '@fontsource/gloock/latin-ext-400.css';
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
 
 /* L'écriture à la main, sans son apostrophe : la sienne est un trait minuscule qui colle les mots
    (« lamour »). L'apostrophe et les guillemets simples viennent donc de Newsreader, la police du texte. */
@@ -256,7 +256,7 @@ strong, b { font-weight: 620; }
 .champ { display: grid; gap: 0.4rem; }
 .champ label, .champ .etiquette { font-weight: 600; font-size: 0.98rem; }
 .champ .aide { font-size: 0.88rem; color: var(--encre-douce); }
-.nuit .champ .aide { color: color-mix(in srgb, var(--champagne) 70%, transparent); }
+:is(.nuit, .nuit-2) .champ .aide { color: color-mix(in srgb, var(--champagne) 70%, transparent); }
 input[type='text'], input[type='email'], input[type='tel'], input[type='number'], textarea, select {
   width: 100%; font: inherit; font-size: 1.05rem; color: var(--encre);
   background: rgba(255, 252, 245, 0.75);
@@ -267,19 +267,19 @@ input[type='text'], input[type='email'], input[type='tel'], input[type='number']
 }
 textarea { min-height: 9rem; resize: vertical; line-height: 1.55; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(192, 92, 51, 0.22); background: #fffdf8; }
-.nuit input[type='text'], .nuit input[type='email'], .nuit input[type='tel'], .nuit textarea, .nuit select {
+:is(.nuit, .nuit-2) :is(input[type='text'], input[type='email'], input[type='tel'], input[type='number'], textarea, select) {
   color: var(--champagne); background: rgba(255, 236, 200, 0.05); border-color: rgba(230, 207, 163, 0.28);
 }
-.nuit input:focus, .nuit textarea:focus, .nuit select:focus { background: rgba(255, 236, 200, 0.09); border-color: var(--or); box-shadow: 0 0 0 3px rgba(242, 207, 99, 0.18); }
+:is(.nuit, .nuit-2) :is(input, textarea, select):focus { background: rgba(255, 236, 200, 0.09); border-color: var(--or); box-shadow: 0 0 0 3px rgba(242, 207, 99, 0.18); }
 .champ-erreur { color: #b3361b; font-size: 0.9rem; font-weight: 600; }
-.nuit .champ-erreur { color: #ff9a76; }
+:is(.nuit, .nuit-2) .champ-erreur { color: #ff9a76; }
 .coche { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; line-height: 1.45; }
 .coche input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--terracotta); flex: none; }
 .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .avis { padding: 1rem 1.2rem; border-radius: var(--rayon); border-left: 3px solid var(--terracotta); background: rgba(192, 92, 51, 0.08); }
 .avis.ok { border-color: #5d7f3a; background: rgba(93, 127, 58, 0.1); }
-.nuit .avis { background: rgba(242, 207, 99, 0.07); border-color: var(--or); }
+:is(.nuit, .nuit-2) .avis { background: rgba(242, 207, 99, 0.07); border-color: var(--or); }
 
 /* ---------- Questions (FAQ) ---------- */
 .questions { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }

@@ -7,7 +7,7 @@ import { breadcrumbJsonLd } from '../data/seo.js';
 ---
 <Page
   title="Témoignages | Nuit de Gloire 26-27 à Chicoutimi"
-  description="Ce que Dieu a fait cette année : partage ton témoignage avec l'Église Vases d'Honneur Chicoutimi avant ou après la Nuit de Gloire du 31 décembre. Rien n'est publié sans ton accord."
+  description="Ce que Dieu a fait cette année : partage ton témoignage avec l'Église Vases d'Honneur Chicoutimi. Rien n'est publié sans ton accord."
   active="temoignages"
   jsonLd={breadcrumbJsonLd([{ name: 'Témoignages', path: '/temoignages' }])}
 >
@@ -67,8 +67,8 @@ import { breadcrumbJsonLd } from '../data/seo.js';
       <form class="formulaire pile" data-temoignage action="/api/temoignage.php" method="post" novalidate>
         <div class="champ">
           <label for="t-prenom">Ton prénom</label>
-          <input id="t-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="80" required />
-          <p class="champ-erreur" data-erreur="prenom" hidden></p>
+          <input id="t-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="err-prenom" />
+          <p class="champ-erreur" id="err-prenom" data-erreur="prenom" hidden></p>
         </div>
         <div class="champ">
           <label for="t-ville">Ta ville ou ton assemblée <span class="discret">(facultatif)</span></label>
@@ -76,17 +76,17 @@ import { breadcrumbJsonLd } from '../data/seo.js';
         </div>
         <div class="champ">
           <label for="t-texte">Ton témoignage</label>
-          <textarea id="t-texte" name="temoignage" rows="7" maxlength="4000" required placeholder="Ce qui s'est passé, et ce que Dieu a fait."></textarea>
-          <p class="aide"><span data-compteur>0</span> / 4000 caractères</p>
-          <p class="champ-erreur" data-erreur="temoignage" hidden></p>
+          <textarea id="t-texte" name="temoignage" rows="7" maxlength="4000" required placeholder="Ce qui s'est passé, et ce que Dieu a fait." aria-describedby="aide-texte err-temoignage"></textarea>
+          <p class="aide" id="aide-texte"><span data-compteur>0</span> / 4000 caractères</p>
+          <p class="champ-erreur" id="err-temoignage" data-erreur="temoignage" hidden></p>
         </div>
         <div class="champ">
           <label for="t-contact">Un courriel ou un téléphone pour te répondre <span class="discret">(facultatif)</span></label>
-          <input id="t-contact" name="contact" type="text" autocomplete="email" maxlength="120" />
-          <p class="champ-erreur" data-erreur="contact" hidden></p>
+          <input id="t-contact" name="contact" type="text" autocomplete="email" maxlength="120" aria-describedby="err-contact" />
+          <p class="champ-erreur" id="err-contact" data-erreur="contact" hidden></p>
         </div>
         <label class="coche"><input type="checkbox" name="accord" value="oui" data-accord /> <span>J'accepte que mon témoignage soit publié sur ce site ou lu pendant la soirée.</span></label>
-        <label class="coche" data-anonyme-ligne hidden><input type="checkbox" name="anonyme" value="oui" /> <span>Sans mon prénom, s'il vous plaît.</span></label>
+        <label class="coche" data-anonyme-ligne hidden><input type="checkbox" name="anonyme" value="oui" /> <span>Sans mon prénom, merci.</span></label>
         <div class="piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
         <input type="hidden" name="ouvert" value="" data-ouvert />
         <div class="actions">

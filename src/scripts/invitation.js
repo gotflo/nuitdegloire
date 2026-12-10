@@ -88,7 +88,7 @@ export function mountInvitation() {
         const donnees = { title: 'Nuit de Gloire', text: texte() };
         if (fichier && navigator.canShare?.({ files: [fichier] })) donnees.files = [fichier];
         await navigator.share(donnees);
-        dire('envoyée. merci de faire briller la lampe !');
+        dire('envoyée, merci de faire briller la lampe !');
       } catch (e) {
         if (e?.name !== 'AbortError') dire('le partage n\'a pas marché, essaie un autre bouton');
       }
@@ -101,7 +101,7 @@ export function mountInvitation() {
   });
 
   document.querySelector('[data-image]')?.addEventListener('click', async () => {
-    dire('je prépare l\'image...');
+    dire("je prépare l'image");
     try {
       const fichier = await fabriquerImage(propre(pour.value), mot(), propre(de.value));
       const url = URL.createObjectURL(fichier);
@@ -119,8 +119,17 @@ export function mountInvitation() {
 
 // ---------- Image de l'invitation (1080 x 1350, format statut et publication) ----------
 
+// Coupe le texte en lignes ; un mot trop long pour une ligne est coupé lettre par lettre.
 function lignes(ctx, texte, largeur) {
-  const mots = texte.split(' ');
+  const mots = [];
+  for (const m of texte.split(/\s+/).filter(Boolean)) {
+    if (ctx.measureText(m).width <= largeur) { mots.push(m); continue; }
+    let morceau = '';
+    for (const ch of m) {
+      if (ctx.measureText(morceau + ch).width > largeur && morceau) { mots.push(morceau); morceau = ch; } else morceau += ch;
+    }
+    if (morceau) mots.push(morceau);
+  }
   const out = [];
   let ligne = '';
   for (const m of mots) {
@@ -129,6 +138,13 @@ function lignes(ctx, texte, largeur) {
   }
   if (ligne) out.push(ligne);
   return out;
+}
+
+// Réduit la police jusqu'à ce que le texte tienne sur une ligne.
+function ajuste(ctx, texte, base, min, police, largeur) {
+  let t = base;
+  ctx.font = police(t);
+  while (ctx.measureText(texte).width > largeur && t > min) { t -= 2; ctx.font = police(t); }
 }
 
 async function chargerLampe() {
@@ -181,17 +197,25 @@ export async function fabriquerImage(pour, mot, de) {
   const x = 96;
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#f2cf63';
-  ctx.font = '84px "Waiting for the Sunrise", "Newsreader Variable", cursive';
+  const ecriture = (t) => `${t}px "Waiting for the Sunrise", "Newsreader Variable", cursive`;
+  const salut = pour ? `${pour},` : 'Bonjour,';
+  ajuste(ctx, salut, 84, 40, ecriture, W - 2 * x);
   ctx.save();
   ctx.translate(x, 560);
   ctx.rotate(-0.035);
-  ctx.fillText(pour ? `${pour},` : 'Bonjour,', 0, 0);
+  ctx.fillText(salut, 0, 0);
   ctx.restore();
 
   ctx.fillStyle = '#e6cfa3';
-  ctx.font = 'italic 46px "Newsreader Variable", Georgia, serif';
+  // le mot garde toute sa longueur : la police rapetisse pour qu'il tienne avant la date
+  let taille = 46, ls, pas;
+  do {
+    ctx.font = `italic ${taille}px "Newsreader Variable", Georgia, serif`;
+    ls = lignes(ctx, mot, W - 2 * x);
+    pas = Math.round(taille * 1.39);
+  } while (ls.length * pas > 310 && (taille -= 2) >= 26);
   let y = 660;
-  for (const l of lignes(ctx, mot, W - 2 * x).slice(0, 7)) { ctx.fillText(l, x, y); y += 64; }
+  for (const l of ls.slice(0, Math.floor(310 / pas) + 1)) { ctx.fillText(l, x, y); y += pas; }
 
   y = Math.max(y + 40, 1010);
   ctx.strokeStyle = 'rgba(230, 207, 163, 0.22)';
@@ -206,7 +230,7 @@ export async function fabriquerImage(pour, mot, de) {
 
   if (de) {
     ctx.fillStyle = '#f2cf63';
-    ctx.font = '70px "Waiting for the Sunrise", "Newsreader Variable", cursive';
+    ajuste(ctx, de, 70, 34, ecriture, W - 2 * x);
     ctx.textAlign = 'right';
     ctx.fillText(de, W - x, y + 150);
     ctx.textAlign = 'left';

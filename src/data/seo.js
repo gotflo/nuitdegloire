@@ -31,6 +31,8 @@ export function eventJsonLd() {
     description:
       "Veillée de louange et de prière pour passer de 2026 à 2027 avec Dieu, à l'Église Vases d'Honneur Chicoutimi. Accueil dès 21 h le 31 décembre. Entrée libre, sans billet ni inscription.",
     startDate: event.start,
+    // même fin que le bloc d'agenda (calendar.js) ; à ajuster quand l'heure de fin sera annoncée
+    endDate: '2027-01-01T01:00:00-05:00',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
@@ -44,6 +46,7 @@ export function eventJsonLd() {
       geo: { '@type': 'GeoCoordinates', latitude: event.place.lat, longitude: event.place.lng },
     },
     organizer: churchRef,
+    performer: churchRef,
     offers: {
       '@type': 'Offer',
       price: '0',

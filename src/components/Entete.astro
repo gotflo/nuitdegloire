@@ -7,8 +7,17 @@ const { active = '' } = Astro.props;
 // la barre du haut : les pages qu'on cherche le plus, l'invitation a son propre bouton
 const barre = pages.filter((p) => p.id !== 'inviter' && p.id !== 'verset');
 const inviter = page('inviter');
+const album = page('photos');
+// après la soirée, un mot en haut des pages qui ne s'adaptent pas d'elles-mêmes
+const avisApres = !['accueil', 'photos', 'temoignages'].includes(active);
 ---
 <header class="entete" data-entete>
+  {avisApres && (
+    <p class="entete-avis only-apres">
+      La Nuit de Gloire 26-27 est passée, merci d'avoir traversé avec nous.
+      <a href={album.href}>Voir l'album photo</a>
+    </p>
+  )}
   <div class="entete-barre">
     <a class="marque" href="/" aria-label="Nuit de Gloire 26-27, Église Vases d'Honneur Chicoutimi : accueil">
       <img class="marque-vh" src="/img/vh-or.png" width="229" height="198" alt="" />
@@ -26,7 +35,8 @@ const inviter = page('inviter');
       </ul>
     </nav>
 
-    <a class="btn btn-or entete-cta" href={inviter.href} aria-current={active === 'inviter' ? 'page' : undefined}>{inviter.label}</a>
+    <a class="btn btn-or entete-cta hide-apres" href={inviter.href} aria-current={active === 'inviter' ? 'page' : undefined}>{inviter.label}</a>
+    <a class="btn btn-or entete-cta only-apres" href={album.href} aria-current={active === 'photos' ? 'page' : undefined}>{album.label}</a>
 
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-plein" data-menu-bouton>
       <span class="menu-mot">Menu</span>
@@ -55,6 +65,11 @@ const inviter = page('inviter');
 
 <style>
   .entete { position: fixed; inset: 0 0 auto 0; z-index: 50; }
+  .entete-avis {
+    margin: 0; padding: 0.5rem var(--bord); background: var(--terracotta-fonce); color: #fff8ec;
+    font-size: 0.88rem; line-height: 1.35; text-align: center;
+  }
+  .entete-avis a { color: #fff8ec; font-weight: 600; margin-left: 0.35rem; white-space: nowrap; }
   .entete-barre {
     display: flex; align-items: center; gap: 1.5rem;
     padding: 0.85rem var(--bord); padding-top: max(0.85rem, env(safe-area-inset-top));

@@ -27,8 +27,9 @@ export const event = {
   tagline: "Partager l'amour du Christ pour changer le monde",
   // le reste de l'année, d'après la page d'accueil du site de l'église
   semaine: [
-    { jour: 'Le dimanche', heure: '9 h 30', quoi: 'Culte de célébration' },
-    { jour: 'Le mercredi', heure: '19 h 30', quoi: "Soirée d'intercession" },
+    { jour: 'Le dimanche', heure: '8 h 30', quoi: "Temps de prière et d'intercession" },
+    { jour: 'Le dimanche', heure: '9 h 30', quoi: 'Culte de contemplation et de célébration' },
+    { jour: 'Le mercredi', heure: '19 h 30', quoi: "Mercredi de l'intercession, jusqu'à 21 h 30" },
   ],
 
   place: {
