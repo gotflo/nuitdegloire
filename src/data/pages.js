@@ -6,7 +6,7 @@ export const pages = [
   { id: 'covoiturage', href: '/covoiturage', label: 'Venir ensemble', note: 'covoiturage', resume: "Offrir des places dans ta voiture, ou en trouver une près de chez toi." },
   { id: 'inviter', href: '/inviter', label: "Inviter quelqu'un", note: 'une lampe en allume une autre', resume: 'Une invitation à son nom, à envoyer en deux gestes.' },
   { id: 'temoignages', href: '/temoignages', label: 'Témoignages', note: 'ce que Dieu a fait', resume: 'Raconte ce que Dieu a fait pour toi cette année.' },
-  { id: 'don', href: '/faire-un-don', label: 'Faire un don', note: 'semer pour la nuit', resume: "Soutenir la soirée et la mission de l'église." },
+  { id: 'don', href: '/faire-un-don', label: 'Faire un don', note: 'semer pour la nuit', resume: "Soutenir la soirée et la mission de l'église : offrandes d'action de grâce et offrandes prophétiques." },
   { id: 'photos', href: '/photos', label: 'Album photo', note: 'après la soirée', resume: "Les photos de la soirée, à retrouver après le 31." },
   { id: 'verset', href: '/mon-verset', label: 'Un verset pour 2027', note: 'à découvrir après minuit', resume: "Une parole à garder pour l'année. Elle s'ouvre après minuit." },
 ];
