@@ -44,15 +44,19 @@ Tout cela se refait avec `npm run identite`.
 
 ## Les affiches
 
-Les affiches officielles de la soirée (feux d'artifice, horloge et la tenue terracotta, champagne et or). Trois sont en ligne :
+Les affiches officielles de la soirée (feux d'artifice, horloge et la tenue terracotta, champagne et or). Deux sont en ligne :
 
 | Affiche | Original (dans `_photos-sources/affiches/`) | En ligne (`public/img/affiches/`) |
 | --- | --- | --- |
-| Carrée « Save the date », pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
-| Carrée avec l'adresse de l'église | `affiche-chicoutimi.png`, 1254 x 1254 | `affiche-chicoutimi.jpg`, vignettes `-480` et `-960` |
 | Verticale, pour un statut | `affiche-9x16.png`, 941 x 1672 | `affiche-verticale.jpg`, vignettes `-420` et `-941` |
+| Carrée « Save the date », pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
 
-L'affiche horizontale (`affiche-16x9.png`, 1672 x 941) n'est pas en ligne : elle dit « Dressing code » là où les autres disent « Dress code ». Si une version corrigée arrive, l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`, sous un nom nouveau.
+Deux autres affiches reçues ne sont pas en ligne :
+
+- l'horizontale (`affiche-16x9.png`, 1672 x 941) dit « Dressing code » là où les autres disent « Dress code » ;
+- la carrée avec l'adresse de l'église (`affiche-chicoutimi.png`) porte le titre « Nuit de Gloine ».
+
+Si une version corrigée arrive, l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`, sous un nom nouveau, et revoir la grille de la section (elle est faite pour deux affiches).
 
 `npm run affiches` en tire :
 

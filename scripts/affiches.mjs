@@ -12,11 +12,11 @@ await mkdir(OUT, { recursive: true });
 
 // fichier d'origine, nom en ligne, largeurs des vignettes (jamais plus que l'original)
 // Les vignettes suivent la place réelle de chaque affiche dans la grille de /inviter, écrans haute définition compris.
-// L'affiche horizontale (affiche-16x9.png) n'est pas en ligne : elle dit « Dressing code » au lieu de « Dress code ».
+// Deux affiches reçues ne sont pas en ligne : l'horizontale (affiche-16x9.png) dit « Dressing code » au lieu de « Dress code »,
+// et celle avec l'adresse (affiche-chicoutimi.png) porte le titre « Nuit de Gloine ».
 const affiches = [
-  { src: 'affiche-carre.png', nom: 'affiche-carree', vignettes: [480, 960] },
-  { src: 'affiche-chicoutimi.png', nom: 'affiche-chicoutimi', vignettes: [480, 960] },
   { src: 'affiche-9x16.png', nom: 'affiche-verticale', vignettes: [420, 941] },
+  { src: 'affiche-carre.png', nom: 'affiche-carree', vignettes: [480, 960] },
 ];
 
 for (const a of affiches) {

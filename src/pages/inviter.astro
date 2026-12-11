@@ -12,15 +12,12 @@ const mots = [
 // Les affiches officielles, préparées par npm run affiches (public/img/affiches/).
 // Les colonnes de la grille suivent la forme des affiches : elles ont toutes la même hauteur sur une rangée.
 const affiches = [
-  { nom: 'affiche-carree', zone: 'c', titre: 'Pour une publication', format: 'format carré',
-    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 700px) min(36vw, 29rem), 45vw',
-    alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, avec la tenue terracotta, champagne et or" },
-  { nom: 'affiche-chicoutimi', zone: 'a', titre: "Avec l'adresse", format: 'format carré',
-    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 700px) min(36vw, 29rem), 45vw',
-    alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, à l'église Vases d'Honneur Chicoutimi, 70 rue Racine Est, avec la tenue terracotta, champagne et or" },
   { nom: 'affiche-verticale', zone: 'v', titre: 'Pour un statut', format: 'format vertical',
-    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 700px) min(20vw, 16.5rem), 15rem',
+    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 750px) 16rem, 31vw',
     alt: "Affiche verticale de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, sous les feux d'artifice, avec la tenue terracotta, champagne et or" },
+  { nom: 'affiche-carree', zone: 'c', titre: 'Pour une publication', format: 'format carré',
+    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 750px) 29rem, 56vw',
+    alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, avec la tenue terracotta, champagne et or" },
 ];
 ---
 <Page
@@ -188,20 +185,20 @@ const affiches = [
   .idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }
   .idees li { padding: 1rem 0; border-bottom: 1px solid rgba(230, 207, 163, 0.14); font-size: 1.1rem; }
 
-  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (1 ; 1 ; 941/1672 = 0,5628),
-     donc les images d'une même rangée ont exactement la même hauteur, sans trou dessous.
-     Téléphone : les deux carrées côte à côte, la verticale centrée en dessous ; tablette et ordinateur : les trois en ligne. */
+  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (941/1672 = 0,5628 ; 1),
+     donc les deux images ont exactement la même hauteur, sans trou dessous.
+     Partout la verticale et la carrée côte à côte ; sur grand écran, à droite du titre. */
   .affiches-tete { max-width: 40rem; }
   .affiches-liste {
-    list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0;
+    list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0; max-width: 46rem;
     display: grid; gap: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 2.4vw, 2rem); align-items: start;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'c a' 'v v';
+    grid-template-columns: minmax(0, 0.5628fr) minmax(0, 1fr);
   }
-  .affiche-c { grid-area: c; } .affiche-a { grid-area: a; }
-  .affiche-v { grid-area: v; justify-self: center; width: min(100%, 15rem); }
-  @media (min-width: 700px) {
-    .affiches-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.5628fr); grid-template-areas: 'c a v'; }
-    .affiche-v { justify-self: stretch; width: auto; }
+  @media (min-width: 1100px) {
+    .affiches > .cadre { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .affiches-tete { grid-column: 1; grid-row: 1; }
+    .affiches-note { grid-column: 1; grid-row: 2; }
+    .affiches-liste { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; max-width: none; }
   }
   .affiche { display: grid; gap: 0.9rem; min-width: 0; }
   .affiche-cadre { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(42, 24, 16, 0.8), 0 0 0 1px rgba(42, 24, 16, 0.08); transition: transform 0.4s var(--doux), box-shadow 0.4s var(--doux); }
@@ -212,8 +209,8 @@ const affiches = [
   .affiche-titre { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.3; }
   .affiche-titre span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--encre-douce); }
   .affiche-btn { min-height: 2.75rem; padding-inline: 1.1rem; max-width: 100%; }
-  /* la colonne de l'affiche verticale est étroite : le bouton prend toute sa largeur */
-  @media (max-width: 899px) { .affiche-v .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
+  /* la colonne de l'affiche verticale est étroite sur téléphone : le bouton prend toute sa largeur */
+  @media (max-width: 559px) { .affiche-v .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
   .affiches-note { margin: clamp(1.6rem, 4vw, 2.4rem) 0 0; max-width: 40rem; }
   @media (prefers-reduced-motion: reduce) { .affiche-cadre, .affiche-cadre:hover { transition: none; transform: none; } }
 </style>
