@@ -20,11 +20,11 @@ const CHAUD = [
 // nom de sortie, original, largeurs, zone à découper dans l'original (en pixels), qualité facultative
 // Une photo ne doit jamais être agrandie à l'écran : la largeur demandée est plafonnée à celle de la zone.
 const photos = [
-  // l'arche de « Une famille qui veille » (format 4:5) : l'assemblée debout, mains levées, pendant un culte rue Racine.
-  // Original du site principal (P1086458, 6000 x 3368), même cadrage qu'à l'origine, couleurs d'origine (sans réchauffement),
-  // en haute qualité : grande largeur pour les écrans très nets, compression plus douce, légère netteté après la réduction.
-  { name: 'louange-mains-portrait-v2', src: 'P1086458.JPG', zone: { left: 1500, top: 0, width: 2694, height: 3368 },
-    widths: [640, 960, 1400, 2000], q: 86, chaud: false, net: 0.6, hq: true },
+  // l'arche de « Une famille qui veille » (format 4:5) : un frère prie les yeux fermés, la main sur le cœur (wa-0, choisie par l'église).
+  // Petit fichier (zone de 436 x 545) : la version 960 est agrandie ici avec soin (lanczos puis netteté), plus fine
+  // que l'agrandissement fait par le navigateur sur les écrans très nets. C'est la seule photo agrandie (agrandir: true).
+  { name: 'priere-main-coeur', src: 'wa-0.jpg', zone: { left: 146, top: 0, width: 436, height: 545 },
+    widths: [436, 960], q: 88, chaud: false, net: 0.8, hq: true, agrandir: true },
   // Les photos numérotées (17, 20, 22, 25, 26) sont des visuels déjà publiés : une bande d'affiche est incrustée en bas
   // (titre, date et adresse d'une autre soirée). On ne garde que le haut de l'image, au-dessus de la bande et de ses paillettes.
   // Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : on les garde à leur pleine taille, sans jamais les agrandir,
@@ -37,6 +37,13 @@ const photos = [
   // « On se retrouve » sous le fil de la soirée : les accolades (16:9) et les photos entre amies (4:5)
   { name: 'retrouvailles-accolade', src: '20.jpg', zone: { left: 100, top: 0, width: 960, height: 540 }, widths: [640, 960], q: 88, chaud: false, hq: true },
   { name: 'retrouvailles-amies', src: '17.jpg', zone: { left: 0, top: 0, width: 648, height: 810 }, widths: [480, 648], q: 88, chaud: false, hq: true },
+  // une photo pour les pages qui n'en avaient pas (wa-1, wa-7, wa-3 : choisies par l'église, même bande d'affiche coupée)
+  // Album photo : un grand groupe qui pose en souriant (format 32:15, toute la largeur au-dessus de la bande)
+  { name: 'album-groupe', src: 'wa-1.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
+  // Témoignages : une sœur prie les yeux fermés, les bras ouverts (16:9)
+  { name: 'temoignage-bras-ouverts', src: 'wa-7.jpg', zone: { left: 96, top: 0, width: 960, height: 540 }, widths: [640, 960], q: 88, chaud: false, hq: true },
+  // Faire un don : la salle pleine pendant la louange (32:15)
+  { name: 'don-salle-louange', src: 'wa-3.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -47,7 +54,7 @@ for (const p of photos) {
     let img = sharp(join(SRC, p.src)).rotate();
     if (p.zone) img = img.extract(p.zone);
     if (p.chaud !== false) img = img.recomb(CHAUD);
-    img = img.resize({ width: Math.min(w, largeur) });
+    img = img.resize({ width: p.agrandir ? w : Math.min(w, largeur) });
     if (p.net) img = img.sharpen({ sigma: p.net });
     const qualite = p.q ?? (w > 1000 ? 72 : 76);
     await img.webp(p.hq ? { quality: qualite, effort: 6, smartSubsample: true } : { quality: qualite })

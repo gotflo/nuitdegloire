@@ -62,6 +62,14 @@ import { breadcrumbJsonLd } from '../data/seo.js';
           Tu préfères en parler de vive voix ? Appelle-nous au <a href={event.phoneHref}>{event.phone}</a>.
           <a href={event.links.privacy}>Confidentialité</a>
         </p>
+        <figure class="photo-page apparait">
+          <div class="photo" style="aspect-ratio: 16 / 9">
+            <img src="/img/temoignage-bras-ouverts-960.webp" srcset="/img/temoignage-bras-ouverts-640.webp 640w, /img/temoignage-bras-ouverts-960.webp 960w"
+                 sizes="(min-width: 900px) 34rem, 92vw" width="960" height="540" loading="lazy" decoding="async"
+                 alt="Une sœur prie les yeux fermés, les bras ouverts, pendant la louange" />
+          </div>
+          <figcaption class="legende">les bras ouverts, le cœur reconnaissant</figcaption>
+        </figure>
       </div>
 
       <form class="formulaire pile" data-temoignage action="/api/temoignage.php" method="post" novalidate>

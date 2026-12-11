@@ -210,8 +210,15 @@ strong, b { font-weight: 620; }
   mix-blend-mode: multiply;
 }
 .photo-arche { border-radius: 999px 999px 6px 6px; }
-.legende { font-family: var(--f-main); font-size: 1.45rem; line-height: 1.1; margin-top: 0.7rem; color: var(--or); transform: rotate(-1.5deg); transform-origin: left; }
+.legende { font-family: var(--f-main); font-size: 1.45rem; line-height: 1.1; text-wrap: balance; margin-top: 0.7rem; color: var(--or); transform: rotate(-1.5deg); transform-origin: left; }
 .papier .legende { color: var(--terracotta-fonce); }
+/* photo de page (album, témoignages, dons) : petits fichiers d'origine, donc 34rem de large au plus */
+.photo-page { margin: 0; width: 100%; max-width: 34rem; }
+.photo-page .photo { border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
+.photo-page .photo img { display: block; }
+.album-photo { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+/* un numéro de téléphone ne se coupe jamais en fin de ligne */
+a[href^="tel:"] { white-space: nowrap; }
 
 /* ---------- Fil d'Ariane et en-tête de page ---------- */
 .tete-page { padding: clamp(8rem, 16vw, 11rem) var(--bord) clamp(3.5rem, 8vw, 6rem); position: relative; overflow: hidden; }

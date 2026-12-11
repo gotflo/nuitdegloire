@@ -117,11 +117,11 @@ const idees = [
       </div>
       <figure class="milieu-photo apparait" data-delai="2">
         <div class="photo photo-arche">
-          <img src="/img/louange-mains-portrait-v2-960.webp" srcset="/img/louange-mains-portrait-v2-640.webp 640w, /img/louange-mains-portrait-v2-960.webp 960w, /img/louange-mains-portrait-v2-1400.webp 1400w, /img/louange-mains-portrait-v2-2000.webp 2000w"
+          <img src="/img/priere-main-coeur-960.webp" srcset="/img/priere-main-coeur-436.webp 436w, /img/priere-main-coeur-960.webp 960w"
                sizes="(min-width: 900px) 34vw, min(92vw, 28rem)" width="960" height="1200" loading="lazy" decoding="async"
-               alt="Pendant un culte, l'assemblée loue debout : un frère lève les bras, une sœur au chapeau bleu ouvre les mains, d'autres sourient derrière eux" />
+               alt="Pendant un culte, un frère en veston bleu prie les yeux fermés, la main posée sur le cœur" />
         </div>
-        <figcaption class="legende">les mains levées pour dire merci à Dieu</figcaption>
+        <figcaption class="legende">la main sur le cœur, pour dire merci à Dieu</figcaption>
       </figure>
     </div>
   </section>
@@ -201,8 +201,8 @@ const idees = [
   <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
   <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
     <div class="joie-fond" aria-hidden="true">
-      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v6.webp"
-             data-src-grand="/video/nuit-de-gloire-joie-v6-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v6-portrait.mp4"></video>
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v7.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-v7-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v7-portrait.mp4"></video>
     </div>
     <div class="cadre joie-texte">
       <p class="repere apparait">Une nuit de joie</p>
@@ -456,7 +456,7 @@ const idees = [
     min-height: clamp(28rem, 82vh, 48rem);
     padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
   }
-  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v6.webp') center / cover no-repeat; }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v7.webp') center / cover no-repeat; }
   .joie-fond::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -466,7 +466,7 @@ const idees = [
   }
   /* sur téléphone : la vidéo et l'image fixe en hauteur, et un voile plus dense sous le texte */
   @media (max-width: 700px) {
-    .joie-fond { background-image: url('/img/joie-poster-portrait-v6.webp'); }
+    .joie-fond { background-image: url('/img/joie-poster-portrait-v7.webp'); }
     .joie-fond::after {
       background:
         radial-gradient(110% 70% at 10% 100%, rgba(192, 92, 51, 0.42), transparent 62%),

@@ -96,6 +96,14 @@ const designations = [
         <p><strong>Pendant la soirée.</strong> Il y aura un temps d'offrande : tu pourras donner sur place.</p>
         <p><strong>Une question sur un don ?</strong> Écris à <a href={`mailto:${event.email}`}>{event.email}</a> ou appelle le <a href={event.phoneHref}>{event.phone}</a>.</p>
         <p class="discret petit">Les dons sont reçus par l'{event.host}, la même église que sur <a href={event.links.main}>vasesdhonneurchicoutimi.org</a>.</p>
+        <figure class="photo-page apparait">
+          <div class="photo" style="aspect-ratio: 32 / 15">
+            <img src="/img/don-salle-louange-1152.webp" srcset="/img/don-salle-louange-640.webp 640w, /img/don-salle-louange-1152.webp 1152w"
+                 sizes="(min-width: 900px) 34rem, 92vw" width="1152" height="540" loading="lazy" decoding="async"
+                 alt="La salle pleine pendant la louange : l'assemblée debout, des mains levées" />
+          </div>
+          <figcaption class="legende">la louange que ton don fait vivre</figcaption>
+        </figure>
       </aside>
     </div>
   </section>

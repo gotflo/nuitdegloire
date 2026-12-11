@@ -45,14 +45,23 @@ import { breadcrumbJsonLd } from '../data/seo.js';
             <a class="btn btn-or" data-album-lien href="#" target="_blank" rel="noopener">Ouvrir l'album</a>
           </div>
         </div>
+
+        <figure class="photo-page album-photo apparait">
+          <div class="photo" style="aspect-ratio: 32 / 15">
+            <img src="/img/album-groupe-1152.webp" srcset="/img/album-groupe-640.webp 640w, /img/album-groupe-1152.webp 1152w"
+                 sizes="(min-width: 900px) 34rem, 92vw" width="1152" height="540" loading="lazy" decoding="async"
+                 alt="Un grand groupe de frères et sœurs habillés de blanc et de bleu pose en souriant devant un mur de ballons bleus" />
+          </div>
+          <figcaption class="legende">tout le monde sur la photo</figcaption>
+        </figure>
       </div>
 
       <div class="conseils pile">
         <p class="repere">Pour enregistrer une photo</p>
         <ol class="etapes">
           <li><span class="main">1</span> Ouvre l'album et touche la photo que tu veux.</li>
-          <li><span class="main">2</span> Sur téléphone, appuie longuement sur la photo, ou touche les trois points en haut, puis « Télécharger ».</li>
-          <li><span class="main">3</span> Sur ordinateur, ouvre la photo puis clique sur « Télécharger ».</li>
+          <li><span class="main">2</span> Sur téléphone, appuie longuement sur la photo, ou touche les trois points en haut, puis «&nbsp;Télécharger&nbsp;».</li>
+          <li><span class="main">3</span> Sur ordinateur, ouvre la photo puis clique sur «&nbsp;Télécharger&nbsp;».</li>
         </ol>
         <p class="discret petit">
           Tu vois une photo de toi que tu préfères retirer ? Écris-nous à <a href={`mailto:${event.email}`}>{event.email}</a>, on l'enlève sans poser de question.
