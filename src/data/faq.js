@@ -21,8 +21,8 @@ export const faq = [
   },
   {
     q: 'Puis-je venir avec mes enfants ?',
-    html: `Oui, viens en famille. Pour savoir ce qui est prévu pour les plus petits ce soir-là, appelle-nous au <a href="${event.phoneHref}">${event.phone}</a>.`,
-    texte: `Oui, viens en famille. Pour savoir ce qui est prévu pour les plus petits ce soir-là, appelle-nous au ${event.phone}.`,
+    html: `Oui, viens en famille : une place spéciale a été préparée pour les enfants. Pour savoir ce qui y est prévu, appelle-nous au <a href="${event.phoneHref}">${event.phone}</a>.`,
+    texte: `Oui, viens en famille : une place spéciale a été préparée pour les enfants. Pour savoir ce qui y est prévu, appelle-nous au ${event.phone}.`,
   },
   {
     q: 'Comment faut-il s\'habiller ?',

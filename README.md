@@ -157,7 +157,7 @@ Les étapes détaillées, la configuration du serveur et la liste de vérificati
 ## Crédits et droits
 
 - Textes, photos et logo : Église Vases d'Honneur Chicoutimi.
-- Les images d'ambiance (les lampes d'argile, l'idée de tenue posée sur la table et les quatre idées de tenues portées) sont générées par IA avec Figma. Les personnes qu'on y voit n'existent pas, et le site le dit sous la galerie.
+- Les images d'ambiance (les lampes d'argile, l'idée de tenue posée sur la table, les quatre idées de tenues portées et l'espace des enfants) sont générées par IA avec Figma. Les personnes qu'on y voit n'existent pas, et le site le dit sous la galerie.
 - Polices : Gloock, Newsreader et Waiting for the Sunrise, sous licence SIL Open Font License, via [Fontsource](https://fontsource.org).
 - Carte : données © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.
 - Versets : Bible Louis Segond 1910.

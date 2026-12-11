@@ -1,6 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Lampe from '../components/Lampe.astro';
 import Compte from '../components/Compte.astro';
 import TraitMain from '../components/TraitMain.astro';
 import Tissus from '../components/Tissus.astro';
@@ -43,7 +42,7 @@ const idees = [
         <h1 id="titre-nuit" class="ouverture-titre apparait" data-delai="1">
           <img class="ouverture-logo" src="/img/logo-nuit-de-gloire-960.webp"
                srcset="/img/logo-nuit-de-gloire-640.webp 640w, /img/logo-nuit-de-gloire-960.webp 960w, /img/logo-nuit-de-gloire-1280.webp 1280w"
-               sizes="(min-width: 900px) min(38rem, 52vw), 92vw" width="1589" height="922" fetchpriority="high" decoding="async"
+               sizes="(min-width: 760px) 42rem, 92vw" width="1589" height="922" fetchpriority="high" decoding="async"
                alt="Nuit de Gloire 26-27, le 31 décembre : la Traversée des Églises VH" />
         </h1>
 
@@ -77,10 +76,6 @@ const idees = [
         </div>
       </div>
 
-      <figure class="ouverture-lampe apparait" data-delai="2">
-        <Lampe id="lampe-ouverture" />
-        <figcaption class="main">« Au milieu de la nuit, on cria » <span>Matthieu 25:6</span></figcaption>
-      </figure>
     </div>
 
     <dl class="reperes cadre apparait" data-delai="3">
@@ -217,6 +212,31 @@ const idees = [
     </div>
   </section>
 
+  <!-- ============ LES ENFANTS ============ -->
+  <section class="bloc papier enfants" id="enfants" aria-labelledby="titre-enfants" data-veille="23 h 40">
+    <div class="cadre grille-2 decale-inverse">
+      <figure class="enfants-photo apparait">
+        <div class="photo">
+          <img src="/img/espace-enfants-1024.webp" srcset="/img/espace-enfants-640.webp 640w, /img/espace-enfants-1024.webp 1024w, /img/espace-enfants-1536.webp 1536w"
+               sizes="(min-width: 900px) 52vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async"
+               alt="Des enfants en tenue terracotta et champagne, assis sur des coussins autour d'une table basse, dessinent des étoiles dorées à la lueur de petites lampes d'argile, une Bible illustrée ouverte au milieu" />
+        </div>
+        <figcaption class="legende">une place préparée pour eux</figcaption>
+      </figure>
+      <div class="pile-l enfants-texte">
+        <p class="repere apparait">Pour les plus petits</p>
+        <h2 id="titre-enfants" class="apparait" data-delai="1">Une place rien que pour eux.</h2>
+        <div class="colonne pile apparait" data-delai="2">
+          <p>
+            Viens en famille : une <strong>place spéciale a été préparée pour les enfants</strong>,
+            pour qu'eux aussi vivent cette Nuit de Gloire.
+          </p>
+          <p>Pour savoir ce qui y est prévu, appelle-nous au <a href={event.phoneHref}>{event.phone}</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CHEZ NOUS ============ -->
   <section class="bloc nuit-2 maison" aria-labelledby="titre-maison" data-veille="23 h 45">
     <div class="cadre grille-2 decale-inverse">
@@ -348,22 +368,17 @@ const idees = [
   @keyframes ecrit { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 
   /* ---------- Ouverture ---------- */
-  .ouverture { --lx: 76%; --ly: 38%; position: relative; overflow: hidden; padding: clamp(7rem, 15vw, 10rem) var(--bord) clamp(2.5rem, 5vw, 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-  .ouverture-grille { display: grid; gap: 1.5rem; width: 100%; align-items: center; }
-  @media (min-width: 900px) { .ouverture-grille { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; } }
-  .ouverture-texte { display: grid; gap: 1.6rem; }
-  .ouverture-texte > div { display: grid; gap: 1.6rem; }
-  /* le titre, c'est le logo officiel de la soirée */
-  .ouverture-titre { margin: 0; line-height: 0; }
-  .ouverture-logo { display: block; width: min(100%, 38rem); height: auto; margin-left: -1%; filter: drop-shadow(0 0 40px rgba(242, 207, 99, 0.16)); }
-  .ouverture-compte { margin-top: 0.2rem; }
-  .ouverture-lampe { margin: 0; justify-self: end; width: min(100%, 34rem); }
-  .ouverture-lampe figcaption { font-size: 1.5rem; color: var(--or); text-align: right; margin-top: -0.4rem; padding-right: 8%; transform: rotate(-3deg); }
-  .ouverture-lampe figcaption span { font-family: var(--f-texte); font-size: 0.85rem; letter-spacing: 0.08em; color: color-mix(in srgb, var(--champagne) 70%, transparent); display: block; transform: none; }
-  @media (max-width: 899px) {
-    .ouverture-lampe { order: -1; width: min(70%, 22rem); margin-bottom: -2.5rem; margin-right: -4%; }
-    .ouverture-lampe figcaption { display: none; }
-  }
+  /* l'ouverture est centrée sur le logo officiel ; une lueur dorée derrière lui tient lieu de lampe */
+  .ouverture { --lx: 50%; --ly: 42%; position: relative; overflow: hidden; padding: clamp(5.5rem, 14svh, 8.5rem) var(--bord) clamp(2rem, 5svh, 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .ouverture-grille { display: grid; width: 100%; justify-items: center; text-align: center; }
+  .ouverture-texte { --ecart: clamp(1rem, 2.6svh, 1.5rem); display: grid; gap: var(--ecart); justify-items: center; width: 100%; max-width: 52rem; }
+  .ouverture-texte > div { display: grid; gap: var(--ecart); justify-items: center; }
+  .ouverture-texte .chapo { margin-inline: auto; max-width: 44rem; }
+  .ouverture-texte .actions { justify-content: center; }
+  .ouverture-texte .mot-perso { margin-inline: auto; transform-origin: center; }
+  .ouverture-titre { margin: 0; line-height: 0; width: 100%; }
+  .ouverture-logo { display: block; width: min(100%, 42rem, 60svh); height: auto; margin: 0 auto; filter: drop-shadow(0 0 48px rgba(242, 207, 99, 0.18)); }
+  .ouverture-texte :global(.ouverture-compte) { justify-content: center; margin-top: 0.2rem; }
 
   .reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid rgba(230, 207, 163, 0.18); width: 100%; }
   .reperes > div { padding: 1.2rem 1.4rem 0.4rem 0; }
@@ -444,6 +459,11 @@ const idees = [
 
   /* ---------- Couleurs ---------- */
   .couleurs .grille-2 { align-items: center; }
+  /* les enfants : la photo d'abord, le texte à côté sur grand écran */
+  .enfants .grille-2 { align-items: center; }
+  .enfants-photo { margin: 0; }
+  .enfants-photo .photo { aspect-ratio: 3 / 2; border-radius: 1.4rem; box-shadow: 0 34px 70px -38px rgba(42, 24, 16, 0.75); }
+  .enfants-texte a[href^='tel:'] { white-space: nowrap; }
   /* idées de tenues : une rangée qui défile au doigt sur téléphone, une grille ailleurs */
   .idees { margin-top: clamp(3.5rem, 8vw, 6rem); }
   .idees-liste {
