@@ -38,6 +38,7 @@ La Nuit de Gloire est le nom que porte cette année la Traversée, la nuit du 31
 | Faire un don | `/faire-un-don` | Le don en ligne par PayPal, carte acceptée sans compte, en dollars canadiens |
 | Album photo | `/photos` | Le lien vers l'album de la soirée, ajouté après le 31 sans reconstruire le site |
 | Un verset pour 2027 | `/mon-verset` | Un verset à recevoir après minuit, à garder pour l'année |
+| Confidentialité | `/confidentialite` | Ce que le site garde et ne garde pas : la mesure des visites, le covoiturage, les témoignages (lien en pied de page) |
 
 La page privée `/mon-covoiturage` (non indexée) s'ouvre avec le lien reçu par courriel : le conducteur y gère son trajet, le passager y libère sa place.
 
@@ -83,6 +84,8 @@ Pour voir le site dans un autre moment de la soirée, ajoute `?phase=avant`, `?p
 
 Pour le covoiturage, `node scripts/test-covoiturage.mjs` lance l'essai complet de bout en bout (PHP, MySQL et Mailpit sur l'ordinateur, rien en ligne). Voir [documentation/covoiturage.md](documentation/covoiturage.md#lessai-automatique).
 
+Pour la mesure des visites, `node --experimental-websocket scripts/test-visites.mjs` fait de même (PHP, MySQL et Chrome sur l'ordinateur). Voir [documentation/visites.md](documentation/visites.md#lessai-automatique).
+
 Les commandes `images`, `affiches` et `video` lisent les originaux dans `_photos-sources/` (photos et affiches), un dossier exclu de git et jamais mis en ligne : il faut l'avoir sur l'ordinateur. `identite` lit le logo officiel dans `ressources/` et la photo du pasteur dans le dossier du site principal (par défaut le dossier voisin `../evh_site`, sinon la variable `EVH_SITE`).
 
 ## Configuration
@@ -93,7 +96,7 @@ Un seul réglage, dans `.env` (voir `.env.example`) :
 | --- | --- |
 | `PUBLIC_PAYPAL_CLIENT_ID` | Identifiant **public** du compte PayPal Business de l'église, le même que sur le site principal. Vide : la page de don affiche seulement les autres façons de donner. |
 
-Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configuration privée, pour l'envoi des témoignages et le covoiturage : voir [la mise en ligne](documentation/mise-en-ligne.md) et [le covoiturage](documentation/covoiturage.md#configuration).
+Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configuration privée, pour l'envoi des témoignages, le covoiturage et la page des chiffres des visites : voir [la mise en ligne](documentation/mise-en-ligne.md) et [le covoiturage](documentation/covoiturage.md#configuration).
 
 ## Organisation du code
 
@@ -102,11 +105,12 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 │   ├── .htaccess            adresses sans .html, https, page 404, cache
 │   ├── api/temoignage.php   réception des témoignages (envoi par courriel)
 │   ├── api/covoiturage.php  covoiturage (logique dans api/_covoiturage/, fermé au web)
+│   ├── api/visite.php       mesure des visites, et api/visites.php, la page privée des chiffres
 │   ├── data/photos.json     lien de l'album photo, modifiable sans rebuild
 │   ├── img/                 photos, logo, image de partage
 │   └── video/               vidéo d'ambiance (en largeur et en hauteur)
 ├── ressources/              fichiers d'origine (logo officiel de la soirée), jamais mis en ligne tels quels
-├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte) et essai du covoiturage
+├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte) et essais du covoiturage et des visites
 ├── server/                  schéma de la base du covoiturage (à importer une fois)
 ├── src/
 │   ├── components/          en-tête, pied de page, lampe, tissus, carte, compte à rebours...
@@ -118,7 +122,7 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 └── documentation/           guides détaillés
 ```
 
-Le site est construit avec [Astro](https://astro.build) en sortie **statique**, avec du CSS et du JavaScript simples, sans framework côté navigateur. Deux petits scripts PHP seulement : l'envoi des témoignages, et le covoiturage (le seul à garder des données, dans la base MySQL du site principal).
+Le site est construit avec [Astro](https://astro.build) en sortie **statique**, avec du CSS et du JavaScript simples, sans framework côté navigateur. Quelques petits scripts PHP seulement : l'envoi des témoignages, le covoiturage, et la mesure des visites (ces deux derniers gardent leurs données dans la base MySQL du site principal).
 
 ## Modifier le contenu
 
@@ -155,13 +159,14 @@ Les étapes détaillées, la configuration du serveur et la liste de vérificati
 - **Rien d'inventé.** Aucun témoignage, aucune citation, aucun chiffre qui ne vienne de l'église. Les versets suivent la Louis Segond.
 - **Accessible.** Navigation au clavier, contrastes suffisants, textes alternatifs, et respect du réglage « réduire les animations » : la vidéo reste alors une image fixe et se met en pause d'un clic.
 - **Léger.** Pages statiques, images WebP à la bonne taille, polices réduites aux caractères utiles, vidéo chargée seulement quand on arrive dessus, et plus petite sur téléphone.
-- **Respect de la vie privée.** Aucun outil de mesure d'audience, et le site lui-même ne dépose aucun cookie (seul PayPal intervient, sur la page de don). Le navigateur garde seulement, sur l'appareil, le prénom de la personne qui invite et les versets déjà tirés. Le covoiturage n'affiche jamais un courriel ou un téléphone en public, et efface tout le 15 janvier 2027.
+- **Respect de la vie privée.** Le site ne dépose aucun cookie (seul PayPal intervient, sur la page de don) et n'utilise aucun outil de mesure extérieur. Il compte lui-même ses visites, en totaux par jour, sans adresse IP ni identifiant, et respecte « Ne pas me suivre » ([visites.md](documentation/visites.md)). Le navigateur garde seulement, sur l'appareil, le prénom de la personne qui invite, les versets déjà tirés et la date de la dernière visite comptée. Le covoiturage n'affiche jamais un courriel ou un téléphone en public, et efface tout le 15 janvier 2027.
 
 ## Documentation détaillée
 
 - [Modifier le contenu](documentation/contenu.md) : les fichiers à toucher, les phases de la soirée, les règles d'écriture.
 - [Fonctionnement](documentation/fonctionnement.md) : comment chaque partie du site marche (dons, témoignages, covoiturage, invitation, verset, vidéo, référencement).
 - [Covoiturage](documentation/covoiturage.md) : le parcours de chacun, les données gardées puis effacées, la configuration, la mise en ligne, l'essai automatique.
+- [Mesure des visites](documentation/visites.md) : ce qui est compté et ce qui ne l'est pas, la page privée des chiffres et sa clé, l'essai automatique.
 - [Identité visuelle](documentation/identite-visuelle.md) : couleurs, typographies, logo, images et vidéo.
 - [Mise en ligne](documentation/mise-en-ligne.md) : construire, envoyer, configurer le serveur, vérifier.
 

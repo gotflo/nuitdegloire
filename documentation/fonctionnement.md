@@ -114,6 +114,17 @@ Sur l'accueil, entre la Traversée et le code vestimentaire. Code `src/scripts/j
 - Elle se met en pause quand on n'est plus devant, et un bouton permet de l'arrêter.
 - Elle ne démarre pas si l'appareil demande moins d'animations ou économise ses données : l'image fixe reste.
 
+## La mesure des visites
+
+Toutes les pages, code `src/scripts/visite.js`, `public/api/visite.php` et `public/api/_visites/`.
+
+1. À chaque page vue, le navigateur envoie en arrière-plan le chemin de la page (jamais ses paramètres : les invitations portent des prénoms).
+2. Il garde seulement la date de son dernier passage compté (`ndg-visite`, stockage local, pas un cookie). Selon cette date, il ajoute « nouvel appareil » ou « premier passage du jour », avec le site d'où l'on arrive et le type d'appareil.
+3. Le serveur écarte les robots, « Ne pas me suivre » et les envois d'ailleurs, puis ajoute 1 aux totaux du jour dans la table `ndg_visites`. Aucune adresse IP, aucun identifiant.
+4. Les chiffres se lisent sur une page privée, `api/visites.php`, ouverte avec une clé secrète.
+
+Tout le détail, la clé et l'essai automatique : [visites.md](visites.md). La page `/confidentialite` l'explique aux visiteurs.
+
 ## Le référencement
 
 - Titre et description propres à chaque page, adresse canonique, image de partage 1200 x 630.

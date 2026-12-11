@@ -1,0 +1,90 @@
+---
+import Page from '../layouts/Page.astro';
+import { event } from '../data/event.js';
+import { covoiturage } from '../data/covoiturage.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+---
+<Page
+  title="Confidentialité | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Ce que le site de la Nuit de Gloire garde, et ce qu'il ne garde pas : la mesure des visites sans cookie, le covoiturage, les témoignages."
+  jsonLd={[breadcrumbJsonLd([{ name: 'Confidentialité', path: '/confidentialite' }])]}
+>
+  <header class="tete-page nuit lueur" style="--lx: 80%; --ly: 40%">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Confidentialité</span></nav>
+      <p class="repere">Confidentialité</p>
+      <h1>Ce que ce site garde, et ce qu'il ne garde pas.</h1>
+      <p class="chapo">
+        Ce site est celui de la Nuit de Gloire 26-27 de l'{event.host}. Nous demandons le moins possible,
+        et nous ne vendons ni ne louons rien à personne.
+      </p>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-label="Notre politique">
+    <div class="cadre politique">
+      <h2 id="visites">La mesure des visites</h2>
+      <p>
+        Pour savoir combien de personnes découvrent la Nuit de Gloire, le site compte ses visites.
+        Il le fait lui-même, sur notre serveur : sans cookie, sans Google Analytics, sans publicité.
+      </p>
+      <ul>
+        <li>
+          <strong>Ce qui est compté :</strong> la page vue et le jour. À ta première page de la journée,
+          aussi le type d'appareil (téléphone, tablette ou ordinateur) et le site d'où tu arrives, par
+          exemple Facebook. Tout cela s'ajoute à des totaux par jour.
+        </li>
+        <li>
+          <strong>Ce qui n'est jamais gardé :</strong> ton nom, ton adresse IP, un identifiant de ton
+          appareil, ni l'adresse complète des pages. Les liens d'invitation contiennent des prénoms : ils
+          ne sont pas transmis, seule la page l'est.
+        </li>
+        <li>
+          <strong>Sur ton appareil :</strong> pour ne pas compter deux fois le même téléphone ou
+          ordinateur, ton navigateur garde seulement la date de ta dernière visite comptée (l'élément
+          « ndg-visite »). Elle ne quitte jamais ton appareil et ne permet pas de te reconnaître. Pour
+          l'effacer, vide les données de ce site dans ton navigateur.
+        </li>
+        <li>
+          <strong>Si tu ne veux pas être compté :</strong> active le réglage « Ne pas me suivre » (Do Not
+          Track) ou Global Privacy Control de ton navigateur. Rien n'est alors envoyé.
+        </li>
+      </ul>
+      <p>
+        Comme pour tout site, notre hébergeur (Hostinger) tient des journaux techniques des connexions.
+        Le compteur, lui, ne garde aucune adresse IP.
+      </p>
+
+      <h2 id="covoiturage">Le covoiturage</h2>
+      <p>
+        Ton courriel et ton téléphone ne sont jamais affichés sur le site. Ils sont transmis seulement entre
+        le conducteur et les passagers d'un même trajet. L'équipe de l'église reçoit une copie de chaque
+        trajet offert, pour pouvoir retirer un trajet qui n'aurait pas sa place ici. Les prénoms, courriels et
+        téléphones du covoiturage sont effacés {covoiturage.effacementTexte}.
+      </p>
+
+      <h2 id="temoignages">Les témoignages</h2>
+      <p>
+        Ton témoignage arrive directement à l'équipe de l'église. Rien n'est publié sans ton accord, et tu
+        peux demander qu'il soit retiré à tout moment.
+      </p>
+
+      <h2 id="questions">Tes questions, tes droits</h2>
+      <p>
+        Pour toute question, ou pour consulter, corriger ou faire effacer ce que nous avons à ton sujet :
+        <a href={`mailto:${event.email}`}>{event.email}</a>. Pour le reste, c'est la
+        <a href={event.links.privacyEglise}>politique de confidentialité de l'église</a> qui s'applique.
+      </p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .politique { max-width: 46rem; }
+  .politique h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin: 0 0 1rem; }
+  .politique h2:not(:first-child) { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+  .politique p, .politique li { font-size: 1.08rem; line-height: 1.65; }
+  .politique p { margin: 0 0 1rem; }
+  .politique ul { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: 0.8rem; }
+  .politique li::marker { color: var(--terracotta-fonce); }
+</style>

@@ -12,7 +12,7 @@ Les accès au serveur (hPanel, SSH, FTP) ne sont pas dans ce dépôt. Ils sont g
 
 ## Le serveur
 
-Le site est statique, à deux exceptions près : `api/temoignage.php`, qui envoie les témoignages par courriel, et `api/covoiturage.php`, le covoiturage (voir plus bas). Ces scripts ont besoin de deux choses du site principal, déjà présentes sur le compte :
+Le site est statique, à quelques exceptions près : `api/temoignage.php`, qui envoie les témoignages par courriel, `api/covoiturage.php`, le covoiturage, et `api/visite.php` avec `api/visites.php`, la mesure des visites (voir plus bas). Ces scripts ont besoin de deux choses du site principal, déjà présentes sur le compte :
 
 1. **La bibliothèque PHP** du site principal, dans `public_html/api/_lib/` : vérification de l'origine, limite d'envois, envoi de courriels.
 2. **La configuration privée** `evh_private/.env`, à côté de `public_html` (jamais dans un dossier public). On y ajoute :
@@ -31,6 +31,10 @@ Il faut PHP 8 ou plus récent. Le serveur actuel tourne en PHP 8.3.
 ### Le covoiturage
 
 Il utilise aussi **la base MySQL du site principal** (`DB_DSN`, déjà réglée dans `evh_private/.env`). Une seule fois, avant d'annoncer la page : importer `server/covoiturage-schema.sql` dans phpMyAdmin. Aucune autre ligne de configuration n'est nécessaire. Les étapes, les réglages facultatifs et les vérifications sont dans [covoiturage.md](covoiturage.md#mise-en-ligne).
+
+### La mesure des visites
+
+Elle utilise la même base MySQL ; sa table `ndg_visites` se crée toute seule au premier envoi. Pour ouvrir la page privée des chiffres, ajouter à `evh_private/.env` l'empreinte de sa clé secrète, `NDG_VISITES_CLE_SHA256` (la clé elle-même n'est jamais écrite sur le serveur ni dans ce dépôt). Voir [visites.md](visites.md#configuration).
 
 ## Construire
 
@@ -86,7 +90,7 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 
 | Vérification | Attendu |
 | --- | --- |
-| Les pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/covoiturage`, `/mon-covoiturage`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`) | 200 |
+| Les pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/covoiturage`, `/mon-covoiturage`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`, `/confidentialite`) | 200 |
 | `/infos-pratiques.html` | redirection 301 vers `/infos-pratiques` |
 | Une adresse inexistante | page 404 |
 | `http://...` | redirection vers `https://` |
@@ -96,13 +100,17 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 | `api/temoignage.php` appelé sans données | refus poli (422), aucun courriel envoyé |
 | `api/covoiturage.php` | la liste en JSON (200), `"ok":true` |
 | `api/_covoiturage/Reglages.php` | refusé (403) |
+| `api/visite.php` (simple visite de l'adresse) | 204, sans contenu |
+| `api/visites.php` sans clé | page introuvable (404) |
+| `api/visites.php?cle=...` avec la clé | les chiffres (200) |
+| `api/_visites/Compteur.php` | refusé (403) |
 | Accueil sur téléphone | la vidéo se lance en arrivant sur « Une nuit de joie » |
 | Partage d'un lien sur Messenger ou WhatsApp | l'image de la lampe s'affiche |
 
 Avec `curl`, par exemple :
 
 ```bash
-for p in / /infos-pratiques /comment-se-rendre /covoiturage /mon-covoiturage /inviter /temoignages /faire-un-don /photos /mon-verset; do
+for p in / /infos-pratiques /comment-se-rendre /covoiturage /mon-covoiturage /inviter /temoignages /faire-un-don /photos /mon-verset /confidentialite; do
   curl -s -o /dev/null -w "%{http_code} $p\n" "https://nuitdegloire.vasesdhonneurchicoutimi.org$p"
 done
 ```

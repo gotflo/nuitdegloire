@@ -9,6 +9,7 @@ const pages = [
   { path: '/faire-un-don', priority: '0.6' },
   { path: '/photos', priority: '0.5' },
   { path: '/mon-verset', priority: '0.5' },
+  { path: '/confidentialite', priority: '0.2' },
 ];
 
 export function GET({ site }) {

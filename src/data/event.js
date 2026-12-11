@@ -53,7 +53,9 @@ export const event = {
 
   links: {
     main: 'https://vasesdhonneurchicoutimi.org/',
-    privacy: 'https://vasesdhonneurchicoutimi.org/confidentialite',
+    // la page du site de la Nuit de Gloire, qui renvoie à la politique de l'église pour le reste
+    privacy: '/confidentialite',
+    privacyEglise: 'https://vasesdhonneurchicoutimi.org/confidentialite',
     facebook: 'https://www.facebook.com/vasesdhonneurchicoutimi/',
     instagram: 'https://www.instagram.com/vasesdhonneurchicoutimi',
     youtube: 'https://www.youtube.com/@vasesdhonneurchicoutimi',

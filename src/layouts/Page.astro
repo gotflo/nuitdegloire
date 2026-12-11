@@ -31,12 +31,14 @@ const {
   haut = 'nuit',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
+// chemin de la page (/, /inviter...) : l'adresse officielle, et la page comptée par la mesure des visites
+const chemin = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(chemin, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!DOCTYPE html>
-<html lang="fr-CA" data-start={event.start} data-after={event.after} data-phase="avant" data-haut={haut}>
+<html lang="fr-CA" data-start={event.start} data-after={event.after} data-phase="avant" data-haut={haut} data-page={chemin}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -121,8 +123,10 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <script>
     import { mountReveal } from '../scripts/reveal.js';
     import { mountEntete } from '../scripts/entete.js';
+    import { compterVisite } from '../scripts/visite.js';
     mountEntete();
     mountReveal();
+    compterVisite();
   </script>
 </body>
 </html>
