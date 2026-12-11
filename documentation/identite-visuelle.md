@@ -41,11 +41,22 @@ Tout se refait avec `npm run identite` (il faut Chrome ou Edge installé).
 
 Les photos sont celles de nos cultes, prises dans notre salle : jamais de photos de banque d'images. Elles sont préparées par `npm run images` (WebP en 640, 1200 et 1800 pixels de large) à partir des originaux du site principal. Chaque photo a un texte alternatif qui dit ce qu'on voit.
 
-Deux images d'ambiance font exception : la rangée de lampes d'argile allumées (accueil, « Inviter quelqu'un ») et l'idée de tenue terracotta et champagne (Bon à savoir, à côté de la liste). Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels ». Elles ne montrent volontairement aucun visage, pour ne jamais faire passer une personne inventée pour un membre de l'église. Fichiers : `public/img/lampes-allumees-*.webp` et `public/img/tenue-terracotta-champagne-*.webp`.
+Pour qu'une photo reste nette, elle ne doit jamais être agrandie à l'écran. Deux règles en découlent :
+
+- toujours partir des originaux (6000 pixels), jamais d'une image déjà réduite ou d'une capture ;
+- si le cadre n'a pas la forme de la photo (l'arche de l'accueil est en hauteur, la photo en largeur), découper la photo dans l'original avec une `zone` dans `scripts/images.mjs`, au lieu de laisser le navigateur la rogner et l'agrandir.
+
+Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
+
+- la rangée de lampes d'argile allumées (accueil, « Inviter quelqu'un ») : `public/img/lampes-allumees-*.webp` ;
+- l'idée de tenue posée sur une table (Bon à savoir, à côté de la liste) : `public/img/tenue-terracotta-champagne-*.webp` ;
+- quatre idées de tenues portées, sous « Habillés d'argile et de lumière » sur l'accueil (un couple, trois amies, une famille, deux hommes) : `public/img/tenue-couple-*.webp`, `tenue-amies`, `tenue-famille`, `tenue-freres`.
+
+Les personnes de ces quatre images n'existent pas. Une phrase sous la galerie le dit, pour ne jamais les faire passer pour des membres de l'église. Les légendes et les textes alternatifs sont dans le tableau `idees` en haut de `src/pages/index.astro`.
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 11 secondes, sans son, faite de cinq photos de nos cultes : des mains levées, des sourires, l'équipe de louange, une fête des femmes, un moment d'adoration. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.
+Une boucle de 11 secondes, sans son, faite de cinq photos de nos cultes : des mains levées, l'assemblée qui chante, l'équipe de louange, une fête des femmes, un moment d'adoration. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.
 
 Elle se refait avec `npm run video` (il faut ffmpeg). Les photos utilisées et leurs mouvements sont listés au début de `scripts/video-joie.mjs`. Pour en changer une, modifier la liste et relancer la commande.
 

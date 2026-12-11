@@ -96,7 +96,7 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 │   ├── api/temoignage.php   réception des témoignages (envoi par courriel)
 │   ├── data/photos.json     lien de l'album photo, modifiable sans rebuild
 │   ├── img/                 photos, logo, image de partage
-│   └── video/               vidéo d'ambiance (720p et 480p)
+│   └── video/               vidéo d'ambiance (1080p et 720p)
 ├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte)
 ├── src/
 │   ├── components/          en-tête, pied de page, lampe, tissus, carte, compte à rebours...
@@ -156,7 +156,7 @@ Les étapes détaillées, la configuration du serveur et la liste de vérificati
 ## Crédits et droits
 
 - Textes, photos et logo : Église Vases d'Honneur Chicoutimi.
-- Deux images d'ambiance (la rangée de lampes d'argile et l'idée de tenue) sont générées par IA avec Figma. Elles ne montrent aucune personne.
+- Les images d'ambiance (les lampes d'argile, l'idée de tenue posée sur la table et les quatre idées de tenues portées) sont générées par IA avec Figma. Les personnes qu'on y voit n'existent pas, et le site le dit sous la galerie.
 - Polices : Gloock, Newsreader et Waiting for the Sunrise, sous licence SIL Open Font License, via [Fontsource](https://fontsource.org).
 - Carte : données © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.
 - Versets : Bible Louis Segond 1910.

@@ -8,9 +8,12 @@ import { join } from 'node:path';
 const SRC = `${process.env.EVH_SITE ?? '../evh_site'}/_photos-sources`;
 const OUT = 'public/img';
 
-// nom de sortie, fichier source, largeurs, recadrage facultatif (en fraction)
+// nom de sortie, fichier source, largeurs, recadrage facultatif (zone en pixels de l'original), qualité facultative
 const photos = [
   { name: 'louange-mains', src: 'P1086458.JPG', widths: [640, 1200, 1800] },
+  // la même photo découpée en hauteur (4:5) pour le cadre en arche de l'accueil : aucun agrandissement à l'écran
+  { name: 'louange-mains-portrait', src: 'P1086458.JPG', zone: { left: 1500, top: 0, width: 2694, height: 3368 },
+    widths: [640, 960, 1400], q: 80 },
   { name: 'bible', src: 'P1086820.JPG', widths: [640, 1200] },
   { name: 'assemblee-chant', src: 'P1135818.JPG', widths: [640, 1200, 1800] },
   { name: 'adoration', src: 'P1086738.JPG', widths: [640, 1200] },
@@ -23,10 +26,13 @@ await mkdir(OUT, { recursive: true });
 for (const p of photos) {
   const input = sharp(join(SRC, p.src)).rotate();
   const meta = await input.metadata();
+  const largeur = p.zone?.width ?? meta.width;
   for (const w of p.widths) {
     const file = join(OUT, `${p.name}-${w}.webp`);
-    await sharp(join(SRC, p.src)).rotate().resize({ width: Math.min(w, meta.width) })
-      .webp({ quality: w > 1000 ? 72 : 76 }).toFile(file);
+    let img = sharp(join(SRC, p.src)).rotate();
+    if (p.zone) img = img.extract(p.zone);
+    await img.resize({ width: Math.min(w, largeur) })
+      .webp({ quality: p.q ?? (w > 1000 ? 72 : 76) }).toFile(file);
   }
   // image de partage (Open Graph) seulement pour la photo principale
   console.log(p.name, meta.width + 'x' + meta.height);

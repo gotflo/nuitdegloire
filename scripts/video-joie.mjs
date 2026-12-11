@@ -6,9 +6,12 @@
 // (variable EVH_SITE, sinon le dossier voisin ../evh_site).
 //
 // Sorties :
-//   public/video/nuit-de-gloire-joie-720.mp4   ordinateurs et tablettes
-//   public/video/nuit-de-gloire-joie-480.mp4   téléphones
+//   public/video/nuit-de-gloire-joie-1080.mp4  ordinateurs et tablettes (la vidéo couvre toute la largeur)
+//   public/video/nuit-de-gloire-joie-720.mp4   téléphones
 //   public/img/joie-poster.webp                image fixe (avant la lecture, ou seule si moins d'animations)
+//
+// Netteté : toutes les photos sont des originaux de 6000 pixels, jamais agrandis. Chaque plan est d'abord
+// réduit en 3840x2160 (deux fois la taille finale) pour que le mouvement reste fin, puis filmé en 1920x1080.
 import sharp from 'sharp';
 import { spawnSync } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
@@ -19,11 +22,10 @@ const DUREE = 2.8;              // secondes par plan
 const FONDU = 0.8;              // durée d'un fondu enchaîné
 const IMAGES = 67;              // images par plan moins une (2,8 s à 24 images par seconde)
 
-// photo, recadrage facultatif (en pixels, avant le format 16:9), mouvement
+// photo (original de 6000 pixels), recadrage facultatif (en pixels, avant le format 16:9), mouvement
 const plans = [
   { f: 'P1086458.JPG', mvt: `z='1+0.10*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` },
-  { f: 'P1086441.png', zone: { left: 190, top: 0, width: 920, height: 518 }, // sans le bandeau du bas
-    mvt: `z='1.12':x='(iw-iw/zoom)*(1-on/${IMAGES})':y='(ih-ih/zoom)/2'` },
+  { f: 'P1135818.JPG', mvt: `z='1.12':x='(iw-iw/zoom)*(1-on/${IMAGES})':y='(ih-ih/zoom)*0.3'` },
   { f: 'P1086693.JPG', mvt: `z='1.14-0.12*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` },
   { f: 'P1081840.JPG', mvt: `z='1+0.10*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*0.35'` },
   { f: 'P1086738.JPG', mvt: `z='1.12':x='(iw-iw/zoom)*(on/${IMAGES})':y='(ih-ih/zoom)*0.4'` },
@@ -40,33 +42,33 @@ const ffmpeg = (args) => {
 await mkdir(TMP, { recursive: true });
 await mkdir('public/video', { recursive: true });
 
-// 1. Plans en 2560x1440 (deux fois la taille finale, pour un mouvement sans saccade)
+// 1. Plans en 3840x2160 (deux fois la taille finale, pour un mouvement sans saccade)
 for (const [i, p] of plans.entries()) {
   let img = sharp(SRC + p.f).rotate();
   if (p.zone) img = img.extract(p.zone);
-  await img.resize(2560, 1440, { fit: 'cover', position: sharp.strategy.attention }).jpeg({ quality: 92 }).toFile(`${TMP}${i}.jpg`);
+  await img.resize(3840, 2160, { fit: 'cover', position: sharp.strategy.attention }).jpeg({ quality: 94 }).toFile(`${TMP}${i}.jpg`);
 }
 
 // 2. Montage : mouvement, fondus enchaînés, teinte chaude, fondu au noir au début et à la fin (boucle douce)
 const entrees = plans.flatMap((_, i) => ['-loop', '1', '-framerate', '24', '-t', String(DUREE), '-i', `${TMP}${i}.jpg`]);
 const filtres = plans.map((p, i) =>
-  `[${i}]zoompan=${p.mvt}:s=1280x720:fps=24:d=1,trim=duration=${DUREE},setpts=PTS-STARTPTS,fps=24[c${i}]`);
+  `[${i}]zoompan=${p.mvt}:s=1920x1080:fps=24:d=1,trim=duration=${DUREE},setpts=PTS-STARTPTS,fps=24[c${i}]`);
 let precedent = 'c0';
 for (let i = 1; i < plans.length; i++) {
   filtres.push(`[${precedent}][c${i}]xfade=transition=fade:duration=${FONDU}:offset=${(i * (DUREE - FONDU)).toFixed(2)}[x${i}]`);
   precedent = `x${i}`;
 }
 const total = plans.length * DUREE - (plans.length - 1) * FONDU;
-filtres.push(`[${precedent}]eq=saturation=1.04:contrast=1.03,colorbalance=rs=.05:bs=-.05:rm=.04:bm=-.05,` +
+filtres.push(`[${precedent}]hqdn3d=1:1:2:2,unsharp=5:5:0.35,eq=saturation=1.04:contrast=1.03,colorbalance=rs=.05:bs=-.05:rm=.04:bm=-.05,` +
   `fade=t=in:st=0:d=0.5,fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5,format=yuv420p[v]`);
 
-const h264 = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-profile:v', 'high', '-movflags', '+faststart', '-an'];
-ffmpeg([...entrees, '-filter_complex', filtres.join(';'), '-map', '[v]', '-r', '24', ...h264, 'public/video/nuit-de-gloire-joie-720.mp4']);
-ffmpeg(['-i', 'public/video/nuit-de-gloire-joie-720.mp4', '-vf', 'scale=854:480:flags=lanczos', ...h264, 'public/video/nuit-de-gloire-joie-480.mp4']);
+const h264 = (crf) => ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', '-an'];
+ffmpeg([...entrees, '-filter_complex', filtres.join(';'), '-map', '[v]', '-r', '24', ...h264(27), 'public/video/nuit-de-gloire-joie-1080.mp4']);
+ffmpeg(['-i', 'public/video/nuit-de-gloire-joie-1080.mp4', '-vf', 'scale=1280:720:flags=lanczos', ...h264(28), 'public/video/nuit-de-gloire-joie-720.mp4']);
 
 // 3. Image fixe
-ffmpeg(['-ss', '1.4', '-i', 'public/video/nuit-de-gloire-joie-720.mp4', '-frames:v', '1', '-q:v', '3', `${TMP}poster.jpg`]);
-await sharp(`${TMP}poster.jpg`).webp({ quality: 72 }).toFile('public/img/joie-poster.webp');
+ffmpeg(['-ss', '1.4', '-i', 'public/video/nuit-de-gloire-joie-1080.mp4', '-frames:v', '1', '-q:v', '2', `${TMP}poster.jpg`]);
+await sharp(`${TMP}poster.jpg`).webp({ quality: 80 }).toFile('public/img/joie-poster.webp');
 
 await rm(TMP, { recursive: true, force: true });
-console.log(`vidéo prête : ${total.toFixed(1)} s, 720p et 480p, plus l'image fixe`);
+console.log(`vidéo prête : ${total.toFixed(1)} s, 1080p et 720p, plus l'image fixe`);

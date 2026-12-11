@@ -93,7 +93,7 @@ La page `/photos` lit `data/photos.json` à chaque visite (sans cache). Dès qu'
 Sur l'accueil, entre la Traversée et le code vestimentaire. Code `src/scripts/joie.js`, fabrication `scripts/video-joie.mjs`.
 
 - C'est une boucle de 11 secondes, sans son, faite de cinq photos de nos cultes qui bougent doucement et s'enchaînent en fondu.
-- Elle n'est téléchargée qu'à l'approche de la section : la version 720p sur ordinateur (1,2 Mo), la version 480p sur téléphone (0,6 Mo).
+- Elle n'est téléchargée qu'à l'approche de la section : la version 1080p sur ordinateur (3,6 Mo), la version 720p sur téléphone (1,6 Mo).
 - Elle se met en pause quand on n'est plus devant, et un bouton permet de l'arrêter.
 - Elle ne démarre pas si l'appareil demande moins d'animations ou économise ses données : l'image fixe reste.
 
