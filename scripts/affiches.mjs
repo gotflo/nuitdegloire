@@ -12,11 +12,11 @@ await mkdir(OUT, { recursive: true });
 
 // fichier d'origine, nom en ligne, largeurs des vignettes (jamais plus que l'original)
 // Les vignettes suivent la place réelle de chaque affiche dans la grille de /inviter, écrans haute définition compris.
-// L'affiche « à Chicoutimi » (affiche-chicoutimi.png) attend une version corrigée : son titre y est écrit « Gloine ».
+// L'affiche horizontale (affiche-16x9.png) n'est pas en ligne : elle dit « Dressing code » au lieu de « Dress code ».
 const affiches = [
-  { src: 'affiche-9x16.png', nom: 'affiche-verticale', vignettes: [420, 941] },
   { src: 'affiche-carre.png', nom: 'affiche-carree', vignettes: [480, 960] },
-  { src: 'affiche-16x9.png', nom: 'affiche-horizontale', vignettes: [800, 1600] },
+  { src: 'affiche-chicoutimi.png', nom: 'affiche-chicoutimi', vignettes: [480, 960] },
+  { src: 'affiche-9x16.png', nom: 'affiche-verticale', vignettes: [420, 941] },
 ];
 
 for (const a of affiches) {
@@ -31,12 +31,12 @@ for (const a of affiches) {
   console.log(a.nom, `${width}x${height}`, a.vignettes.join(' / '));
 }
 
-// Image de partage 1200 x 630 : l'affiche horizontale entière au centre (rien n'est coupé),
+// Image de partage 1200 x 630 : l'affiche carrée entière au centre (rien n'est coupé),
 // sur un fond fait de la même affiche, floutée et assombrie, pour remplir les côtés.
-const horizontale = join(SRC, 'affiche-16x9.png');
-const fond = await sharp(horizontale).resize(1200, 630, { fit: 'cover' }).blur(28).modulate({ brightness: 0.55 }).toBuffer();
-const devant = await sharp(horizontale).resize({ height: 630 }).toBuffer();
+const carree = join(SRC, 'affiche-carre.png');
+const fond = await sharp(carree).resize(1200, 630, { fit: 'cover' }).blur(28).modulate({ brightness: 0.55 }).toBuffer();
+const devant = await sharp(carree).resize({ height: 630 }).toBuffer();
 const { width: lDevant } = await sharp(devant).metadata();
 await sharp(fond).composite([{ input: devant, left: Math.round((1200 - lDevant) / 2), top: 0 }])
-  .jpeg({ quality: 88, mozjpeg: true }).toFile('public/img/partage-nuit-de-gloire-v3.jpg');
-console.log('partage-nuit-de-gloire-v3.jpg 1200x630');
+  .jpeg({ quality: 88, mozjpeg: true }).toFile('public/img/partage-nuit-de-gloire-v4.jpg');
+console.log('partage-nuit-de-gloire-v4.jpg 1200x630');

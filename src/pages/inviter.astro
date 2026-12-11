@@ -12,15 +12,15 @@ const mots = [
 // Les affiches officielles, préparées par npm run affiches (public/img/affiches/).
 // Les colonnes de la grille suivent la forme des affiches : elles ont toutes la même hauteur sur une rangée.
 const affiches = [
-  { nom: 'affiche-verticale', zone: 'v', titre: 'Pour un statut', format: 'format vertical',
-    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 900px) 14vw, 31vw',
-    alt: "Affiche verticale de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, sous les feux d'artifice, avec la tenue terracotta, champagne et or" },
   { nom: 'affiche-carree', zone: 'c', titre: 'Pour une publication', format: 'format carré',
-    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 900px) 25vw, 56vw',
+    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 700px) min(36vw, 29rem), 45vw',
     alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, avec la tenue terracotta, champagne et or" },
-  { nom: 'affiche-horizontale', zone: 'h', titre: 'Pour un écran ou un courriel', format: 'format horizontal',
-    l: 1672, h: 941, vignettes: [800, 1600], sizes: '(min-width: 900px) 45vw, 90vw',
-    alt: "Affiche horizontale de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, au-dessus d'une ville illuminée par les feux d'artifice" },
+  { nom: 'affiche-chicoutimi', zone: 'a', titre: "Avec l'adresse", format: 'format carré',
+    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 700px) min(36vw, 29rem), 45vw',
+    alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, à l'église Vases d'Honneur Chicoutimi, 70 rue Racine Est, avec la tenue terracotta, champagne et or" },
+  { nom: 'affiche-verticale', zone: 'v', titre: 'Pour un statut', format: 'format vertical',
+    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 700px) min(20vw, 16.5rem), 15rem',
+    alt: "Affiche verticale de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, sous les feux d'artifice, avec la tenue terracotta, champagne et or" },
 ];
 ---
 <Page
@@ -188,19 +188,21 @@ const affiches = [
   .idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }
   .idees li { padding: 1rem 0; border-bottom: 1px solid rgba(230, 207, 163, 0.14); font-size: 1.1rem; }
 
-  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (941/1672 = 0,5628 ; 1 ; 1672/941 = 1,7769),
+  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (1 ; 1 ; 941/1672 = 0,5628),
      donc les images d'une même rangée ont exactement la même hauteur, sans trou dessous.
-     Téléphone et tablette : la verticale et la carrée côte à côte, l'horizontale en dessous ; ordinateur : les trois en ligne. */
+     Téléphone : les deux carrées côte à côte, la verticale centrée en dessous ; tablette et ordinateur : les trois en ligne. */
   .affiches-tete { max-width: 40rem; }
   .affiches-liste {
     list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0;
     display: grid; gap: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 2.4vw, 2rem); align-items: start;
-    grid-template-columns: minmax(0, 0.5628fr) minmax(0, 1fr); grid-template-areas: 'v c' 'h h';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'c a' 'v v';
   }
-  @media (min-width: 900px) {
-    .affiches-liste { grid-template-columns: minmax(0, 0.5628fr) minmax(0, 1fr) minmax(0, 1.7769fr); grid-template-areas: 'v c h'; }
+  .affiche-c { grid-area: c; } .affiche-a { grid-area: a; }
+  .affiche-v { grid-area: v; justify-self: center; width: min(100%, 15rem); }
+  @media (min-width: 700px) {
+    .affiches-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.5628fr); grid-template-areas: 'c a v'; }
+    .affiche-v { justify-self: stretch; width: auto; }
   }
-  .affiche-v { grid-area: v; } .affiche-c { grid-area: c; } .affiche-h { grid-area: h; }
   .affiche { display: grid; gap: 0.9rem; min-width: 0; }
   .affiche-cadre { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(42, 24, 16, 0.8), 0 0 0 1px rgba(42, 24, 16, 0.08); transition: transform 0.4s var(--doux), box-shadow 0.4s var(--doux); }
   .affiche-cadre:hover { transform: translateY(-3px); box-shadow: 0 36px 70px -36px rgba(42, 24, 16, 0.9), 0 0 0 1px rgba(42, 24, 16, 0.12); }
@@ -210,8 +212,8 @@ const affiches = [
   .affiche-titre { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.3; }
   .affiche-titre span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--encre-douce); }
   .affiche-btn { min-height: 2.75rem; padding-inline: 1.1rem; max-width: 100%; }
-  /* la colonne de l'affiche verticale est étroite sur téléphone : le bouton prend toute sa largeur */
-  @media (max-width: 559px) { .affiche-v .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
+  /* la colonne de l'affiche verticale est étroite : le bouton prend toute sa largeur */
+  @media (max-width: 899px) { .affiche-v .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
   .affiches-note { margin: clamp(1.6rem, 4vw, 2.4rem) 0 0; max-width: 40rem; }
   @media (prefers-reduced-motion: reduce) { .affiche-cadre, .affiche-cadre:hover { transition: none; transform: none; } }
 </style>

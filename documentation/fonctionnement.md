@@ -134,4 +134,4 @@ Tout le détail, la clé et l'essai automatique : [visites.md](visites.md). La p
 
 ## Les icônes et l'image de partage
 
-`scripts/identite.mjs` (`npm run identite`) produit les fichiers du logo officiel (complet et partie haute), le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste et la photo du pasteur. L'image de partage (`partage-nuit-de-gloire-v3.jpg`) est tirée de l'affiche horizontale par `scripts/affiches.mjs` (`npm run affiches`).
+`scripts/identite.mjs` (`npm run identite`) produit les fichiers du logo officiel (complet et partie haute), le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste et la photo du pasteur. L'image de partage (`partage-nuit-de-gloire-v4.jpg`) est tirée de l'affiche carrée par `scripts/affiches.mjs` (`npm run affiches`).

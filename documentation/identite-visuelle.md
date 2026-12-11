@@ -44,21 +44,21 @@ Tout cela se refait avec `npm run identite`.
 
 ## Les affiches
 
-Les quatre affiches officielles de la soirée (feux d'artifice, horloge, « Save the date » et la tenue terracotta, champagne et or) :
+Les affiches officielles de la soirée (feux d'artifice, horloge et la tenue terracotta, champagne et or). Trois sont en ligne :
 
 | Affiche | Original (dans `_photos-sources/affiches/`) | En ligne (`public/img/affiches/`) |
 | --- | --- | --- |
+| Carrée « Save the date », pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
+| Carrée avec l'adresse de l'église | `affiche-chicoutimi.png`, 1254 x 1254 | `affiche-chicoutimi.jpg`, vignettes `-480` et `-960` |
 | Verticale, pour un statut | `affiche-9x16.png`, 941 x 1672 | `affiche-verticale.jpg`, vignettes `-420` et `-941` |
-| Carrée, pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
-| Horizontale, pour un écran ou un courriel | `affiche-16x9.png`, 1672 x 941 | `affiche-horizontale.jpg`, vignettes `-800` et `-1600` |
 
-La quatrième affiche, carrée avec l'adresse (« à Chicoutimi », `affiche-chicoutimi.png`), n'est pas en ligne : son titre y est écrit « Nuit de Gloine ». Elle reviendra quand une version corrigée sera fournie (l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`). L'affiche horizontale, elle, dit « Dressing code » là où les autres disent « Dress code ».
+L'affiche horizontale (`affiche-16x9.png`, 1672 x 941) n'est pas en ligne : elle dit « Dressing code » là où les autres disent « Dress code ». Si une version corrigée arrive, l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`, sous un nom nouveau.
 
 `npm run affiches` en tire :
 
 - le fichier à télécharger, en JPEG pleine taille (environ 650 Ko, dix fois moins que le PNG, sans différence visible) ;
 - deux vignettes WebP pour la section « Une affiche à partager » de la page Inviter quelqu'un (`/inviter#affiches`, tableau `affiches` en haut de `src/pages/inviter.astro`). Leurs largeurs suivent la place réelle de chaque affiche dans la grille, écrans haute définition compris. L'accueil y renvoie depuis « Une lampe en allume une autre » ;
-- l'**image de partage** (`public/img/partage-nuit-de-gloire-v3.jpg`, 1200 x 630) : l'affiche horizontale entière au centre, sur la même affiche floutée et assombrie pour remplir les côtés. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
+- l'**image de partage** (`public/img/partage-nuit-de-gloire-v4.jpg`, 1200 x 630) : l'affiche carrée « Save the date » entière au centre, sur la même affiche floutée et assombrie pour remplir les côtés. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
 
 Les originaux PNG ne sont jamais déposés dans `public/` ni dans git. Si une affiche change, la remplacer dans `_photos-sources/affiches/`, changer son nom en ligne (règle du CDN, voir [mise-en-ligne.md](mise-en-ligne.md#remplacer-une-image-ou-une-vidéo--changer-son-nom)) et relancer la commande.
 
