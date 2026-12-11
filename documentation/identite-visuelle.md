@@ -58,7 +58,7 @@ Les images d'ambiance font exception. Elles sont générées par IA avec Figma, 
 - quatre idées de tenues portées, sous « Habillés d'argile et de lumière » sur l'accueil (un couple, trois amies, une famille, deux hommes) : `public/img/tenue-couple-*.webp`, `tenue-amies`, `tenue-famille`, `tenue-freres` ;
 - l'espace préparé pour les enfants (accueil, « Une place rien que pour eux ») : `public/img/espace-enfants-*.webp`.
 
-Les personnes de ces images n'existent pas. Une phrase sous la galerie des tenues le dit, pour ne jamais les faire passer pour des membres de l'église. Les légendes et les textes alternatifs sont dans le tableau `idees` en haut de `src/pages/index.astro`.
+Les personnes de ces images n'existent pas. Le site ne les présente jamais comme des membres de l'église, et n'affiche aucune mention sur la façon dont elles ont été faites. Les légendes et les textes alternatifs sont dans le tableau `idees` en haut de `src/pages/index.astro`.
 
 ## La vidéo « Une nuit de joie »
 

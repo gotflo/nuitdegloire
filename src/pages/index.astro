@@ -13,7 +13,7 @@ const invitation = `Le 31 décembre, viens passer minuit avec moi à la Nuit de 
 
 const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resume }));
 
-// Idées de tenues : illustrations créées par IA (aucune de ces personnes n'est membre de l'église)
+// Idées de tenues : images d'ambiance (voir documentation/identite-visuelle.md)
 const idees = [
   { img: 'tenue-couple', legende: 'en couple : costume terracotta, robe champagne',
     alt: "Un couple souriant : lui en costume terracotta et chemise champagne, elle en robe de satin champagne avec un châle terracotta et des bijoux dorés" },
@@ -208,7 +208,6 @@ const idees = [
           </li>
         ))}
       </ul>
-      <p class="idees-note petit discret apparait">Images d'illustration créées par IA, pour donner des idées. Le 31, les vrais visages, ce seront les vôtres.</p>
     </div>
   </section>
 
@@ -483,7 +482,6 @@ const idees = [
   .idees figure { margin: 0; }
   .idees .photo { aspect-ratio: 2 / 3; border-radius: 1.1rem; box-shadow: 0 26px 60px -32px rgba(0, 0, 0, 0.8); }
   .idees .legende { margin-top: 0.7rem; }
-  .idees-note { margin-top: 1.6rem; max-width: 40rem; }
 
   /* ---------- Chez nous ---------- */
   .maison .grille-2 { align-items: center; }
