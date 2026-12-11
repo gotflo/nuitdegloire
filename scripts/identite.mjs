@@ -1,13 +1,8 @@
-// Identité visuelle : logo VH recadré, logo officiel de la soirée, photo du pasteur, icônes du site et image de partage.
-// Usage : npm run identite (à relancer seulement si un logo, la photo ou l'affiche changent).
-// L'image de partage est dessinée en HTML puis photographiée par Chrome ou Edge en mode sans fenêtre,
-// pour garder exactement les polices du site autour du logo officiel.
+// Identité visuelle : logo VH recadré, logo officiel de la soirée, photo du pasteur et icônes du site.
+// Usage : npm run identite (à relancer seulement si un logo ou la photo du pasteur changent).
 import sharp from 'sharp';
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { writeFile, mkdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const PUB = 'public';
 const IMG = join(PUB, 'img');
@@ -90,37 +85,5 @@ await writeFile(join(PUB, 'site.webmanifest'), JSON.stringify({
   ],
 }, null, 2) + '\n');
 
-// ---------- 4. Image de partage 1200 x 630 ----------
-const b64 = async (p) => (await readFile(p)).toString('base64');
-const police = (p) => `node_modules/${p}`;
-const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
-@font-face{font-family:Newsreader;font-weight:200 800;src:url(data:font/woff2;base64,${await b64(police('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2'))}) format('woff2')}
-*{box-sizing:border-box}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:${NUIT}}
-.c{position:relative;width:1200px;height:630px;overflow:hidden;color:#e6cfa3;text-align:center;
-  background:radial-gradient(ellipse at 50% 36%,rgba(242,207,99,.20),rgba(192,92,51,.10) 34%,transparent 62%),radial-gradient(circle at 6% 112%,rgba(192,92,51,.18),transparent 45%),radial-gradient(circle at 96% 112%,rgba(192,92,51,.14),transparent 42%),${NUIT}}
-.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
-.logo{position:absolute;left:50%;top:26px;width:780px;height:auto;transform:translateX(-50%)}
-.infos{position:absolute;left:0;right:0;bottom:42px;margin:0;font:400 27px/1.45 Newsreader}
-.infos b{font-weight:600;color:#f3e8d4}
-</style></head><body><div class="c">
-<svg class="grain" width="1200" height="630" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .9 0"/></filter><rect width="1200" height="630" filter="url(#g)"/></svg>
-<img class="logo" src="data:image/png;base64,${officiel.toString('base64')}" alt="">
-<p class="infos"><b>Jeudi 31 décembre 2026</b>, accueil dès 21 h · entrée libre<br>Église Vases d'Honneur Chicoutimi · 70, rue Racine Est</p>
-</div></body></html>`;
-
-const page = resolve(TMP, 'partage.html');
-const photo = resolve(TMP, 'partage.png');
-await writeFile(page, html);
-const navigateurs = [
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-];
-const nav = navigateurs.find((n) => existsSync(n));
-if (!nav) throw new Error('Chrome ou Edge introuvable pour dessiner l\'image de partage');
-execFileSync(nav, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-  '--window-size=1200,630', '--virtual-time-budget=4000', `--screenshot=${photo}`, pathToFileURL(page).href], { stdio: 'ignore' });
-await sharp(photo).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 86, mozjpeg: true })
-  .toFile(join(IMG, 'partage-nuit-de-gloire-v2.jpg'));
-console.log('partage-nuit-de-gloire-v2.jpg 1200x630');
+// L'image de partage (1200 x 630) est tirée de l'affiche officielle : voir scripts/affiches.mjs.
 await rm(TMP, { recursive: true, force: true });

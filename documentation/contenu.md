@@ -78,7 +78,7 @@ Les textes propres à une page sont dans `src/pages/<page>.astro`. Les blocs com
 
 ### Les photos
 
-Les photos viennent des photos d'origine du site principal. La liste, le recadrage et les tailles sont dans `scripts/images.mjs`. Ensuite : `npm run images`.
+Les originaux sont dans `_photos-sources/photos/` (exclu de git, jamais en ligne). La liste, le recadrage et les tailles sont dans `scripts/images.mjs`. Ensuite : `npm run images`. Les affiches se préparent de la même façon avec `npm run affiches` (voir [identite-visuelle.md](identite-visuelle.md#les-affiches)).
 
 ## Les trois moments de la soirée
 

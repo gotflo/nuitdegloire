@@ -110,7 +110,7 @@ La page `/photos` lit `data/photos.json` à chaque visite (sans cache). Dès qu'
 Sur l'accueil, entre la Traversée et le code vestimentaire. Code `src/scripts/joie.js`, fabrication `scripts/video-joie.mjs`.
 
 - C'est une boucle de 13 secondes, sans son, faite de six photos de nos cultes qui bougent doucement et s'enchaînent en fondu.
-- Elle n'est téléchargée qu'à l'approche de la section : la version 1080p sur ordinateur (3,1 Mo), la version 720p sur téléphone (1,4 Mo).
+- Elle n'est téléchargée qu'à l'approche de la section : la version en largeur sur ordinateur et tablette (1080p, 2,3 Mo), la version en hauteur sur téléphone (1080 x 1920, 1,4 Mo).
 - Elle se met en pause quand on n'est plus devant, et un bouton permet de l'arrêter.
 - Elle ne démarre pas si l'appareil demande moins d'animations ou économise ses données : l'image fixe reste.
 
@@ -123,4 +123,4 @@ Sur l'accueil, entre la Traversée et le code vestimentaire. Code `src/scripts/j
 
 ## Les icônes et l'image de partage
 
-`scripts/identite.mjs` (`npm run identite`) produit les fichiers du logo officiel (complet et partie haute), le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste, la photo du pasteur et l'image de partage. L'image de partage est dessinée en HTML puis photographiée par Chrome ou Edge sans fenêtre.
+`scripts/identite.mjs` (`npm run identite`) produit les fichiers du logo officiel (complet et partie haute), le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste et la photo du pasteur. L'image de partage (`partage-nuit-de-gloire-v3.jpg`) est tirée de l'affiche horizontale par `scripts/affiches.mjs` (`npm run affiches`).

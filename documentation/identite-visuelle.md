@@ -38,22 +38,58 @@ Les trois sont servies par le site lui-même (Fontsource), sans appel à Google 
   Le logo est fait pour un fond sombre : l'argent de « Nuit de » disparaîtrait sur le papier clair. Il garde sa transparence, parce que le fond du site n'est jamais uni.
 - **Logo VH or** (`public/img/vh-or.png`) : découpé dans le logo officiel de l'église. Il est dans l'en-tête, le menu, le pied de page et la section « Chez nous ».
 - **Icônes** : `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, et le manifeste `site.webmanifest`. Elles restent sur le VH doré : réduite à 16 ou 32 pixels, l'horloge du logo officiel n'est plus reconnaissable.
-- **Image de partage** (`public/img/partage-nuit-de-gloire-v2.jpg`, 1200 x 630) : le logo officiel au centre, puis la date, l'heure, l'entrée libre, l'église et l'adresse. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
+- **Logos à plat** (`ressources/logos/logo-nuit-de-gloire-plat-blanc.png`, `-couleur`, `-noir`, `-or`) : le logo officiel sans relief, en une seule couleur, à fond transparent. Le site ne s'en sert pas pour l'instant ; ils sont là pour les impressions, les fonds clairs ou un usage en une couleur. Le logo brillant reçu avec eux est identique, octet pour octet, à `ressources/logo-nuit-de-gloire-officiel.png`.
 
-Tout se refait avec `npm run identite` (il faut Chrome ou Edge installé).
+Tout cela se refait avec `npm run identite`.
+
+## Les affiches
+
+Les quatre affiches officielles de la soirée (feux d'artifice, horloge, « Save the date » et la tenue terracotta, champagne et or) :
+
+| Affiche | Original (dans `_photos-sources/affiches/`) | En ligne (`public/img/affiches/`) |
+| --- | --- | --- |
+| Verticale, pour un statut | `affiche-9x16.png`, 941 x 1672 | `affiche-verticale.jpg`, vignettes `-420` et `-941` |
+| Carrée, pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
+| Horizontale, pour un écran ou un courriel | `affiche-16x9.png`, 1672 x 941 | `affiche-horizontale.jpg`, vignettes `-800` et `-1600` |
+
+La quatrième affiche, carrée avec l'adresse (« à Chicoutimi », `affiche-chicoutimi.png`), n'est pas en ligne : son titre y est écrit « Nuit de Gloine ». Elle reviendra quand une version corrigée sera fournie (l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`). L'affiche horizontale, elle, dit « Dressing code » là où les autres disent « Dress code ».
+
+`npm run affiches` en tire :
+
+- le fichier à télécharger, en JPEG pleine taille (environ 650 Ko, dix fois moins que le PNG, sans différence visible) ;
+- deux vignettes WebP pour la section « Une affiche à partager » de la page Inviter quelqu'un (`/inviter#affiches`, tableau `affiches` en haut de `src/pages/inviter.astro`). Leurs largeurs suivent la place réelle de chaque affiche dans la grille, écrans haute définition compris. L'accueil y renvoie depuis « Une lampe en allume une autre » ;
+- l'**image de partage** (`public/img/partage-nuit-de-gloire-v3.jpg`, 1200 x 630) : l'affiche horizontale entière au centre, sur la même affiche floutée et assombrie pour remplir les côtés. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
+
+Les originaux PNG ne sont jamais déposés dans `public/` ni dans git. Si une affiche change, la remplacer dans `_photos-sources/affiches/`, changer son nom en ligne (règle du CDN, voir [mise-en-ligne.md](mise-en-ligne.md#remplacer-une-image-ou-une-vidéo--changer-son-nom)) et relancer la commande.
 
 - **Courriels du covoiturage** : bandeau `public/img/courriel/entete-nuit-de-gloire.jpg` (le logo officiel sur la nuit, avec une lueur dorée) et petit trait `trait.png`, tirés du logo officiel par `npm run courriel-images`. Voir `documentation/covoiturage.md`.
 
 ## Photos
 
-Les photos sont celles de nos cultes, prises dans notre salle : jamais de photos de banque d'images. Elles sont préparées par `npm run images` (WebP en 640, 1200 et 1800 pixels de large) à partir des originaux du site principal. Chaque photo a un texte alternatif qui dit ce qu'on voit.
+Les photos sont celles de nos cultes : jamais de photos de banque d'images. Les originaux (3888 x 2592, série `IMG_...`) sont rangés dans `_photos-sources/photos/` de ce dossier. Ce dossier est exclu de git et n'est jamais mis en ligne : on ne dépose jamais un original dans `public/`, sinon il partirait en ligne à plusieurs Mo pièce. Les photos sont préparées par `npm run images` (WebP, plusieurs tailles selon le cadre). Chaque photo a un texte alternatif qui dit ce qu'on voit.
 
 Pour qu'une photo reste nette, elle ne doit jamais être agrandie à l'écran. Deux règles en découlent :
 
-- toujours partir des originaux (6000 pixels, ou 5328 et 4272 pour les photos de décembre 2026), jamais d'une image déjà réduite ou d'une capture ;
+- toujours partir des originaux, jamais d'une image déjà réduite ou d'une capture ;
 - si le cadre n'a pas la forme de la photo (l'arche de l'accueil est en hauteur, la photo en largeur), découper la photo dans l'original avec une `zone` dans `scripts/images.mjs`, au lieu de laisser le navigateur la rogner et l'agrandir.
 
-Les photos de décembre 2026 (série `P114...` et `P115...`) servent à la bande « on loue, on prie, on se réjouit » de la Traversée (`public/img/culte-louange-*.webp`, `culte-priere`, `culte-joie`, tableau `cultes` en haut de `src/pages/index.astro`) et à la vidéo. Leurs originaux, comme les autres, restent dans `_photos-sources` du site principal : on ne les dépose jamais dans `public/`, sinon ils partiraient en ligne à 10 Mo pièce.
+Où sont les photos :
+
+| Cadre | Fichiers | Original |
+| --- | --- | --- |
+| L'arche de « Une famille qui veille » (accueil, format 4:5) | `louange-estrade-portrait-640/960/1400.webp` | `IMG_9912` |
+| « on loue » (bande de la Traversée, 4:3) | `culte-louange-v2-640/1024.webp` | `IMG_9957` |
+| « on prie » | `culte-priere-v2-640/1024.webp` | `IMG_9591` |
+| « on se réjouit » | `culte-joie-v2-640/1024.webp` | `IMG_9994` |
+| Image de l'événement pour Google (données structurées) | `assemblee-danse-1800.webp` | `IMG_9983` |
+
+Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et les textes alternatifs de la bande.
+
+Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`).
+
+Une même photo ne sert jamais deux fois sur l'accueil : la vidéo « Une nuit de joie » prend d'autres photos que l'arche et la bande.
+
+Les photos numérotées (`1.jpg` à `36.jpg`) ne servent pas : elles portent, incrustée en bas, la date d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »).
 
 Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
 
@@ -66,7 +102,14 @@ Les personnes de ces images n'existent pas. Le site ne les présente jamais comm
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 13 secondes, sans son, faite de six photos de nos cultes : l'assemblée qui chante, des frères et sœurs qui dansent, toute une rangée qui danse, un frère les bras ouverts sur l'estrade (ces quatre photos datent de décembre 2026), puis l'assemblée qui chante et des mains levées. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.
+Une boucle de 12 secondes, sans son, faite de six photos de nos cultes : toute une rangée qui danse, une sœur qui rit (maracas à la main), l'estrade vue depuis l'assemblée, des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
+
+Deux versions :
+
+- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v4-1080.mp4`, image fixe `public/img/joie-poster-v4.webp` ;
+- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v4-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v4.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
+
+Sur téléphone, le voile sous le titre est plus dense pour que le texte reste lisible sur les plans clairs.
 
 Elle se refait avec `npm run video` (il faut ffmpeg). Les photos utilisées et leurs mouvements sont listés au début de `scripts/video-joie.mjs`. Pour en changer une, modifier la liste et relancer la commande.
 

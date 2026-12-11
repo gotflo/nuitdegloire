@@ -1,5 +1,5 @@
 // Vidéo d'ambiance « Une nuit de joie » (photos de nos cultes mises en mouvement, sans son).
-// Elle ne se charge qu'à l'approche du bloc, en petite taille sur téléphone,
+// Elle ne se charge qu'à l'approche du bloc, en hauteur sur téléphone (la version en largeur y serait rognée),
 // et ne démarre jamais si la personne a demandé moins d'animations ou économise ses données :
 // dans ce cas, l'image fixe reste en place.
 export function mountJoie() {

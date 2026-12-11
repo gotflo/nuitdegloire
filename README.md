@@ -77,12 +77,13 @@ Pour voir le site dans un autre moment de la soirée, ajoute `?phase=avant`, `?p
 | `npm run preview` | Sert le contenu de `dist/` pour une dernière vérification |
 | `npm run check-text` | Contrôle les textes : aucun tiret long, emoji, flèche, symbole décoratif ni apostrophe courbe |
 | `npm run images` | Prépare les photos du site (WebP, plusieurs tailles) à partir des photos d'origine |
-| `npm run identite` | Refait les fichiers du logo officiel, le logo VH, les icônes, le manifeste et l'image de partage (il faut Chrome ou Edge) |
+| `npm run affiches` | Prépare les affiches à télécharger, leurs vignettes et l'image de partage |
+| `npm run identite` | Refait les fichiers du logo officiel, le logo VH, la photo du pasteur, les icônes et le manifeste |
 | `npm run video` | Refait la vidéo d'ambiance « Une nuit de joie » (il faut ffmpeg) |
 
 Pour le covoiturage, `node scripts/test-covoiturage.mjs` lance l'essai complet de bout en bout (PHP, MySQL et Mailpit sur l'ordinateur, rien en ligne). Voir [documentation/covoiturage.md](documentation/covoiturage.md#lessai-automatique).
 
-Les commandes `images`, `identite` et `video` lisent les fichiers d'origine dans le dossier du site principal. Par défaut, c'est le dossier voisin `../evh_site`. Un autre chemin se donne avec la variable `EVH_SITE`.
+Les commandes `images`, `affiches` et `video` lisent les originaux dans `_photos-sources/` (photos et affiches), un dossier exclu de git et jamais mis en ligne : il faut l'avoir sur l'ordinateur. `identite` lit le logo officiel dans `ressources/` et la photo du pasteur dans le dossier du site principal (par défaut le dossier voisin `../evh_site`, sinon la variable `EVH_SITE`).
 
 ## Configuration
 
@@ -103,7 +104,7 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 │   ├── api/covoiturage.php  covoiturage (logique dans api/_covoiturage/, fermé au web)
 │   ├── data/photos.json     lien de l'album photo, modifiable sans rebuild
 │   ├── img/                 photos, logo, image de partage
-│   └── video/               vidéo d'ambiance (1080p et 720p)
+│   └── video/               vidéo d'ambiance (en largeur et en hauteur)
 ├── ressources/              fichiers d'origine (logo officiel de la soirée), jamais mis en ligne tels quels
 ├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte) et essai du covoiturage
 ├── server/                  schéma de la base du covoiturage (à importer une fois)

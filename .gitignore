@@ -21,3 +21,6 @@ npm-debug.log*
 # fichiers de travail des scripts
 scripts/.identite-tmp/
 scripts/.video-tmp/
+
+# originaux des photos et des affiches (lourds, jamais en ligne ni dans git)
+_photos-sources/

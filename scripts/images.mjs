@@ -1,43 +1,46 @@
-// Prepare les images du site a partir des photos du site principal.
-// Usage : npm run images (a relancer seulement si on change les photos).
+// Prépare les photos du site (WebP) à partir des originaux rangés dans _photos-sources/photos/.
+// Ce dossier n'est jamais mis en ligne ni dans git (originaux de 3 à 6 Mo) : voir documentation/identite-visuelle.md.
+// Usage : npm run images (à relancer seulement si on change les photos).
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// photos d'origine du site principal : variable EVH_SITE, sinon le dossier voisin ../evh_site
-const SRC = `${process.env.EVH_SITE ?? '../evh_site'}/_photos-sources`;
+const SRC = '_photos-sources/photos';
 const OUT = 'public/img';
 
-// nom de sortie, fichier source, largeurs, recadrage facultatif (zone en pixels de l'original), qualité facultative
+// Les photos de la salle ont un décor d'hiver bleu et blanc, et parfois des projecteurs violets.
+// Un léger réchauffement (un peu plus de rouge, un peu moins de bleu) les rapproche du terracotta et de l'or,
+// sans toucher aux teintes de peau. Le site ajoute ensuite son propre filtre (.photo img dans global.css).
+const CHAUD = [
+  [1.03, 0.02, 0],
+  [0, 1, 0],
+  [0, 0.03, 0.93],
+];
+
+// nom de sortie, original, largeurs, zone à découper dans l'original (en pixels), qualité facultative
+// Une photo ne doit jamais être agrandie à l'écran : la largeur demandée est plafonnée à celle de la zone.
 const photos = [
-  { name: 'louange-mains', src: 'P1086458.JPG', widths: [640, 1200, 1800] },
-  // la même photo découpée en hauteur (4:5) pour le cadre en arche de l'accueil : aucun agrandissement à l'écran
-  { name: 'louange-mains-portrait', src: 'P1086458.JPG', zone: { left: 1500, top: 0, width: 2694, height: 3368 },
-    widths: [640, 960, 1400], q: 80 },
-  { name: 'bible', src: 'P1086820.JPG', widths: [640, 1200] },
-  { name: 'assemblee-chant', src: 'P1135818.JPG', widths: [640, 1200, 1800] },
-  { name: 'adoration', src: 'P1086738.JPG', widths: [640, 1200] },
-  { name: 'equipe-louange', src: 'P1086693.JPG', widths: [640, 1200] },
-  { name: 'fraternite', src: 'P1086402.JPG', widths: [640, 1200] },
-  { name: 'jeunes', src: 'P1086582.JPG', widths: [640, 1200] },
-  // décembre 2026 : la bande « on loue, on prie, on se réjouit » de La Traversée (accueil)
-  { name: 'culte-louange', src: 'P1148304.JPG', widths: [640, 1024], q: 80 },
-  { name: 'culte-priere', src: 'P1148349.JPG', widths: [640, 1024], q: 80 },
-  { name: 'culte-joie', src: 'P1148712.JPG', widths: [640, 1024], q: 80 },
+  // l'arche de « Une famille qui veille » (format 4:5) : l'équipe de louange en blanc, la photo la plus nette de la série.
+  // Le bas est coupé au-dessus de la table (bouteille d'eau, mouchoirs).
+  { name: 'louange-estrade-portrait', src: 'IMG_9912.JPG', zone: { left: 1880, top: 60, width: 1416, height: 1770 }, widths: [640, 960, 1400], q: 82 },
+  // la bande « on loue, on prie, on se réjouit » de la Traversée (format 4:3), sans reprendre la photo de l'arche
+  { name: 'culte-louange-v2', src: 'IMG_9957.JPG', zone: { left: 250, top: 700, width: 2520, height: 1890 }, widths: [640, 1024], q: 80 },
+  { name: 'culte-priere-v2', src: 'IMG_9591.JPG', zone: { left: 432, top: 0, width: 3456, height: 2592 }, widths: [640, 1024], q: 80 },
+  // la guirlande bleue du coin en haut à gauche reste hors du cadre
+  { name: 'culte-joie-v2', src: 'IMG_9994.JPG', zone: { left: 1000, top: 250, width: 2888, height: 2166 }, widths: [640, 1024], q: 80 },
+  // image des données structurées de l'événement (Google) : toute une rangée qui danse
+  { name: 'assemblee-danse', src: 'IMG_9983.JPG', widths: [1800], q: 74 },
 ];
 
 await mkdir(OUT, { recursive: true });
 for (const p of photos) {
-  const input = sharp(join(SRC, p.src)).rotate();
-  const meta = await input.metadata();
+  const meta = await sharp(join(SRC, p.src)).metadata();
   const largeur = p.zone?.width ?? meta.width;
   for (const w of p.widths) {
-    const file = join(OUT, `${p.name}-${w}.webp`);
     let img = sharp(join(SRC, p.src)).rotate();
     if (p.zone) img = img.extract(p.zone);
-    await img.resize({ width: Math.min(w, largeur) })
-      .webp({ quality: p.q ?? (w > 1000 ? 72 : 76) }).toFile(file);
+    await img.recomb(CHAUD).resize({ width: Math.min(w, largeur) })
+      .webp({ quality: p.q ?? (w > 1000 ? 72 : 76) }).toFile(join(OUT, `${p.name}-${w}.webp`));
   }
-  // image de partage (Open Graph) seulement pour la photo principale
-  console.log(p.name, meta.width + 'x' + meta.height);
+  console.log(p.name, p.widths.join(' / '));
 }
