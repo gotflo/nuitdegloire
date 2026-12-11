@@ -1,41 +1,107 @@
 ---
-// Compte à rebours écrit comme une phrase. Les valeurs de départ sont calculées au build,
-// puis mises à jour chaque seconde dans le navigateur.
-import { event } from '../data/event.js';
+// Compte à rebours écrit comme une phrase, jusqu'à 21 h le 31 décembre.
+// Aucun chiffre n'est figé au build : le petit script juste en dessous les calcule avant le premier affichage,
+// puis à chaque changement de seconde. Sans JavaScript, la phrase reste cachée (la date et l'heure sont écrites à côté).
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
-const diff = Math.max(0, Date.parse(event.start) - Date.now());
-const s = Math.floor(diff / 1000);
-const nuits = Math.floor(s / 86400);
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <p class={`compte only-avant ${cls}`} data-countdown>
   <span class="compte-mot">Encore</span>
-  <span class="compte-nb" data-unit="nuits">{nuits}</span>
-  <span class="compte-unite"><span data-label="nuits">{nuits > 1 ? 'nuits' : 'nuit'}</span>,</span>
-  <span class="compte-nb" data-unit="heures">{pad(Math.floor((s % 86400) / 3600))}</span><span class="compte-unite">h</span>
-  <span class="compte-nb" data-unit="minutes">{pad(Math.floor((s % 3600) / 60))}</span><span class="compte-unite">min</span>
-  <span class="compte-sec"><span data-unit="secondes">{pad(s % 60)}</span>&nbsp;s</span>
+  <span class="compte-nb" data-unit="nuits" data-nuits>0</span>
+  <span class="compte-unite" data-nuits><span data-label="nuits">nuits</span>,</span>
+  <span class="compte-nb" data-unit="heures"><span class="ch">0</span><span class="ch">0</span></span><span class="compte-unite">h</span>
+  <span class="compte-nb" data-unit="minutes"><span class="ch">0</span><span class="ch">0</span></span><span class="compte-unite">min</span>
+  <span class="compte-sec"><span data-unit="secondes">00</span>&nbsp;s</span>
   <span class="compte-fin">avant d'allumer les lampes.</span>
   <span class="sr-only" aria-live="polite" data-live></span>
 </p>
+<script is:inline>
+  (function (p) {
+    var r = document.documentElement;
+    var debut = Date.parse(r.dataset.start);
+    if (!p || isNaN(debut)) return;
+    var un = function (u) { return p.querySelector('[data-unit="' + u + '"]'); };
+    var nuits = un('nuits'), heures = un('heures'), minutes = un('minutes'), secondes = un('secondes');
+    var motNuits = p.querySelector('[data-label="nuits"]'), dire = p.querySelector('[data-live]');
+    var partNuits = p.querySelectorAll('[data-nuits]');
+    var deux = function (n) { return (n < 10 ? '0' : '') + n; };
+    var pluriel = function (n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); };
+    var premier = true, minuteur;
 
-<script>
-  import { mountCountdown } from '../scripts/countdown.js';
-  mountCountdown();
+    function pose(el, valeur) {
+      if (el.textContent === valeur) return;
+      // heures et minutes : un chiffre par case (voir .ch plus bas)
+      if (el.children.length === 2) { el.children[0].textContent = valeur[0]; el.children[1].textContent = valeur[1]; }
+      else el.textContent = valeur;
+      if (premier) return;
+      // relance la petite montée du chiffre
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }
+
+    function tour() {
+      // Soirée commencée (ou autre phase demandée par ?phase=) : la phrase est cachée par le CSS, on s'arrête.
+      // La bascule de phase elle-même est faite par le script du <head> (Page.astro).
+      if (r.dataset.phase !== 'avant') return false;
+      var reste = debut - Date.now();
+      // 21 h passé (même d'un coup, au retour d'une mise en veille) : on demande au <head> de recalculer la phase.
+      if (reste <= 0) document.dispatchEvent(new Event('phase'));
+      var s = Math.floor(Math.max(0, reste) / 1000);
+      var n = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      pose(nuits, String(n));
+      motNuits.textContent = n > 1 ? 'nuits' : 'nuit';
+      // Le dernier jour, plus de « 0 nuit » : « Encore 11 h 05 min ».
+      for (var i = 0; i < partNuits.length; i++) partNuits[i].hidden = n === 0;
+      pose(heures, deux(h));
+      pose(minutes, deux(m));
+      pose(secondes, deux(sec));
+      // Texte lu par les lecteurs d'écran, à la minute seulement.
+      if (sec === 0 && s > 0 && !premier) {
+        dire.textContent = 'Encore ' + (n ? pluriel(n, 'nuit') + ', ' : '') + pluriel(h, 'heure') + ' et ' + pluriel(m, 'minute') + '.';
+      }
+      premier = false;
+      return true;
+    }
+
+    // Un tour juste après chaque changement de seconde : le compte ne prend jamais de retard,
+    // même après une mise en veille (chaque tour repart de l'heure de l'appareil).
+    function suite() {
+      if (tour()) minuteur = setTimeout(suite, 1000 - (Date.now() % 1000) + 15);
+    }
+    suite();
+    p.dataset.pret = '';
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { clearTimeout(minuteur); suite(); }
+    });
+  })(document.currentScript.previousElementSibling);
 </script>
 
 <style>
   .compte { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35rem; row-gap: 0.1rem; margin: 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); }
+  /* sans JavaScript, pas de chiffres figés : la phrase n'apparaît pas */
+  .compte:not([data-pret]) { display: none; }
+  .compte [hidden] { display: none; }
   .compte-nb {
     font-family: var(--f-titre); font-size: clamp(2.4rem, 1.7rem + 2.6vw, 3.6rem); line-height: 1;
-    color: var(--or-vif); font-variant-numeric: tabular-nums lining-nums; display: inline-block; min-width: 1.1ch; text-align: right;
+    color: var(--or-vif); font-variant-numeric: tabular-nums lining-nums; display: inline-block;
   }
+  /* Gloock n'a pas de chiffres de largeur égale : chaque chiffre des heures et des minutes a sa case,
+     à la largeur du plus large (le 0), pour que la phrase ne bouge pas à chaque minute.
+     Les nuits ne changent qu'une fois par jour : elles gardent leur largeur naturelle. */
+  /* les deux chiffres se serrent l'un contre l'autre, la marge passe à l'extérieur */
+  .ch { display: inline-block; width: 0.66em; text-align: right; }
+  .ch + .ch { text-align: left; }
   .compte-unite { margin-right: 0.35rem; }
   .compte-sec { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--champagne) 60%, transparent); font-size: 0.92em; min-width: 3.4ch; }
   .compte-fin { flex-basis: 100%; font-style: italic; margin-top: 0.15rem; }
   :global(.papier) .compte-nb { color: var(--terracotta); }
   :global(.papier) .compte-sec { color: var(--encre-douce); }
+  /* Sur téléphone, la phrase tient toujours sur une ligne : tout se réduit avec la largeur de l'écran
+     (sinon elle passait à la ligne pour certaines valeurs et faisait sauter les boutons dessous). */
+  @media (max-width: 440px) {
+    .compte { font-size: min(1.1rem, calc(4.8vw - 2.3px)); column-gap: 0.32em; }
+    .compte-nb { font-size: 2.18em; }
+    .compte-unite { margin-right: 0.32em; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .compte :global(.tick) { animation: monte 0.55s var(--doux); }
   }

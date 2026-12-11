@@ -13,7 +13,7 @@ Comment chaque partie du site marche, et où se trouve son code.
 
 Un petit script dans le `<head>` de chaque page compare l'heure de l'appareil à `event.start` et `event.after`. Il écrit le résultat sur `<html data-phase="...">` **avant l'affichage**, donc sans clignotement. Le CSS montre ensuite le bon texte (voir [contenu.md](contenu.md#les-trois-moments-de-la-soirée)).
 
-`src/scripts/phase.js` fait le même calcul pour les scripts qui en ont besoin. Le paramètre `?phase=` force une phase pour les essais.
+Le même script refait le calcul à 21 h et à 4 h (attente plafonnée à une heure), au retour sur l'onglet et quand le compte à rebours arrive à zéro : une page restée ouverte bascule toute seule. Le paramètre `?phase=avant`, `pendant` ou `apres` force une phase pour les essais ; toute autre valeur est ignorée.
 
 ## Les animations
 
@@ -25,7 +25,12 @@ Les éléments dessinés sont des composants : `Lampe.astro` (la lampe d'argile 
 
 ## Le compte à rebours
 
-`Compte.astro` écrit le temps restant comme une phrase (« Encore 21 nuits, 05 h 58 min »). La valeur de départ est calculée au build, puis `src/scripts/countdown.js` la met à jour chaque seconde, avec les accords (heure, heures).
+`Compte.astro` écrit le temps restant comme une phrase (« Encore 21 nuits, 05 h 58 min »). Aucun chiffre n'est figé au build : le petit script placé juste après la phrase les calcule avant le premier affichage, puis juste après chaque changement de seconde, toujours à partir de l'heure de l'appareil (pas de retard qui s'accumule, même après une mise en veille).
+
+- Le dernier jour, la phrase devient « Encore 11 h 05 min » (plus de « 0 nuit »).
+- Les chiffres des heures et des minutes ont chacun une case de largeur fixe (la police Gloock n'a pas de chiffres de largeur égale) : la phrase ne bouge pas d'une minute à l'autre.
+- Sous 440 pixels de large, la phrase rétrécit avec l'écran pour tenir sur une seule ligne, quelles que soient les valeurs.
+- Sans JavaScript, la phrase est cachée : la date et l'heure restent écrites juste en dessous.
 
 ## L'agenda
 

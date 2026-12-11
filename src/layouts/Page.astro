@@ -70,12 +70,24 @@ const data = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   {data.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
   <script is:inline>
-    // Avant l'affichage : on sait déjà si la soirée est passée, et on active les animations.
+    // Avant l'affichage : on sait déjà où en est la soirée, et on active les animations.
     (function () {
       var r = document.documentElement; r.classList.add('js');
       var q = new URLSearchParams(location.search).get('phase');
-      var s = Date.parse(r.dataset.start), a = Date.parse(r.dataset.after), n = Date.now();
-      r.dataset.phase = (q === 'avant' || q === 'pendant' || q === 'apres') ? q : (n < s ? 'avant' : n < a ? 'pendant' : 'apres');
+      var s = Date.parse(r.dataset.start), a = Date.parse(r.dataset.after), t;
+      // La phase se recalcule à 21 h et à 4 h, et au retour sur l'onglet : une page restée ouverte bascule aussi.
+      // (?phase=avant, pendant ou apres la force, pour les essais.)
+      function phase() {
+        clearTimeout(t);
+        var n = Date.now(), prochaine = n < s ? s : n < a ? a : 0;
+        r.dataset.phase = (q === 'avant' || q === 'pendant' || q === 'apres') ? q : (n < s ? 'avant' : n < a ? 'pendant' : 'apres');
+        // attente plafonnée à une heure : les minuteries dérivent pendant une mise en veille
+        if (prochaine) t = setTimeout(phase, Math.min(prochaine - n + 50, 3600000));
+      }
+      phase();
+      document.addEventListener('visibilitychange', phase);
+      addEventListener('pageshow', phase);
+      document.addEventListener('phase', phase); // demandé par le compte à rebours quand il arrive à zéro
       // Filet de sécurité : si le script des apparitions ne s'est pas lancé, on montre tout.
       setTimeout(function () { if (!r.classList.contains('apparitions')) r.classList.remove('js'); }, 3500);
     })();
