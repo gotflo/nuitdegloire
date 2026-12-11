@@ -37,7 +37,7 @@ export function eventJsonLd() {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
     inLanguage: 'fr-CA',
-    image: [`${SITE}/img/partage-nuit-de-gloire-v4.jpg`, `${SITE}/img/assemblee-danse-1800.webp`],
+    image: [`${SITE}/img/partage-nuit-de-gloire-v4.jpg`],
     url: `${SITE}/`,
     location: {
       '@type': 'Place',

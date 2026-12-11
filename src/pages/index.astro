@@ -14,11 +14,11 @@ const invitation = `Le 31 décembre, viens passer minuit avec moi à la Nuit de 
 const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resume }));
 
 // Idées de tenues : images d'ambiance (voir documentation/identite-visuelle.md)
-// La Traversée : trois photos de nos cultes, comme un aperçu de la soirée (préparées par npm run images)
+// La Traversée : trois photos de nos cultes, comme un aperçu de la soirée (préparées par npm run images, 480 et 720 de large)
 const cultes = [
-  { img: 'culte-louange-v2', legende: 'on loue', alt: "Sur l'estrade, une jeune chantre habillée de blanc chante les yeux fermés, le micro à la main, à côté de deux autres chantres" },
-  { img: 'culte-priere-v2', legende: 'on prie', alt: "Un frère en veste blanche prie les yeux fermés, le micro serré dans les mains, entouré des chantres" },
-  { img: 'culte-joie-v2', legende: 'on se réjouit', alt: "Trois jeunes dansent en riant pendant la louange" },
+  { img: 'culte-louange-v3', legende: 'on loue', alt: "Sur l'estrade, un chantre lève les deux mains au ciel en souriant, le micro dans une main, entouré des autres chantres et du musicien au clavier" },
+  { img: 'culte-priere-v3', legende: 'on prie', alt: "Un frère en veston prie les yeux fermés, la tête inclinée et une main ouverte devant lui, au milieu de sœurs habillées de blanc" },
+  { img: 'culte-joie-v3', legende: 'on se réjouit', alt: "Un chantre chante à pleine voix avec un grand sourire, le micro à la main, entouré des autres chantres" },
 ];
 
 const idees = [
@@ -154,8 +154,8 @@ const idees = [
           <li class="apparait" data-delai={i + 1}>
             <figure>
               <div class="photo">
-                <img src={`/img/${c.img}-1024.webp`} srcset={`/img/${c.img}-640.webp 640w, /img/${c.img}-1024.webp 1024w`}
-                     sizes="(min-width: 760px) 30vw, 80vw" width="1024" height="768" loading="lazy" decoding="async" alt={c.alt} />
+                <img src={`/img/${c.img}-720.webp`} srcset={`/img/${c.img}-480.webp 480w, /img/${c.img}-720.webp 720w`}
+                     sizes="(min-width: 760px) 30vw, 80vw" width="720" height="540" loading="lazy" decoding="async" alt={c.alt} />
               </div>
               <figcaption class="legende">{c.legende}</figcaption>
             </figure>
@@ -172,14 +172,37 @@ const idees = [
         <li class="apparait" data-delai="4"><span class="fil-heure main">après</span><h3>On se retrouve</h3><p>Les vœux, les accolades, les photos. On repart le cœur rempli.</p></li>
       </ol>
       <p class="fil-note petit discret apparait">Le déroulement détaillé de la soirée sera partagé sur nos réseaux à l'approche du 31.</p>
+
+      <ul class="retrouvailles" aria-label="On se retrouve : photos de nos rencontres">
+        <li class="apparait">
+          <figure>
+            <div class="photo">
+              <img src="/img/retrouvailles-accolade-960.webp" srcset="/img/retrouvailles-accolade-640.webp 640w, /img/retrouvailles-accolade-960.webp 960w"
+                   sizes="(min-width: 760px) 35rem, 92vw" width="960" height="540" loading="lazy" decoding="async"
+                   alt="Une sœur aux longs cheveux gris prend dans ses bras un frère en costume bleu, qui se penche vers elle avec un grand sourire" />
+            </div>
+            <figcaption class="legende">les accolades, comme en famille</figcaption>
+          </figure>
+        </li>
+        <li class="apparait" data-delai="1">
+          <figure>
+            <div class="photo">
+              <img src="/img/retrouvailles-amies-648.webp" srcset="/img/retrouvailles-amies-480.webp 480w, /img/retrouvailles-amies-648.webp 648w"
+                   sizes="(min-width: 760px) 16rem, 15rem" width="648" height="810" loading="lazy" decoding="async"
+                   alt="Trois amies posent en souriant devant un mur de ballons bleus et dorés : l'une en robe blanche avec des lunettes de soleil, les deux autres en bleu" />
+            </div>
+            <figcaption class="legende">et les photos entre amies</figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
   <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
     <div class="joie-fond" aria-hidden="true">
-      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v4.webp"
-             data-src-grand="/video/nuit-de-gloire-joie-v4-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v4-portrait.mp4"></video>
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v5.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-v5-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v5-portrait.mp4"></video>
     </div>
     <div class="cadre joie-texte">
       <p class="repere apparait">Une nuit de joie</p>
@@ -433,7 +456,7 @@ const idees = [
     min-height: clamp(28rem, 82vh, 48rem);
     padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
   }
-  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v4.webp') center / cover no-repeat; }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v5.webp') center / cover no-repeat; }
   .joie-fond::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -443,7 +466,7 @@ const idees = [
   }
   /* sur téléphone : la vidéo et l'image fixe en hauteur, et un voile plus dense sous le texte */
   @media (max-width: 700px) {
-    .joie-fond { background-image: url('/img/joie-poster-portrait-v4.webp'); }
+    .joie-fond { background-image: url('/img/joie-poster-portrait-v5.webp'); }
     .joie-fond::after {
       background:
         radial-gradient(110% 70% at 10% 100%, rgba(192, 92, 51, 0.42), transparent 62%),
@@ -497,6 +520,19 @@ const idees = [
   .cultes .photo { aspect-ratio: 4 / 3; border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
   .cultes .legende { margin-top: 0.6rem; }
   .cultes-note { margin: 0.4rem 0 0; }
+
+  /* « On se retrouve » : deux photos de petite taille d'origine (960 et 648 de large), donc gardées à taille modeste */
+  .retrouvailles { list-style: none; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding: 0; display: grid; gap: 1.6rem; max-width: 52rem; }
+  .retrouvailles figure { margin: 0; }
+  .retrouvailles .photo { border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
+  .retrouvailles li:first-child .photo { aspect-ratio: 16 / 9; }
+  .retrouvailles li:last-child .photo { aspect-ratio: 4 / 5; }
+  .retrouvailles li:last-child { width: min(15rem, 68%); justify-self: end; }
+  .retrouvailles .legende { margin-top: 0.6rem; }
+  @media (min-width: 760px) {
+    .retrouvailles { grid-template-columns: 35rem 16rem; align-items: end; gap: clamp(1.2rem, 2.4vw, 2rem); }
+    .retrouvailles li:last-child { width: auto; justify-self: stretch; margin-bottom: 2.5rem; }
+  }
   .fil { list-style: none; margin: clamp(3.5rem, 8vw, 6rem) 0 0; padding: 0; display: grid; gap: 0; position: relative; counter-reset: fil; }
   .fil li { position: relative; padding: 0 0 2.2rem 2.4rem; }
   .fil li::before { content: ''; position: absolute; left: 0.32rem; top: 0.5rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--papier); border: 1.5px solid var(--terracotta); z-index: 1; }

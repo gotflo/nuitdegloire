@@ -1,4 +1,4 @@
-// Fabrique la vidéo d'ambiance « Une nuit de joie » (page d'accueil) à partir de six photos de nos cultes.
+// Fabrique la vidéo d'ambiance « Une nuit de joie » (page d'accueil) à partir de cinq photos de nos cultes.
 // Chaque photo bouge doucement (zoom ou glissement), les plans s'enchaînent en fondu, sans son.
 // La fin se fond dans le début : la boucle tourne sans passage au noir.
 //
@@ -6,11 +6,11 @@
 // Il faut ffmpeg dans le PATH et les originaux dans _photos-sources/photos/ (jamais en ligne ni dans git).
 //
 // Sorties (changer le numéro de version à chaque nouvelle vidéo, voir mise-en-ligne.md) :
-//   public/video/nuit-de-gloire-joie-v4-1080.mp4      ordinateurs et tablettes, 1920x1080
-//   public/video/nuit-de-gloire-joie-v4-portrait.mp4  téléphones, 1080x1920 (sur un écran en hauteur, la vidéo
+//   public/video/nuit-de-gloire-joie-v5-1080.mp4      ordinateurs et tablettes, 1920x1080
+//   public/video/nuit-de-gloire-joie-v5-portrait.mp4  téléphones, 1080x1920 (sur un écran en hauteur, la vidéo
 //                                                     en largeur ne montrerait que son tiers central, agrandi)
-//   public/img/joie-poster-v4.webp                    image fixe en largeur (avant la lecture, ou seule si moins d'animations)
-//   public/img/joie-poster-portrait-v4.webp           image fixe en hauteur, pour les téléphones
+//   public/img/joie-poster-v5.webp                    image fixe en largeur (avant la lecture, ou seule si moins d'animations)
+//   public/img/joie-poster-portrait-v5.webp           image fixe en hauteur, pour les téléphones
 //
 // Netteté : les originaux font 3888x2592 et ne sont jamais agrandis. Chaque plan est découpé dans l'original
 // (une zone en largeur, une zone en hauteur), réduit au double de la taille finale pour que le mouvement reste fin,
@@ -30,10 +30,9 @@ const IMAGES = 67;              // images par plan moins une (2,8 s à 24 images
 // zone en largeur (16:9, toute la largeur de l'original) et zone en hauteur (9:16, toute la hauteur)
 const large = (top) => ({ left: 0, top, width: 3888, height: 2187 });
 const haute = (left) => ({ left, top: 0, width: 1458, height: 2592 });
-// toute une rangée qui danse, une sœur qui rit (maracas), l'estrade vue depuis l'assemblée,
+// une sœur qui rit (maracas), l'estrade vue depuis l'assemblée,
 // des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade
 const plans = [
-  { f: 'IMG_9983.JPG', large: large(150), haute: haute(1100), mvt: `z='1+0.10*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*0.4'` },
   { f: 'IMG_9991.JPG', large: large(250), haute: haute(280), mvt: `z='1.12':x='(iw-iw/zoom)*(on/${IMAGES})':y='(ih-ih/zoom)*0.3'` },
   // en hauteur, la zone s'arrête sous la rampe de projecteurs
   { f: 'IMG_9908.JPG', large: large(405), haute: { left: 1215, top: 400, width: 1224, height: 2176 }, mvt: `z='1.14-0.12*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` },
@@ -83,14 +82,14 @@ async function fabriquer({ format, l, h, crf, sortie, poster }) {
   ffmpeg([...entrees, '-filter_complex', filtres.join(';'), '-map', '[v]', '-r', '24', ...h264(crf), sortie]);
   // 3. Image fixe : la toute première image, celle que la vidéo montre en démarrant
   ffmpeg(['-i', sortie, '-frames:v', '1', '-q:v', '2', `${TMP}${format}-poster.jpg`]);
-  await sharp(`${TMP}${format}-poster.jpg`).webp({ quality: 80 }).toFile(poster);
+  await sharp(`${TMP}${format}-poster.jpg`).webp({ quality: 86, effort: 6, smartSubsample: true }).toFile(poster);
   return fin - debut;
 }
 
-const duree = await fabriquer({ format: 'large', l: 1920, h: 1080, crf: 27,
-  sortie: 'public/video/nuit-de-gloire-joie-v4-1080.mp4', poster: 'public/img/joie-poster-v4.webp' });
-await fabriquer({ format: 'haute', l: 1080, h: 1920, crf: 29,
-  sortie: 'public/video/nuit-de-gloire-joie-v4-portrait.mp4', poster: 'public/img/joie-poster-portrait-v4.webp' });
+const duree = await fabriquer({ format: 'large', l: 1920, h: 1080, crf: 25,
+  sortie: 'public/video/nuit-de-gloire-joie-v5-1080.mp4', poster: 'public/img/joie-poster-v5.webp' });
+await fabriquer({ format: 'haute', l: 1080, h: 1920, crf: 27,
+  sortie: 'public/video/nuit-de-gloire-joie-v5-portrait.mp4', poster: 'public/img/joie-poster-portrait-v5.webp' });
 
 await rm(TMP, { recursive: true, force: true });
 console.log(`vidéo prête : ${duree.toFixed(1)} s en boucle, en largeur (1080p) et en hauteur, plus les deux images fixes`);

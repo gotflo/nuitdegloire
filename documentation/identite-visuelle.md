@@ -82,10 +82,11 @@ Où sont les photos :
 | Cadre | Fichiers | Original |
 | --- | --- | --- |
 | L'arche de « Une famille qui veille » (accueil, format 4:5) | `louange-mains-portrait-v2-640/960/1400/2000.webp` | `P1086458` (venu du site principal) |
-| « on loue » (bande de la Traversée, 4:3) | `culte-louange-v2-640/1024.webp` | `IMG_9957` |
-| « on prie » | `culte-priere-v2-640/1024.webp` | `IMG_9591` |
-| « on se réjouit » | `culte-joie-v2-640/1024.webp` | `IMG_9994` |
-| Image de l'événement pour Google (données structurées) | `assemblee-danse-1800.webp` | `IMG_9983` |
+| « on loue » (bande de la Traversée, 4:3) | `culte-louange-v3-480/720.webp` | `22.jpg` |
+| « on prie » | `culte-priere-v3-480/720.webp` | `25.jpg` |
+| « on se réjouit » | `culte-joie-v3-480/720.webp` | `26.jpg` |
+| « les accolades, comme en famille » (sous le fil de la soirée, 16:9) | `retrouvailles-accolade-640/960.webp` | `20.jpg` |
+| « et les photos entre amies » (à côté, 4:5) | `retrouvailles-amies-480/648.webp` | `17.jpg` |
 
 Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et les textes alternatifs de la bande.
 
@@ -93,7 +94,7 @@ Le décor de la salle sur ces photos est bleu et blanc, avec parfois des project
 
 Une même photo ne sert jamais deux fois sur l'accueil : la vidéo « Une nuit de joie » prend d'autres photos que l'arche et la bande.
 
-Les photos numérotées (`1.jpg` à `36.jpg`) ne servent pas : elles portent, incrustée en bas, la date d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »).
+Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes, et ne montre jamais la bande. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, deux photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (`-v4`).
 
 Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
 
@@ -106,12 +107,12 @@ Les personnes de ces images n'existent pas. Le site ne les présente jamais comm
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 12 secondes, sans son, faite de six photos de nos cultes : toute une rangée qui danse, une sœur qui rit (maracas à la main), l'estrade vue depuis l'assemblée, des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
+Une boucle de 10 secondes, sans son, faite de cinq photos de nos cultes : une sœur qui rit (maracas à la main), l'estrade vue depuis l'assemblée, des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
 
 Deux versions :
 
-- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v4-1080.mp4`, image fixe `public/img/joie-poster-v4.webp` ;
-- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v4-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v4.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
+- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v5-1080.mp4`, image fixe `public/img/joie-poster-v5.webp` ;
+- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v5-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v5.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
 
 Sur téléphone, le voile sous le titre est plus dense pour que le texte reste lisible sur les plans clairs.
 
