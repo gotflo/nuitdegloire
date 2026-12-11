@@ -41,6 +41,8 @@ Tout se refait avec `npm run identite` (il faut Chrome ou Edge installé).
 
 Les photos sont celles de nos cultes, prises dans notre salle : jamais de photos de banque d'images. Elles sont préparées par `npm run images` (WebP en 640, 1200 et 1800 pixels de large) à partir des originaux du site principal. Chaque photo a un texte alternatif qui dit ce qu'on voit.
 
+Deux images d'ambiance font exception : la rangée de lampes d'argile allumées (accueil, « Inviter quelqu'un ») et l'idée de tenue terracotta et champagne (Bon à savoir, à côté de la liste). Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels ». Elles ne montrent volontairement aucun visage, pour ne jamais faire passer une personne inventée pour un membre de l'église. Fichiers : `public/img/lampes-allumees-*.webp` et `public/img/tenue-terracotta-champagne-*.webp`.
+
 ## La vidéo « Une nuit de joie »
 
 Une boucle de 11 secondes, sans son, faite de cinq photos de nos cultes : des mains levées, des sourires, l'équipe de louange, une fête des femmes, un moment d'adoration. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.

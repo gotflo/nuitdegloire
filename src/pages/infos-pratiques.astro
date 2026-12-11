@@ -59,6 +59,14 @@ const liste = [
         <h2 id="titre-liste" class="apparait" data-delai="1">Je me prépare dès maintenant.</h2>
         <p class="apparait discret" data-delai="2">Coche au fur et à mesure. Ta liste reste enregistrée sur ce téléphone ou cet ordinateur, pour la reprendre plus tard.</p>
         <p class="liste-etat main apparait" data-delai="3" data-liste-etat aria-live="polite">rien de coché pour l'instant</p>
+        <figure class="tenue-idee apparait" data-delai="3">
+          <div class="photo">
+            <img src="/img/tenue-terracotta-champagne-1200.webp" srcset="/img/tenue-terracotta-champagne-640.webp 640w, /img/tenue-terracotta-champagne-1200.webp 1200w"
+                 sizes="(min-width: 900px) 40vw, 92vw" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Une chemise terracotta, un foulard de soie champagne, une cravate terracotta, des bijoux dorés, une Bible ouverte et une petite lampe d'argile allumée, posés sur une table de bois" />
+          </div>
+          <figcaption class="legende">une idée de tenue : terracotta, champagne, une touche d'or</figcaption>
+        </figure>
       </div>
       <ul class="liste" data-liste>
         {liste.map((it, i) => (
@@ -131,7 +139,11 @@ const liste = [
 
 <style>
   .colle { align-self: start; }
-  @media (min-width: 900px) { .colle { position: sticky; top: 7rem; } }
+  /* la colonne suit la liste seulement si l'écran est assez haut pour la montrer en entier (avec la photo) */
+  @media (min-width: 900px) and (min-height: 960px) { .colle { position: sticky; top: 7rem; } }
+  .tenue-idee { margin: 2.2rem 0 0; max-width: 34rem; }
+  .tenue-idee .photo { border-radius: 1.2rem; box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.75); }
+  .tenue-idee img { display: block; height: auto; }
 
   .essentiel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0; margin: clamp(2.5rem, 6vw, 4rem) 0 0; border-top: 1px solid rgba(42, 24, 16, 0.22); }
   .essentiel > div { padding: 1.5rem 1.5rem 1.6rem 0; border-bottom: 1px solid rgba(42, 24, 16, 0.22); }

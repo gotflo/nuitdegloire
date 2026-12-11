@@ -262,10 +262,14 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
   <!-- ============ INVITER ============ -->
   <section class="bloc nuit lueur inviter-appel" style="--lx: 18%; --ly: 55%" aria-labelledby="titre-inviter" data-veille="1 h">
     <div class="cadre grille-2">
-      <div class="inviter-lampes apparait" aria-hidden="true">
-        <Lampe id="lampe-a" class="petite-lampe" />
-        <Lampe id="lampe-b" class="petite-lampe deuxieme" />
-      </div>
+      <figure class="inviter-photo apparait">
+        <div class="photo">
+          <img src="/img/lampes-allumees-1200.webp" srcset="/img/lampes-allumees-640.webp 640w, /img/lampes-allumees-1200.webp 1200w"
+               sizes="(min-width: 900px) 46vw, 92vw" width="1200" height="694" loading="lazy" decoding="async"
+               alt="Une rangée de petites lampes d'argile allumées sur une longue table de bois, dans la nuit" />
+        </div>
+        <figcaption class="legende">et chacune allume la suivante</figcaption>
+      </figure>
       <div class="pile-l">
         <p class="repere apparait">{page('inviter').label}</p>
         <h2 id="titre-inviter" class="apparait" data-delai="1">Une lampe en allume une autre.</h2>
@@ -457,8 +461,7 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
 
   /* ---------- Inviter ---------- */
   .inviter-appel .grille-2 { align-items: center; }
-  .inviter-lampes { position: relative; height: clamp(12rem, 30vw, 20rem); }
-  .inviter-lampes :global(.petite-lampe) { position: absolute; width: 62%; left: 0; bottom: 0; }
-  .inviter-lampes :global(.petite-lampe.deuxieme) { width: 46%; left: 52%; bottom: 18%; transform: scaleX(-1); }
-  .inviter-lampes :global(.deuxieme .lampe-flamme) { animation-delay: 1.4s, 3s; }
+  .inviter-photo { margin: 0; }
+  .inviter-photo .photo { border-radius: 1.4rem; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 0 90px -30px rgba(242, 207, 99, 0.35); }
+  .inviter-photo img { display: block; width: 100%; height: auto; }
 </style>
