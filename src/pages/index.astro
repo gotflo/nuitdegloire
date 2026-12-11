@@ -88,7 +88,7 @@ const idees = [
     <dl class="reperes cadre apparait" data-delai="3">
       <div><dt>Quand</dt><dd>Jeudi 31 décembre 2026</dd></div>
       <div><dt>Accueil</dt><dd>Dès 21 h</dd></div>
-      <div><dt>Où</dt><dd><a href="/comment-se-rendre">70, rue Racine Est, Chicoutimi</a></dd></div>
+      <div><dt>Où</dt><dd><a href="/comment-se-rendre">70, rue Racine Est, Chicoutimi</a></dd><dd class="reperes-plus only-avant">Pas de voiture ? <a href="/covoiturage">Trouve un covoiturage</a></dd></div>
       <div><dt>Entrée</dt><dd>Libre, sans billet ni inscription</dd></div>
     </dl>
   </section>
@@ -406,6 +406,7 @@ const idees = [
   .reperes dt { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or); margin-bottom: 0.3rem; }
   .reperes dd { margin: 0; font-family: var(--f-titre); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.15; }
   .reperes dd a { text-decoration: none; background: linear-gradient(var(--or), var(--or)) 0 100% / 100% 1px no-repeat; }
+  .reperes dd.reperes-plus { font-family: var(--f-texte); font-size: 0.98rem; line-height: 1.4; margin-top: 0.55rem; color: var(--champagne); }
   @media (min-width: 900px) { .reperes > div + div { padding-left: 1.4rem; border-left: 1px solid rgba(230, 207, 163, 0.12); } }
 
   /* ---------- Au milieu de la nuit ---------- */
