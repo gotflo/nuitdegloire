@@ -37,7 +37,7 @@ export function eventJsonLd() {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
     inLanguage: 'fr-CA',
-    image: [`${SITE}/img/partage-nuit-de-gloire.jpg`, `${SITE}/img/louange-mains-1800.webp`],
+    image: [`${SITE}/img/partage-nuit-de-gloire-v2.jpg`, `${SITE}/img/louange-mains-1800.webp`],
     url: `${SITE}/`,
     location: {
       '@type': 'Place',

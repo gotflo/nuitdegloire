@@ -121,6 +121,6 @@ if (!nav) throw new Error('Chrome ou Edge introuvable pour dessiner l\'image de 
 execFileSync(nav, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
   '--window-size=1200,630', '--virtual-time-budget=4000', `--screenshot=${photo}`, pathToFileURL(page).href], { stdio: 'ignore' });
 await sharp(photo).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 86, mozjpeg: true })
-  .toFile(join(IMG, 'partage-nuit-de-gloire.jpg'));
-console.log('partage-nuit-de-gloire.jpg 1200x630');
+  .toFile(join(IMG, 'partage-nuit-de-gloire-v2.jpg'));
+console.log('partage-nuit-de-gloire-v2.jpg 1200x630');
 await rm(TMP, { recursive: true, force: true });

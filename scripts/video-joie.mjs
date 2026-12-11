@@ -6,9 +6,9 @@
 // (variable EVH_SITE, sinon le dossier voisin ../evh_site).
 //
 // Sorties :
-//   public/video/nuit-de-gloire-joie-1080.mp4  ordinateurs et tablettes (la vidéo couvre toute la largeur)
-//   public/video/nuit-de-gloire-joie-720.mp4   téléphones
-//   public/img/joie-poster.webp                image fixe (avant la lecture, ou seule si moins d'animations)
+//   public/video/nuit-de-gloire-joie-v2-1080.mp4  ordinateurs et tablettes (la vidéo couvre toute la largeur)
+//   public/video/nuit-de-gloire-joie-v2-720.mp4   téléphones
+//   public/img/joie-poster-v2.webp                image fixe (avant la lecture, ou seule si moins d'animations)
 //
 // Netteté : toutes les photos sont des originaux de 6000 pixels, jamais agrandis. Chaque plan est d'abord
 // réduit en 3840x2160 (deux fois la taille finale) pour que le mouvement reste fin, puis filmé en 1920x1080.
@@ -63,12 +63,12 @@ filtres.push(`[${precedent}]hqdn3d=1:1:2:2,unsharp=5:5:0.35,eq=saturation=1.04:c
   `fade=t=in:st=0:d=0.5,fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5,format=yuv420p[v]`);
 
 const h264 = (crf) => ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-crf', String(crf), '-profile:v', 'high', '-movflags', '+faststart', '-an'];
-ffmpeg([...entrees, '-filter_complex', filtres.join(';'), '-map', '[v]', '-r', '24', ...h264(27), 'public/video/nuit-de-gloire-joie-1080.mp4']);
-ffmpeg(['-i', 'public/video/nuit-de-gloire-joie-1080.mp4', '-vf', 'scale=1280:720:flags=lanczos', ...h264(28), 'public/video/nuit-de-gloire-joie-720.mp4']);
+ffmpeg([...entrees, '-filter_complex', filtres.join(';'), '-map', '[v]', '-r', '24', ...h264(27), 'public/video/nuit-de-gloire-joie-v2-1080.mp4']);
+ffmpeg(['-i', 'public/video/nuit-de-gloire-joie-v2-1080.mp4', '-vf', 'scale=1280:720:flags=lanczos', ...h264(28), 'public/video/nuit-de-gloire-joie-v2-720.mp4']);
 
 // 3. Image fixe
-ffmpeg(['-ss', '1.4', '-i', 'public/video/nuit-de-gloire-joie-1080.mp4', '-frames:v', '1', '-q:v', '2', `${TMP}poster.jpg`]);
-await sharp(`${TMP}poster.jpg`).webp({ quality: 80 }).toFile('public/img/joie-poster.webp');
+ffmpeg(['-ss', '1.4', '-i', 'public/video/nuit-de-gloire-joie-v2-1080.mp4', '-frames:v', '1', '-q:v', '2', `${TMP}poster.jpg`]);
+await sharp(`${TMP}poster.jpg`).webp({ quality: 80 }).toFile('public/img/joie-poster-v2.webp');
 
 await rm(TMP, { recursive: true, force: true });
 console.log(`vidéo prête : ${total.toFixed(1)} s, 1080p et 720p, plus l'image fixe`);

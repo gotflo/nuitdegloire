@@ -38,7 +38,7 @@ Les trois sont servies par le site lui-même (Fontsource), sans appel à Google 
   Le logo est fait pour un fond sombre : l'argent de « Nuit de » disparaîtrait sur le papier clair. Il garde sa transparence, parce que le fond du site n'est jamais uni.
 - **Logo VH or** (`public/img/vh-or.png`) : découpé dans le logo officiel de l'église. Il est dans l'en-tête, le menu, le pied de page et la section « Chez nous ».
 - **Icônes** : `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, et le manifeste `site.webmanifest`. Elles restent sur le VH doré : réduite à 16 ou 32 pixels, l'horloge du logo officiel n'est plus reconnaissable.
-- **Image de partage** (`public/img/partage-nuit-de-gloire.jpg`, 1200 x 630) : le logo officiel au centre, puis la date, l'heure, l'entrée libre, l'église et l'adresse. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
+- **Image de partage** (`public/img/partage-nuit-de-gloire-v2.jpg`, 1200 x 630) : le logo officiel au centre, puis la date, l'heure, l'entrée libre, l'église et l'adresse. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
 
 Tout se refait avec `npm run identite` (il faut Chrome ou Edge installé).
 

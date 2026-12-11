@@ -68,6 +68,12 @@ Il fait plusieurs choses :
 
 Une erreur dans ce fichier rend tout le sous-domaine inaccessible. Avant d'en envoyer une nouvelle version, l'essayer dans un dossier temporaire du serveur.
 
+### Remplacer une image ou une vidéo : changer son nom
+
+L'hébergeur passe les fichiers par un CDN qui garde les images, les vidéos et les polices 30 jours. Un fichier remplacé sous le même nom peut donc rester dans son ancienne version pour certains visiteurs, et Facebook ou WhatsApp gardent aussi l'ancienne image de partage.
+
+La règle : quand on remplace une image ou une vidéo par une nouvelle version, on lui donne un nouveau nom (`-v2`, puis `-v3`...), on met à jour les liens (et le script qui la fabrique), et on retire l'ancien fichier. Exemple : `partage-nuit-de-gloire-v2.jpg`, `nuit-de-gloire-joie-v2-1080.mp4`. Les pages, elles, sont toujours revalidées : pas besoin de les renommer.
+
 ### Mettre l'album photo en ligne
 
 Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement sur le serveur (voir [contenu.md](contenu.md#lalbum-photo--publicdataphotosjson)). Pas de build.
