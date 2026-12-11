@@ -12,7 +12,7 @@ Les accès au serveur (hPanel, SSH, FTP) ne sont pas dans ce dépôt. Ils sont g
 
 ## Le serveur
 
-Le site est statique, à une exception près : `api/temoignage.php`, qui envoie les témoignages par courriel. Ce script a besoin de deux choses du site principal, déjà présentes sur le compte :
+Le site est statique, à deux exceptions près : `api/temoignage.php`, qui envoie les témoignages par courriel, et `api/covoiturage.php`, le covoiturage (voir plus bas). Ces scripts ont besoin de deux choses du site principal, déjà présentes sur le compte :
 
 1. **La bibliothèque PHP** du site principal, dans `public_html/api/_lib/` : vérification de l'origine, limite d'envois, envoi de courriels.
 2. **La configuration privée** `evh_private/.env`, à côté de `public_html` (jamais dans un dossier public). On y ajoute :
@@ -27,6 +27,10 @@ NDG_EMAIL_BCC=
 Le serveur d'envoi (SMTP) est déjà réglé dans ce fichier pour le site principal, et le site de la Nuit de Gloire l'utilise tel quel. Si `NDG_EMAIL_TO` est vide, le formulaire répond poliment que l'envoi n'est pas encore ouvert et donne l'adresse courriel de l'église.
 
 Il faut PHP 8 ou plus récent. Le serveur actuel tourne en PHP 8.3.
+
+### Le covoiturage
+
+Il utilise aussi **la base MySQL du site principal** (`DB_DSN`, déjà réglée dans `evh_private/.env`). Une seule fois, avant d'annoncer la page : importer `server/covoiturage-schema.sql` dans phpMyAdmin. Aucune autre ligne de configuration n'est nécessaire. Les étapes, les réglages facultatifs et les vérifications sont dans [covoiturage.md](covoiturage.md#mise-en-ligne).
 
 ## Construire
 
@@ -82,7 +86,7 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 
 | Vérification | Attendu |
 | --- | --- |
-| Les 8 pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`) | 200 |
+| Les pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/covoiturage`, `/mon-covoiturage`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`) | 200 |
 | `/infos-pratiques.html` | redirection 301 vers `/infos-pratiques` |
 | Une adresse inexistante | page 404 |
 | `http://...` | redirection vers `https://` |
@@ -90,13 +94,15 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 | `/sitemap.xml`, `/robots.txt` | présents |
 | Page Faire un don | les boutons PayPal s'affichent |
 | `api/temoignage.php` appelé sans données | refus poli (422), aucun courriel envoyé |
+| `api/covoiturage.php` | la liste en JSON (200), `"ok":true` |
+| `api/_covoiturage/Reglages.php` | refusé (403) |
 | Accueil sur téléphone | la vidéo se lance en arrivant sur « Une nuit de joie » |
 | Partage d'un lien sur Messenger ou WhatsApp | l'image de la lampe s'affiche |
 
 Avec `curl`, par exemple :
 
 ```bash
-for p in / /infos-pratiques /comment-se-rendre /inviter /temoignages /faire-un-don /photos /mon-verset; do
+for p in / /infos-pratiques /comment-se-rendre /covoiturage /mon-covoiturage /inviter /temoignages /faire-un-don /photos /mon-verset; do
   curl -s -o /dev/null -w "%{http_code} $p\n" "https://nuitdegloire.vasesdhonneurchicoutimi.org$p"
 done
 ```
@@ -107,5 +113,7 @@ Rien à faire le 1er janvier : le site passe seul en mode « après la soirée �
 
 1. mettre le lien de l'album dans `data/photos.json` ;
 2. lire les témoignages reçus par courriel, et publier ceux dont les personnes ont donné leur accord (`src/data/temoignages.js`, puis build et envoi).
+
+Les données du covoiturage s'effacent seules le 15 janvier 2027 (voir [covoiturage.md](covoiturage.md#les-données-gardées-puis-effacées)).
 
 Sur le site principal, l'annonce de la Nuit de Gloire passe aussi toute seule à l'album le 1er janvier, puis disparaît le 1er février 2027.

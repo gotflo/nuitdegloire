@@ -6,7 +6,7 @@ Comment chaque partie du site marche, et où se trouve son code.
 
 - **Astro 5, sortie statique.** Chaque page devient un fichier HTML au moment du build (`build.format: 'file'` : `infos-pratiques.html`). Le `.htaccess` les sert sans l'extension.
 - **Pas de framework dans le navigateur.** Quelques petits modules JavaScript dans `src/scripts/`, chargés par les pages qui en ont besoin.
-- **Un seul script serveur**, en PHP, pour les témoignages.
+- **Deux scripts serveur**, en PHP : les témoignages (envoi par courriel), et le covoiturage (le seul à garder des données, dans une base MySQL).
 - **Le gabarit commun** `src/layouts/Page.astro` pose les métadonnées (titre, description, image de partage, données structurées), les icônes, la phase de la soirée et le filet de sécurité des animations.
 
 ## La phase de la soirée
@@ -83,6 +83,18 @@ Page `/temoignages`, code `src/scripts/temoignage.js` et `public/api/temoignage.
 5. **Rien n'est publié automatiquement.** Un témoignage n'apparaît sur le site que si l'équipe l'ajoute à `src/data/temoignages.js`, avec l'accord de la personne.
 
 Le script réutilise la bibliothèque du site principal (`public_html/api/_lib` : origine, limite d'envois, courriel) et sa configuration privée. Voir [mise-en-ligne.md](mise-en-ligne.md#le-serveur).
+
+## Le covoiturage
+
+Pages `/covoiturage` et `/mon-covoiturage`, code `src/scripts/covoiturage.js`, `src/scripts/mon-covoiturage.js` et `public/api/covoiturage.php` (logique dans `public/api/_covoiturage/`). Tout le détail est dans [covoiturage.md](covoiturage.md).
+
+1. Un conducteur offre des places. Son trajet s'ajoute à la liste publique, qui montre seulement son prénom, son lieu de départ, l'heure, les places libres, le retour et son mot. Il reçoit un courriel avec un **lien privé**, et l'équipe une copie.
+2. Un passager filtre la liste par lieu de départ et réserve. La réservation verrouille le trajet dans la base : deux personnes ne peuvent pas prendre la même dernière place. Chacun reçoit par courriel les coordonnées de l'autre.
+3. Le lien privé (`/mon-covoiturage#trajet=...` ou `#place=...`) permet au conducteur de voir ses passagers, de changer son trajet, de fermer les réservations ou d'annuler, et au passager de libérer sa place. Les personnes concernées sont prévenues par courriel. Le lien reste après le `#` : il n'est jamais envoyé dans une adresse au serveur, et la base n'en garde que l'empreinte.
+4. Le **serveur** décide de ce qui est permis : plus de nouveau trajet ni de réservation à partir du 31 décembre à 21 h, plus rien après le 1er janvier à 4 h. `?phase=` change seulement l'affichage.
+5. Les données sont effacées le 15 janvier 2027, par l'API elle-même ou par `api/_covoiturage/cli/purger.php`.
+
+Les robots sont écartés comme pour les témoignages (champ caché, temps minimal), avec en plus une limite par adresse et par heure pour chaque action. Les erreurs s'affichent sous chaque champ, une coupure réseau propose de réessayer sans risque de double envoi, et aucune fenêtre `alert()` n'est utilisée. Le script réutilise la bibliothèque du site principal (base de données, courriels, limites) et sa configuration privée.
 
 ## L'album photo
 

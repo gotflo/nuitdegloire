@@ -5,11 +5,12 @@ interface Props { active?: string }
 const { active = '' } = Astro.props;
 
 // la barre du haut : les pages qu'on cherche le plus, l'invitation a son propre bouton
-const barre = pages.filter((p) => p.id !== 'inviter' && p.id !== 'verset');
+// (le covoiturage est dans le menu, et l'Itinéraire y mène)
+const barre = pages.filter((p) => !['inviter', 'verset', 'covoiturage'].includes(p.id));
 const inviter = page('inviter');
 const album = page('photos');
 // après la soirée, un mot en haut des pages qui ne s'adaptent pas d'elles-mêmes
-const avisApres = !['accueil', 'photos', 'temoignages'].includes(active);
+const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(active);
 ---
 <header class="entete" data-entete>
   {avisApres && (
@@ -141,6 +142,7 @@ const avisApres = !['accueil', 'photos', 'temoignages'].includes(active);
     .menu-plein.ouvre .sommaire li:nth-child(6) { animation-delay: 0.2s; }
     .menu-plein.ouvre .sommaire li:nth-child(7) { animation-delay: 0.24s; }
     .menu-plein.ouvre .sommaire li:nth-child(8) { animation-delay: 0.28s; }
+    .menu-plein.ouvre .sommaire li:nth-child(9) { animation-delay: 0.32s; }
   }
   @keyframes menu-ouvre { from { opacity: 0; } }
   @keyframes menu-ligne { from { opacity: 0; transform: translateY(10px); } }
