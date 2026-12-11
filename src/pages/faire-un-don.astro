@@ -8,16 +8,18 @@ import { breadcrumbJsonLd } from '../data/seo.js';
 // mêmes montants, mêmes désignations, même compte PayPal de l'église.
 const montants = [5, 10, 20, 50, 100, 500];
 const parDefaut = 100;
+// virement Interac : adresse donnée par l'équipe (finances de l'église)
+const interac = 'finance@evhca.com';
 const designations = [
   { group: 'Nuit de Gloire', items: ['Offrande de la Nuit de Gloire'] },
-  { group: 'Offrandes et dîmes', items: ['Offrandes', 'Dîmes', 'Prémices', 'Partenaires'] },
+  { group: 'Offrandes et dîmes', items: ['Offrandes', "Offrandes d'action de grâce", 'Offrandes prophétiques', 'Dîmes', 'Prémices', 'Partenaires'] },
   { group: 'Projets', items: ['Terrain', 'Construction'] },
   { group: 'Adoration et mission', items: ["Autel d'adoration", 'Champs missionnaires'] },
 ];
 ---
 <Page
   title="Faire un don en ligne | Nuit de Gloire 26-27, Chicoutimi"
-  description="Soutiens la Nuit de Gloire et l'Église Vases d'Honneur Chicoutimi : don sécurisé par PayPal, carte acceptée sans compte. En dollars canadiens."
+  description="Soutiens la Nuit de Gloire et l'Église Vases d'Honneur Chicoutimi : offrandes, offrandes d'action de grâce et prophétiques, dîmes. Par PayPal (carte acceptée sans compte) ou par virement Interac. En dollars canadiens."
   active="don"
   jsonLd={breadcrumbJsonLd([{ name: 'Faire un don', path: '/faire-un-don' }])}
 >
@@ -82,6 +84,15 @@ const designations = [
 
       <aside class="don-autres pile">
         <p class="repere">Autres façons de donner</p>
+        <div class="don-interac">
+          <p><strong>Par virement Interac.</strong> Envoie ton don à cette adresse :</p>
+          <p class="don-interac-adresse">
+            <span>{interac}</span>
+            <button type="button" class="btn btn-trait petit-btn" data-copier-interac={interac}>Copier l'adresse</button>
+          </p>
+          <p class="petit">Dans le message du virement, précise à quoi il est destiné : par exemple <em>Offrande de la Nuit de Gloire</em>, <em>Action de grâce</em> ou <em>Dîme</em>.</p>
+          <p class="don-interac-etat petit" role="status" aria-live="polite"></p>
+        </div>
         <p><strong>Pendant la soirée.</strong> Il y aura un temps d'offrande : tu pourras donner sur place.</p>
         <p><strong>Une question sur un don ?</strong> Écris à <a href={`mailto:${event.email}`}>{event.email}</a> ou appelle le <a href={event.phoneHref}>{event.phone}</a>.</p>
         <p class="discret petit">Les dons sont reçus par l'{event.host}, la même église que sur <a href={event.links.main}>vasesdhonneurchicoutimi.org</a>.</p>
@@ -93,6 +104,21 @@ const designations = [
 <script>
   import { mountDon } from '../scripts/don.js';
   mountDon({ clientId: import.meta.env.PUBLIC_PAYPAL_CLIENT_ID, currency: 'CAD', locale: 'fr_CA' });
+
+  // copie de l'adresse Interac, avec un mot de confirmation
+  const bouton = document.querySelector<HTMLButtonElement>('[data-copier-interac]');
+  const etat = document.querySelector('.don-interac-etat');
+  bouton?.addEventListener('click', async () => {
+    const adresse = bouton.dataset.copierInterac || '';
+    try {
+      await navigator.clipboard.writeText(adresse);
+      if (etat) etat.textContent = 'Adresse copiée. Colle-la dans ton application bancaire.';
+      bouton.textContent = 'Copiée';
+      setTimeout(() => { bouton.textContent = "Copier l'adresse"; }, 2500);
+    } catch {
+      if (etat) etat.textContent = `Copie impossible ici : l'adresse est ${adresse}.`;
+    }
+  });
 </script>
 
 <style>
@@ -127,5 +153,11 @@ const designations = [
   .don-sur { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--encre-douce); margin: 0; }
   .don-sur svg { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; }
   .don-autres { font-size: 1.02rem; }
+  .don-interac { display: grid; gap: 0.7rem; padding: 1.2rem 1.3rem; border: 1px solid rgba(42, 24, 16, 0.16); border-left: 3px solid var(--terracotta); border-radius: 4px 12px 6px 10px; background: rgba(255, 252, 245, 0.55); }
+  .don-interac p { margin: 0; }
+  .don-interac-adresse { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .don-interac-adresse span { font-family: var(--f-titre); font-size: 1.3rem; overflow-wrap: anywhere; }
+  .don-interac-etat:empty { display: none; }
+  .don-interac .petit-btn { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.95rem; }
   #donate-comment-text { margin-top: -0.6rem; }
 </style>

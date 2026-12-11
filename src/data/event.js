@@ -25,11 +25,13 @@ export const event = {
   pastorRole: 'Pasteur résident',
   // devise de l'église, telle qu'elle figure sur vasesdhonneurchicoutimi.org
   tagline: "Partager l'amour du Christ pour changer le monde",
-  // le reste de l'année, d'après la page d'accueil du site de l'église
+  // le reste de l'année : horaires donnés par l'équipe le 10 décembre 2026,
+  // les mêmes que sur la page d'accueil de vasesdhonneurchicoutimi.org
   semaine: [
-    { jour: 'Le dimanche', heure: '8 h 30', quoi: "Temps de prière et d'intercession" },
+    { jour: 'Le dimanche', heure: '8 h 45', quoi: "Temps de prière et d'intercession" },
     { jour: 'Le dimanche', heure: '9 h 30', quoi: 'Culte de contemplation et de célébration' },
-    { jour: 'Le mercredi', heure: '19 h 30', quoi: "Mercredi de l'intercession, jusqu'à 21 h 30" },
+    { jour: 'Le mercredi', heure: '18 h 45', quoi: "Mercredi de l'intercession, jusqu'à 20 h 30" },
+    { jour: 'Le samedi', heure: '18 h 30', quoi: "Samedi des miracles, jusqu'à 20 h 30" },
   ],
 
   place: {

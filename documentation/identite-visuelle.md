@@ -48,8 +48,10 @@ Les photos sont celles de nos cultes, prises dans notre salle : jamais de photos
 
 Pour qu'une photo reste nette, elle ne doit jamais être agrandie à l'écran. Deux règles en découlent :
 
-- toujours partir des originaux (6000 pixels), jamais d'une image déjà réduite ou d'une capture ;
+- toujours partir des originaux (6000 pixels, ou 5328 et 4272 pour les photos de décembre 2026), jamais d'une image déjà réduite ou d'une capture ;
 - si le cadre n'a pas la forme de la photo (l'arche de l'accueil est en hauteur, la photo en largeur), découper la photo dans l'original avec une `zone` dans `scripts/images.mjs`, au lieu de laisser le navigateur la rogner et l'agrandir.
+
+Les photos de décembre 2026 (série `P114...` et `P115...`) servent à la bande « on loue, on prie, on se réjouit » de la Traversée (`public/img/culte-louange-*.webp`, `culte-priere`, `culte-joie`, tableau `cultes` en haut de `src/pages/index.astro`) et à la vidéo. Leurs originaux, comme les autres, restent dans `_photos-sources` du site principal : on ne les dépose jamais dans `public/`, sinon ils partiraient en ligne à 10 Mo pièce.
 
 Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
 
@@ -62,7 +64,7 @@ Les personnes de ces images n'existent pas. Le site ne les présente jamais comm
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 11 secondes, sans son, faite de cinq photos de nos cultes : des mains levées, l'assemblée qui chante, l'équipe de louange, une fête des femmes, un moment d'adoration. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.
+Une boucle de 13 secondes, sans son, faite de six photos de nos cultes : l'assemblée qui chante, des frères et sœurs qui dansent, toute une rangée qui danse, un frère les bras ouverts sur l'estrade (ces quatre photos datent de décembre 2026), puis l'assemblée qui chante et des mains levées. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta.
 
 Elle se refait avec `npm run video` (il faut ffmpeg). Les photos utilisées et leurs mouvements sont listés au début de `scripts/video-joie.mjs`. Pour en changer une, modifier la liste et relancer la commande.
 

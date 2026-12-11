@@ -20,6 +20,10 @@ const photos = [
   { name: 'equipe-louange', src: 'P1086693.JPG', widths: [640, 1200] },
   { name: 'fraternite', src: 'P1086402.JPG', widths: [640, 1200] },
   { name: 'jeunes', src: 'P1086582.JPG', widths: [640, 1200] },
+  // décembre 2026 : la bande « on loue, on prie, on se réjouit » de La Traversée (accueil)
+  { name: 'culte-louange', src: 'P1148304.JPG', widths: [640, 1024], q: 80 },
+  { name: 'culte-priere', src: 'P1148349.JPG', widths: [640, 1024], q: 80 },
+  { name: 'culte-joie', src: 'P1148712.JPG', widths: [640, 1024], q: 80 },
 ];
 
 await mkdir(OUT, { recursive: true });

@@ -14,6 +14,13 @@ const invitation = `Le 31 décembre, viens passer minuit avec moi à la Nuit de 
 const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resume }));
 
 // Idées de tenues : images d'ambiance (voir documentation/identite-visuelle.md)
+// La Traversée : trois photos de nos cultes (décembre 2026), comme un aperçu de la soirée
+const cultes = [
+  { img: 'culte-louange', legende: 'on loue', alt: "L'équipe de louange chante et danse sur l'estrade, micro en main, devant la devise de l'église" },
+  { img: 'culte-priere', legende: 'on prie', alt: "Un homme prie à genoux au bord de l'estrade, le visage contre le micro, les mains jointes" },
+  { img: 'culte-joie', legende: 'on se réjouit', alt: "Deux femmes dansent pendant la louange, les poings levés, le sourire aux lèvres" },
+];
+
 const idees = [
   { img: 'tenue-couple', legende: 'en couple : costume terracotta, robe champagne',
     alt: "Un couple souriant : lui en costume terracotta et chemise champagne, elle en robe de satin champagne avec un châle terracotta et des bijoux dorés" },
@@ -142,6 +149,21 @@ const idees = [
         </div>
       </div>
 
+      <ul class="cultes" tabindex="0" aria-label="Photos de nos cultes, à faire défiler">
+        {cultes.map((c, i) => (
+          <li class="apparait" data-delai={i + 1}>
+            <figure>
+              <div class="photo">
+                <img src={`/img/${c.img}-1024.webp`} srcset={`/img/${c.img}-640.webp 640w, /img/${c.img}-1024.webp 1024w`}
+                     sizes="(min-width: 760px) 30vw, 80vw" width="1024" height="769" loading="lazy" decoding="async" alt={c.alt} />
+              </div>
+              <figcaption class="legende">{c.legende}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="cultes-note petit discret apparait">Photos de nos cultes, rue Racine. Le 31, c'est cette joie-là, toute la nuit.</p>
+
       <ol class="fil" aria-label="Le fil de la soirée">
         <li class="apparait"><span class="fil-heure main">21 h</span><h3>On arrive</h3><p>On s'installe, on se salue, on enlève les manteaux.</p></li>
         <li class="apparait" data-delai="1"><span class="fil-heure main">ensuite</span><h3>On loue</h3><p>On chante ce que Dieu a fait pendant l'année, le bon comme le difficile.</p></li>
@@ -156,8 +178,8 @@ const idees = [
   <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
   <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
     <div class="joie-fond" aria-hidden="true">
-      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v2.webp"
-             data-src-grand="/video/nuit-de-gloire-joie-v2-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v2-720.mp4"></video>
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v3.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-v3-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v3-720.mp4"></video>
     </div>
     <div class="cadre joie-texte">
       <p class="repere apparait">Une nuit de joie</p>
@@ -404,7 +426,7 @@ const idees = [
     min-height: clamp(28rem, 82vh, 48rem);
     padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
   }
-  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v2.webp') center / cover no-repeat; }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v3.webp') center / cover no-repeat; }
   .joie-fond::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -438,6 +460,22 @@ const idees = [
   .traversee h2 { font-size: clamp(3rem, 1.6rem + 7vw, 7.5rem); }
   .traversee h2 em { font-style: italic; font-family: var(--f-texte); font-weight: 380; color: var(--terracotta); letter-spacing: -0.03em; }
 
+  /* trois photos de nos cultes : une rangée à faire défiler sur téléphone, trois colonnes ensuite */
+  .cultes {
+    list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0 0 0.6rem;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  }
+  .cultes > li { scroll-snap-align: start; }
+  .cultes:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 6px; border-radius: 0.6rem; }
+  @media (min-width: 760px) {
+    .cultes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; gap: clamp(1rem, 2.4vw, 2rem); padding-bottom: 2.5rem; }
+    .cultes > li:nth-child(2) { margin-top: 2.5rem; }
+  }
+  .cultes figure { margin: 0; }
+  .cultes .photo { aspect-ratio: 4 / 3; border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
+  .cultes .legende { margin-top: 0.6rem; }
+  .cultes-note { margin: 0.4rem 0 0; }
   .fil { list-style: none; margin: clamp(3.5rem, 8vw, 6rem) 0 0; padding: 0; display: grid; gap: 0; position: relative; counter-reset: fil; }
   .fil li { position: relative; padding: 0 0 2.2rem 2.4rem; }
   .fil li::before { content: ''; position: absolute; left: 0.32rem; top: 0.5rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--papier); border: 1.5px solid var(--terracotta); z-index: 1; }
