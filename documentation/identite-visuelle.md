@@ -81,7 +81,7 @@ Où sont les photos :
 
 | Cadre | Fichiers | Original |
 | --- | --- | --- |
-| L'arche de « Une famille qui veille » (accueil, format 4:5) | `louange-estrade-portrait-640/960/1400.webp` | `IMG_9912` |
+| L'arche de « Une famille qui veille » (accueil, format 4:5) | `louange-mains-portrait-v2-640/960/1400/2000.webp` | `P1086458` (venu du site principal) |
 | « on loue » (bande de la Traversée, 4:3) | `culte-louange-v2-640/1024.webp` | `IMG_9957` |
 | « on prie » | `culte-priere-v2-640/1024.webp` | `IMG_9591` |
 | « on se réjouit » | `culte-joie-v2-640/1024.webp` | `IMG_9994` |
@@ -89,7 +89,7 @@ Où sont les photos :
 
 Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et les textes alternatifs de la bande.
 
-Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`).
+Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`). Seule la photo de l'arche garde ses couleurs d'origine, comme elle a toujours été montrée ; elle est aussi préparée en haute qualité (largeur 2000 pour les écrans très nets, compression plus douce, légère netteté).
 
 Une même photo ne sert jamais deux fois sur l'accueil : la vidéo « Une nuit de joie » prend d'autres photos que l'arche et la bande.
 

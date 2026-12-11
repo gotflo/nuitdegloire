@@ -80,7 +80,7 @@ Une erreur dans ce fichier rend tout le sous-domaine inaccessible. Avant d'en en
 
 L'hébergeur passe les fichiers par un CDN qui garde les images, les vidéos et les polices 30 jours. Un fichier remplacé sous le même nom peut donc rester dans son ancienne version pour certains visiteurs, et Facebook ou WhatsApp gardent aussi l'ancienne image de partage.
 
-La règle : quand on remplace une image ou une vidéo par une nouvelle version, on lui donne un nouveau nom (`-v2`, puis `-v3`...), on met à jour les liens (et le script qui la fabrique), et on retire l'ancien fichier. Exemple : `partage-nuit-de-gloire-v4.jpg`, `nuit-de-gloire-joie-v4-1080.mp4`, `culte-louange-v2-640.webp`. Une photo tirée d'un autre original peut aussi prendre un nom nouveau (`louange-estrade-portrait` a remplacé `louange-mains-portrait`). Les pages, elles, sont toujours revalidées : pas besoin de les renommer.
+La règle : quand on remplace une image ou une vidéo par une nouvelle version, on lui donne un nouveau nom (`-v2`, puis `-v3`...), on met à jour les liens (et le script qui la fabrique), et on retire l'ancien fichier. Exemple : `partage-nuit-de-gloire-v4.jpg`, `nuit-de-gloire-joie-v4-1080.mp4`, `culte-louange-v2-640.webp`. Une photo tirée d'un autre original peut aussi prendre un nom nouveau (`louange-mains-portrait-v2`, la photo de l'arche refaite en haute qualité). Les pages, elles, sont toujours revalidées : pas besoin de les renommer.
 
 ### Mettre l'album photo en ligne
 

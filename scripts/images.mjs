@@ -20,9 +20,11 @@ const CHAUD = [
 // nom de sortie, original, largeurs, zone à découper dans l'original (en pixels), qualité facultative
 // Une photo ne doit jamais être agrandie à l'écran : la largeur demandée est plafonnée à celle de la zone.
 const photos = [
-  // l'arche de « Une famille qui veille » (format 4:5) : l'équipe de louange en blanc, la photo la plus nette de la série.
-  // Le bas est coupé au-dessus de la table (bouteille d'eau, mouchoirs).
-  { name: 'louange-estrade-portrait', src: 'IMG_9912.JPG', zone: { left: 1880, top: 60, width: 1416, height: 1770 }, widths: [640, 960, 1400], q: 82 },
+  // l'arche de « Une famille qui veille » (format 4:5) : l'assemblée debout, mains levées, pendant un culte rue Racine.
+  // Original du site principal (P1086458, 6000 x 3368), même cadrage qu'à l'origine, couleurs d'origine (sans réchauffement),
+  // en haute qualité : grande largeur pour les écrans très nets, compression plus douce, légère netteté après la réduction.
+  { name: 'louange-mains-portrait-v2', src: 'P1086458.JPG', zone: { left: 1500, top: 0, width: 2694, height: 3368 },
+    widths: [640, 960, 1400, 2000], q: 86, chaud: false, net: 0.6, hq: true },
   // la bande « on loue, on prie, on se réjouit » de la Traversée (format 4:3), sans reprendre la photo de l'arche
   { name: 'culte-louange-v2', src: 'IMG_9957.JPG', zone: { left: 250, top: 700, width: 2520, height: 1890 }, widths: [640, 1024], q: 80 },
   { name: 'culte-priere-v2', src: 'IMG_9591.JPG', zone: { left: 432, top: 0, width: 3456, height: 2592 }, widths: [640, 1024], q: 80 },
@@ -39,8 +41,12 @@ for (const p of photos) {
   for (const w of p.widths) {
     let img = sharp(join(SRC, p.src)).rotate();
     if (p.zone) img = img.extract(p.zone);
-    await img.recomb(CHAUD).resize({ width: Math.min(w, largeur) })
-      .webp({ quality: p.q ?? (w > 1000 ? 72 : 76) }).toFile(join(OUT, `${p.name}-${w}.webp`));
+    if (p.chaud !== false) img = img.recomb(CHAUD);
+    img = img.resize({ width: Math.min(w, largeur) });
+    if (p.net) img = img.sharpen({ sigma: p.net });
+    const qualite = p.q ?? (w > 1000 ? 72 : 76);
+    await img.webp(p.hq ? { quality: qualite, effort: 6, smartSubsample: true } : { quality: qualite })
+      .toFile(join(OUT, `${p.name}-${w}.webp`));
   }
   console.log(p.name, p.widths.join(' / '));
 }
