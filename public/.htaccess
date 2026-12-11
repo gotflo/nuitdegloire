@@ -48,7 +48,7 @@ AddType application/manifest+json .webmanifest
   <FilesMatch "\.(html|xml|txt|ics|json)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
-  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|woff2)$">
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|woff2|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>

@@ -1,0 +1,105 @@
+# Mise en ligne
+
+Le site est hébergé chez **Hostinger** (hébergement mutualisé), sur le compte de l'Église Vases d'Honneur Chicoutimi.
+
+| | |
+| --- | --- |
+| Adresse | `https://nuitdegloire.vasesdhonneurchicoutimi.org` |
+| Dossier sur le serveur | `public_html/nuitdegloire` (le sous-domaine pointe dessus) |
+| Site principal, même compte | `public_html` (vasesdhonneurchicoutimi.org) |
+
+Les accès au serveur (hPanel, SSH, FTP) ne sont pas dans ce dépôt. Ils sont gérés par l'équipe technique de l'église.
+
+## Le serveur
+
+Le site est statique, à une exception près : `api/temoignage.php`, qui envoie les témoignages par courriel. Ce script a besoin de deux choses du site principal, déjà présentes sur le compte :
+
+1. **La bibliothèque PHP** du site principal, dans `public_html/api/_lib/` : vérification de l'origine, limite d'envois, envoi de courriels.
+2. **La configuration privée** `evh_private/.env`, à côté de `public_html` (jamais dans un dossier public). On y ajoute :
+
+```ini
+# Nuit de Gloire : destinataires des témoignages (séparés par des virgules)
+NDG_EMAIL_TO=contact@evhca.com
+# facultatif : copie cachée
+NDG_EMAIL_BCC=
+```
+
+Le serveur d'envoi (SMTP) est déjà réglé dans ce fichier pour le site principal, et le site de la Nuit de Gloire l'utilise tel quel. Si `NDG_EMAIL_TO` est vide, le formulaire répond poliment que l'envoi n'est pas encore ouvert et donne l'adresse courriel de l'église.
+
+Il faut PHP 8 ou plus récent. Le serveur actuel tourne en PHP 8.3.
+
+## Construire
+
+Toujours construire à partir de ce qui est **enregistré dans git**, pour ne jamais mettre en ligne un travail en cours :
+
+```bash
+git status                       # rien d'oublié ?
+git archive HEAD | tar -x -C ../ndg-build
+cd ../ndg-build
+cp ../nuitdegloire/.env .env     # identifiant PayPal public
+npm ci
+npm run build
+npm run check-text               # doit afficher « Texte propre »
+```
+
+Le résultat est dans `dist/`.
+
+## Envoyer
+
+On envoie **le contenu** de `dist/` dans `public_html/nuitdegloire`, pas le dossier `dist` lui-même.
+
+- **Par SSH**, en une commande depuis `dist/` :
+
+  ```bash
+  tar -czf - . | ssh <compte> 'tar -xzf - -C domains/vasesdhonneurchicoutimi.org/public_html/nuitdegloire'
+  ```
+
+- **Par le gestionnaire de fichiers** de hPanel : envoyer une archive du contenu de `dist/`, puis l'extraire dans `public_html/nuitdegloire`.
+
+Les anciens fichiers de `_assets/` peuvent rester : leurs noms changent à chaque build, et ils ne gênent pas.
+
+### Le fichier `.htaccess`
+
+Il fait plusieurs choses :
+- il sert les pages sans `.html` et redirige `/page.html` vers `/page` ;
+- il ramène toute autre adresse vers `https://nuitdegloire.vasesdhonneurchicoutimi.org` ;
+- il affiche la page 404 et bloque les fichiers cachés ;
+- il compresse les fichiers et règle le cache (les pages sont toujours revalidées, les images et vidéos gardées 30 jours).
+
+Une erreur dans ce fichier rend tout le sous-domaine inaccessible. Avant d'en envoyer une nouvelle version, l'essayer dans un dossier temporaire du serveur.
+
+### Mettre l'album photo en ligne
+
+Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement sur le serveur (voir [contenu.md](contenu.md#lalbum-photo--publicdataphotosjson)). Pas de build.
+
+## Vérifier après chaque mise en ligne
+
+| Vérification | Attendu |
+| --- | --- |
+| Les 8 pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`) | 200 |
+| `/infos-pratiques.html` | redirection 301 vers `/infos-pratiques` |
+| Une adresse inexistante | page 404 |
+| `http://...` | redirection vers `https://` |
+| `/nuit-de-gloire-chicoutimi.ics` | fichier d'agenda (`text/calendar`) |
+| `/sitemap.xml`, `/robots.txt` | présents |
+| Page Faire un don | les boutons PayPal s'affichent |
+| `api/temoignage.php` appelé sans données | refus poli (422), aucun courriel envoyé |
+| Accueil sur téléphone | la vidéo se lance en arrivant sur « Une nuit de joie » |
+| Partage d'un lien sur Messenger ou WhatsApp | l'image de la lampe s'affiche |
+
+Avec `curl`, par exemple :
+
+```bash
+for p in / /infos-pratiques /comment-se-rendre /inviter /temoignages /faire-un-don /photos /mon-verset; do
+  curl -s -o /dev/null -w "%{http_code} $p\n" "https://nuitdegloire.vasesdhonneurchicoutimi.org$p"
+done
+```
+
+## Après la soirée
+
+Rien à faire le 1er janvier : le site passe seul en mode « après la soirée ». Il reste à :
+
+1. mettre le lien de l'album dans `data/photos.json` ;
+2. lire les témoignages reçus par courriel, et publier ceux dont les personnes ont donné leur accord (`src/data/temoignages.js`, puis build et envoi).
+
+Sur le site principal, l'annonce de la Nuit de Gloire passe aussi toute seule à l'album le 1er janvier, puis disparaît le 1er février 2027.

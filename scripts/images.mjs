@@ -4,7 +4,8 @@ import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const SRC = 'D:/projets/evh_site/_photos-sources';
+// photos d'origine du site principal : variable EVH_SITE, sinon le dossier voisin ../evh_site
+const SRC = `${process.env.EVH_SITE ?? '../evh_site'}/_photos-sources`;
 const OUT = 'public/img';
 
 // nom de sortie, fichier source, largeurs, recadrage facultatif (en fraction)

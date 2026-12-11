@@ -3,15 +3,16 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Nuit de Gloire 26-27, Eglise Vases d'Honneur Chicoutimi",
+  "description": "Site de la Nuit de Gloire 26-27 de l'Eglise Vases d'Honneur Chicoutimi (31 decembre 2026)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "images": "node scripts/images.mjs",
     "check-text": "node scripts/check-text.mjs",
-    "identite": "node scripts/identite.mjs"
+    "images": "node scripts/images.mjs",
+    "identite": "node scripts/identite.mjs",
+    "video": "node scripts/video-joie.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",

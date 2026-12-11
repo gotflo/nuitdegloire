@@ -144,6 +144,24 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
     </div>
   </section>
 
+  <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
+  <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
+    <div class="joie-fond" aria-hidden="true">
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-720.mp4" data-src-petit="/video/nuit-de-gloire-joie-480.mp4"></video>
+    </div>
+    <div class="cadre joie-texte">
+      <p class="repere apparait">Une nuit de joie</p>
+      <h2 id="titre-joie" class="apparait" data-delai="1">On chante, on danse, on rend grâce.</h2>
+      <blockquote class="verset apparait" data-delai="2">
+        <p>« La joie de l'Éternel sera votre force. »</p>
+        <cite>Néhémie 8:10</cite>
+      </blockquote>
+      <p class="legende joie-legende apparait" data-delai="3">nos cultes, rue Racine</p>
+    </div>
+    <button class="joie-pause" type="button" data-joie-pause hidden>Mettre en pause</button>
+  </section>
+
   <!-- ============ LES COULEURS ============ -->
   <section class="bloc nuit couleurs" id="tenue" aria-labelledby="titre-couleurs" data-veille="23 h 30">
     <div class="cadre grille-2 decale">
@@ -282,6 +300,9 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
       : `${de} t'invite. On te garde une place.`;
     el.hidden = false;
   }
+
+  import { mountJoie } from '../scripts/joie.js';
+  mountJoie();
 </script>
 
 <style>
@@ -329,6 +350,41 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
   .verset p { font-style: italic; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.35; margin-bottom: 0.6rem; }
   .verset cite { font-style: normal; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--or); }
   .verset-papier { border-left-color: var(--terracotta); margin-top: 2rem; }
+
+  /* ---------- Une nuit de joie : vidéo en fond ---------- */
+  .joie {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; align-items: end;
+    min-height: clamp(28rem, 82vh, 48rem);
+    padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
+  }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster.webp') center / cover no-repeat; }
+  .joie-fond::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(110% 70% at 10% 100%, rgba(192, 92, 51, 0.42), transparent 62%),
+      linear-gradient(90deg, rgba(22, 12, 8, 0.78) 0%, rgba(22, 12, 8, 0.45) 38%, rgba(22, 12, 8, 0) 70%),
+      linear-gradient(180deg, rgba(22, 12, 8, 0.82) 0%, rgba(22, 12, 8, 0.2) 30%, rgba(22, 12, 8, 0.3) 55%, rgba(22, 12, 8, 0.94) 100%);
+  }
+  .joie-video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--doux); }
+  .joie-video.joue { opacity: 1; }
+  .joie-texte { width: 100%; }
+  .joie h2 { max-width: 13ch; color: var(--papier); text-shadow: 0 2px 28px rgba(22, 12, 8, 0.55); }
+  .joie .verset { margin-top: 1.6rem; }
+  .joie-legende { margin-top: 1.4rem; }
+  .joie-pause {
+    position: absolute; right: var(--bord); bottom: clamp(1rem, 3vw, 1.6rem);
+    font: 500 0.8rem/1 var(--f-texte); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--champagne); background: rgba(22, 12, 8, 0.55);
+    border: 1px solid rgba(230, 207, 163, 0.35); border-radius: 999px;
+    padding: 0.55rem 0.95rem; cursor: pointer; backdrop-filter: blur(6px);
+    transition: border-color 0.3s var(--doux), background 0.3s var(--doux);
+  }
+  .joie-pause:hover { border-color: var(--champagne); background: rgba(192, 92, 51, 0.45); }
+  .joie-pause[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .joie-pause { top: 1rem; bottom: auto; }
+  }
   .verset-papier cite { color: var(--terracotta-fonce); }
 
   /* ---------- La Traversée ---------- */

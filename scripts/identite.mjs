@@ -22,7 +22,8 @@ await sharp(logo).png({ palette: true, quality: 95 }).toFile(join(IMG, 'vh-or.pn
 console.log('vh-or.png 229x198');
 
 // ---------- 2. Photo du pasteur (vient du site principal) ----------
-const pasteur = 'D:/projets/evh_site/public/img/pasteur_abraham/pastor_abraham.jpg';
+// dossier du site principal : variable EVH_SITE, sinon le dossier voisin ../evh_site
+const pasteur = `${process.env.EVH_SITE ?? '../evh_site'}/public/img/pasteur_abraham/pastor_abraham.jpg`;
 for (const w of [480, 800]) {
   await sharp(pasteur).extract({ left: 150, top: 0, width: 800, height: 1000 })
     .resize({ width: w }).webp({ quality: 76 }).toFile(join(IMG, `pasteur-abraham-andebi-${w}.webp`));
