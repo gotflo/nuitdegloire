@@ -19,10 +19,11 @@
 }
 
 :root {
-  --nuit: #160c08;
-  --nuit-2: #1f120c;
-  --nuit-3: #2b1911;
-  --braise: #3a2117;
+  /* Fonds de nuit : un brun très sombre, un peu éclairci (#160c08 au départ) pour une page moins noire. */
+  --nuit: #29170f;
+  --nuit-2: #331e14;
+  --nuit-3: #3e2419;
+  --braise: #4a2a1d;
   --terracotta: #c05c33;
   --terracotta-fonce: #9a4526;
   --terracotta-clair: #dd7d52;
@@ -318,7 +319,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--t
     display: grid; grid-template-columns: 1fr 1fr 1.8fr; gap: 0.35rem;
     position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
     padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom));
-    background: rgba(22, 12, 8, 0.96); border-top: 1px solid rgba(230, 207, 163, 0.12);
+    background: rgba(41, 23, 15, 0.96); border-top: 1px solid rgba(230, 207, 163, 0.12);
   }
   .barre-mobile a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-height: 3rem;

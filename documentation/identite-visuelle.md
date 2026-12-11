@@ -8,8 +8,8 @@ Elles viennent de l'affiche « Couleurs de la Traversée 26-27 » (le code vesti
 
 | Nom | Code | Usage |
 | --- | --- | --- |
-| Nuit | `#160c08` | fond principal, la nuit |
-| Nuit 2 / Nuit 3 | `#1f120c` / `#2b1911` | sections sombres alternées |
+| Nuit | `#29170f` | fond principal, la nuit (un brun très sombre, éclairci en décembre 2026 : c'était `#160c08`) |
+| Nuit 2 / Nuit 3 | `#331e14` / `#3e2419` | sections sombres alternées |
 | Terracotta | `#c05c33` | la couleur de la saison : argile, lampes, vases de terre |
 | Terracotta foncé | `#9a4526` | textes et repères sur fond clair |
 | Champagne | `#e6cfa3` | texte sur fond sombre |

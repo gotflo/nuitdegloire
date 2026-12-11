@@ -78,12 +78,12 @@ const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(
   }
   :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .entete-barre { color: var(--encre); }
   :global(.entete.defile) .entete-barre {
-    background: rgba(22, 12, 8, 0.94);
+    background: rgba(41, 23, 15, 0.94);
     box-shadow: 0 1px 0 rgba(230, 207, 163, 0.1);
     padding-block: 0.55rem;
   }
   @supports (backdrop-filter: blur(1px)) {
-    :global(.entete.defile) .entete-barre { background: rgba(22, 12, 8, 0.86); backdrop-filter: blur(10px) saturate(1.2); }
+    :global(.entete.defile) .entete-barre { background: rgba(41, 23, 15, 0.86); backdrop-filter: blur(10px) saturate(1.2); }
   }
 
   .marque { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-right: auto; white-space: nowrap; min-height: 2.75rem; }

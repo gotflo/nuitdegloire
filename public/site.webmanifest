@@ -4,8 +4,8 @@
   "lang": "fr-CA",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#160c08",
-  "theme_color": "#160c08",
+  "background_color": "#29170f",
+  "theme_color": "#29170f",
   "icons": [
     {
       "src": "/icon-192.png",
