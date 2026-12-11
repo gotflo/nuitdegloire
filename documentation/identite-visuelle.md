@@ -92,7 +92,7 @@ Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et le
 
 Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`). Seule la photo de l'arche garde ses couleurs d'origine, comme elle a toujours été montrée ; elle est aussi préparée en haute qualité (largeur 2000 pour les écrans très nets, compression plus douce, légère netteté).
 
-Une même photo ne sert jamais deux fois sur l'accueil : la vidéo « Une nuit de joie » prend d'autres photos que l'arche et la bande.
+À la demande de l'église, la vidéo « Une nuit de joie » reprend les cinq photos choisies (celles de la bande et de « On se retrouve »), en mouvement.
 
 Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes, et ne montre jamais la bande. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, deux photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (`-v4`).
 
@@ -107,12 +107,12 @@ Les personnes de ces images n'existent pas. Le site ne les présente jamais comm
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 10 secondes, sans son, faite de cinq photos de nos cultes : une sœur qui rit (maracas à la main), l'estrade vue depuis l'assemblée, des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
+Une boucle de 10 secondes, sans son, faite des cinq photos choisies par l'église : un chantre qui chante à pleine voix, un chantre qui lève les mains, l'accolade, trois amies devant les ballons, un frère qui prie. Ce sont de petits fichiers : chaque plan est pris au-dessus de la bande d'affiche puis agrandi avec soin (zoom du mouvement limité à 8 %, légère netteté). Avec les originaux de l'appareil photo, il suffira de changer les fichiers et les zones dans le script. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
 
 Deux versions :
 
-- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v5-1080.mp4`, image fixe `public/img/joie-poster-v5.webp` ;
-- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v5-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v5.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
+- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v6-1080.mp4`, image fixe `public/img/joie-poster-v6.webp` ;
+- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v6-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v6.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
 
 Sur téléphone, le voile sous le titre est plus dense pour que le texte reste lisible sur les plans clairs.
 

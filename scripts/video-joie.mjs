@@ -1,4 +1,4 @@
-// Fabrique la vidéo d'ambiance « Une nuit de joie » (page d'accueil) à partir de cinq photos de nos cultes.
+// Fabrique la vidéo d'ambiance « Une nuit de joie » (page d'accueil) à partir des cinq photos choisies par l'église.
 // Chaque photo bouge doucement (zoom ou glissement), les plans s'enchaînent en fondu, sans son.
 // La fin se fond dans le début : la boucle tourne sans passage au noir.
 //
@@ -6,17 +6,18 @@
 // Il faut ffmpeg dans le PATH et les originaux dans _photos-sources/photos/ (jamais en ligne ni dans git).
 //
 // Sorties (changer le numéro de version à chaque nouvelle vidéo, voir mise-en-ligne.md) :
-//   public/video/nuit-de-gloire-joie-v5-1080.mp4      ordinateurs et tablettes, 1920x1080
-//   public/video/nuit-de-gloire-joie-v5-portrait.mp4  téléphones, 1080x1920 (sur un écran en hauteur, la vidéo
+//   public/video/nuit-de-gloire-joie-v6-1080.mp4      ordinateurs et tablettes, 1920x1080
+//   public/video/nuit-de-gloire-joie-v6-portrait.mp4  téléphones, 1080x1920 (sur un écran en hauteur, la vidéo
 //                                                     en largeur ne montrerait que son tiers central, agrandi)
-//   public/img/joie-poster-v5.webp                    image fixe en largeur (avant la lecture, ou seule si moins d'animations)
-//   public/img/joie-poster-portrait-v5.webp           image fixe en hauteur, pour les téléphones
+//   public/img/joie-poster-v6.webp                    image fixe en largeur (avant la lecture, ou seule si moins d'animations)
+//   public/img/joie-poster-portrait-v6.webp           image fixe en hauteur, pour les téléphones
 //
-// Netteté : les originaux font 3888x2592 et ne sont jamais agrandis. Chaque plan est découpé dans l'original
-// (une zone en largeur, une zone en hauteur), réduit au double de la taille finale pour que le mouvement reste fin,
-// puis filmé à la taille finale.
-//
-// Les photos ne reprennent pas celles déjà montrées plus haut sur la page (l'arche et la bande de la Traversée).
+// Les photos : celles choisies par l'église (17, 20, 22, 25, 26), les mêmes que la bande de la Traversée et « On se retrouve ».
+// Ce sont de petits fichiers (1152 x 768, ou 648 x 971) avec une bande d'affiche incrustée en bas : chaque zone est prise
+// au-dessus de la bande (jamais plus bas que 540 pixels) et doit donc être agrandie pour remplir l'écran.
+// Pour garder le plus de netteté : zones les plus grandes possible, zoom du mouvement limité (8 % au plus),
+// agrandissement soigné (lanczos) puis léger renforcement de la netteté. Avec les originaux de l'appareil photo,
+// il suffira de changer les fichiers et les zones ci-dessous, puis de relancer la commande (nouveau numéro de version).
 import sharp from 'sharp';
 import { spawnSync } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
@@ -27,19 +28,20 @@ const DUREE = 2.8;              // secondes par plan
 const FONDU = 0.8;              // durée d'un fondu enchaîné
 const IMAGES = 67;              // images par plan moins une (2,8 s à 24 images par seconde)
 
-// zone en largeur (16:9, toute la largeur de l'original) et zone en hauteur (9:16, toute la hauteur)
-const large = (top) => ({ left: 0, top, width: 3888, height: 2187 });
-const haute = (left) => ({ left, top: 0, width: 1458, height: 2592 });
-// une sœur qui rit (maracas), l'estrade vue depuis l'assemblée,
-// des sœurs qui chantent en tapant des mains, une sœur qui rit en dansant, un frère qui chante sur l'estrade
+// zone en largeur (16:9) et zone en hauteur (9:16), en pixels dans le fichier, toujours au-dessus de la bande
+// un chantre qui chante à pleine voix, un chantre qui lève les mains, l'accolade, trois amies, un frère qui prie
 const plans = [
-  { f: 'IMG_9991.JPG', large: large(250), haute: haute(280), mvt: `z='1.12':x='(iw-iw/zoom)*(on/${IMAGES})':y='(ih-ih/zoom)*0.3'` },
-  // en hauteur, la zone s'arrête sous la rampe de projecteurs
-  { f: 'IMG_9908.JPG', large: large(405), haute: { left: 1215, top: 400, width: 1224, height: 2176 }, mvt: `z='1.14-0.12*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'` },
-  { f: 'IMG_9977.JPG', large: large(330), haute: haute(350), mvt: `z='1.12':x='(iw-iw/zoom)*(1-on/${IMAGES})':y='(ih-ih/zoom)*0.3'` },
-  // le zoom vise la sœur qui rit, à droite
-  { f: 'IMG_9965.JPG', large: large(200), haute: haute(2200), mvt: `z='1+0.10*on/${IMAGES}':x='(iw-iw/zoom)*0.75':y='(ih-ih/zoom)*0.35'` },
-  { f: 'IMG_9619.JPG', large: large(405), haute: haute(1380), mvt: `z='1+0.10*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*0.3'` },
+  { f: '26.jpg', large: { left: 96, top: 0, width: 960, height: 540 }, haute: { left: 380, top: 0, width: 304, height: 540 },
+    mvt: `z='1+0.08*on/${IMAGES}':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.3'` },
+  { f: '22.jpg', large: { left: 150, top: 0, width: 960, height: 540 }, haute: { left: 280, top: 0, width: 304, height: 540 },
+    mvt: `z='1.06':x='(iw-iw/zoom)*(on/${IMAGES})':y='(ih-ih/zoom)*0.2'` },
+  { f: '20.jpg', large: { left: 100, top: 0, width: 960, height: 540 }, haute: { left: 468, top: 0, width: 304, height: 540 },
+    mvt: `z='1.08-0.08*on/${IMAGES}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*0.4'` },
+  // les trois amies : une photo en hauteur, la zone en largeur prend les visages
+  { f: '17.jpg', large: { left: 0, top: 90, width: 648, height: 364 }, haute: { left: 100, top: 0, width: 455, height: 809 },
+    mvt: `z='1.06':x='(iw-iw/zoom)*(1-on/${IMAGES})':y='(ih-ih/zoom)*0.3'` },
+  { f: '25.jpg', large: { left: 60, top: 0, width: 960, height: 540 }, haute: { left: 360, top: 0, width: 304, height: 540 },
+    mvt: `z='1+0.08*on/${IMAGES}':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.35'` },
 ];
 
 // sans cache, sharp ne garde pas les fichiers ouverts (sinon Windows refuse de les effacer à la fin)
@@ -55,7 +57,7 @@ await mkdir(TMP, { recursive: true });
 await mkdir('public/video', { recursive: true });
 
 // Teinte chaude qui rejoint le terracotta, comme les photos du site, puis couleurs au format des vidéos du web (BT.709)
-const TEINTE = 'hqdn3d=1:1:2:2,unsharp=5:5:0.35,eq=saturation=1.04:contrast=1.03,colorbalance=rs=.05:bs=-.05:rm=.04:bm=-.05';
+const TEINTE = 'unsharp=5:5:0.5,eq=saturation=1.04:contrast=1.03,colorbalance=rs=.05:bs=-.05:rm=.04:bm=-.05';
 const COULEURS = 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p';
 const h264 = (crf) => ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-crf', String(crf), '-profile:v', 'high', '-level:v', '4.0',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an'];
@@ -87,9 +89,9 @@ async function fabriquer({ format, l, h, crf, sortie, poster }) {
 }
 
 const duree = await fabriquer({ format: 'large', l: 1920, h: 1080, crf: 25,
-  sortie: 'public/video/nuit-de-gloire-joie-v5-1080.mp4', poster: 'public/img/joie-poster-v5.webp' });
+  sortie: 'public/video/nuit-de-gloire-joie-v6-1080.mp4', poster: 'public/img/joie-poster-v6.webp' });
 await fabriquer({ format: 'haute', l: 1080, h: 1920, crf: 27,
-  sortie: 'public/video/nuit-de-gloire-joie-v5-portrait.mp4', poster: 'public/img/joie-poster-portrait-v5.webp' });
+  sortie: 'public/video/nuit-de-gloire-joie-v6-portrait.mp4', poster: 'public/img/joie-poster-portrait-v6.webp' });
 
 await rm(TMP, { recursive: true, force: true });
 console.log(`vidéo prête : ${duree.toFixed(1)} s en boucle, en largeur (1080p) et en hauteur, plus les deux images fixes`);

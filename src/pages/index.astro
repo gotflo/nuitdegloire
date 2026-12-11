@@ -201,8 +201,8 @@ const idees = [
   <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
   <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
     <div class="joie-fond" aria-hidden="true">
-      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v5.webp"
-             data-src-grand="/video/nuit-de-gloire-joie-v5-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v5-portrait.mp4"></video>
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v6.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-v6-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v6-portrait.mp4"></video>
     </div>
     <div class="cadre joie-texte">
       <p class="repere apparait">Une nuit de joie</p>
@@ -456,7 +456,7 @@ const idees = [
     min-height: clamp(28rem, 82vh, 48rem);
     padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
   }
-  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v5.webp') center / cover no-repeat; }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v6.webp') center / cover no-repeat; }
   .joie-fond::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -466,7 +466,7 @@ const idees = [
   }
   /* sur téléphone : la vidéo et l'image fixe en hauteur, et un voile plus dense sous le texte */
   @media (max-width: 700px) {
-    .joie-fond { background-image: url('/img/joie-poster-portrait-v5.webp'); }
+    .joie-fond { background-image: url('/img/joie-poster-portrait-v6.webp'); }
     .joie-fond::after {
       background:
         radial-gradient(110% 70% at 10% 100%, rgba(192, 92, 51, 0.42), transparent 62%),
@@ -499,10 +499,10 @@ const idees = [
   .traversee h2 { font-size: clamp(3rem, 1.6rem + 7vw, 7.5rem); }
   .traversee h2 em { font-style: italic; font-family: var(--f-texte); font-weight: 380; color: var(--terracotta); letter-spacing: -0.03em; }
 
-  /* trois photos de nos cultes : une rangée à faire défiler sur téléphone, trois colonnes ensuite */
+  /* trois photos de nos cultes : une rangée à faire défiler sur téléphone (cartes de 22rem au plus, la taille que leur fichier permet), trois colonnes ensuite */
   .cultes {
     list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0 0 0.6rem;
-    display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 1rem;
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 22rem); gap: 1rem;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   }
   .cultes > li { scroll-snap-align: start; }
@@ -527,10 +527,12 @@ const idees = [
   .retrouvailles .photo { border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
   .retrouvailles li:first-child .photo { aspect-ratio: 16 / 9; }
   .retrouvailles li:last-child .photo { aspect-ratio: 4 / 5; }
+  .retrouvailles li:first-child { max-width: 30rem; }
   .retrouvailles li:last-child { width: min(15rem, 68%); justify-self: end; }
   .retrouvailles .legende { margin-top: 0.6rem; }
   @media (min-width: 760px) {
-    .retrouvailles { grid-template-columns: 35rem 16rem; align-items: end; gap: clamp(1.2rem, 2.4vw, 2rem); }
+    .retrouvailles { grid-template-columns: minmax(0, 35fr) minmax(0, 16fr); align-items: end; gap: clamp(1.2rem, 2.4vw, 2rem); }
+    .retrouvailles li:first-child { max-width: none; }
     .retrouvailles li:last-child { width: auto; justify-self: stretch; margin-bottom: 2.5rem; }
   }
   .fil { list-style: none; margin: clamp(3.5rem, 8vw, 6rem) 0 0; padding: 0; display: grid; gap: 0; position: relative; counter-reset: fil; }
