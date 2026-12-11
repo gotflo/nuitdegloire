@@ -3,6 +3,7 @@ const pages = [
   { path: '/', priority: '1.0' },
   { path: '/infos-pratiques', priority: '0.9' },
   { path: '/comment-se-rendre', priority: '0.9' },
+  { path: '/covoiturage', priority: '0.7' },
   { path: '/inviter', priority: '0.8' },
   { path: '/temoignages', priority: '0.7' },
   { path: '/faire-un-don', priority: '0.6' },

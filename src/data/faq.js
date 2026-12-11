@@ -39,7 +39,8 @@ export const faq = [
   },
   {
     q: 'Puis-je venir en autobus ?',
-    html: "Pas ce soir-là : le 31 décembre, le dernier autobus de la STS part vers 18 h 45, et il n'y a pas de service le 1er janvier. Organise-toi avec quelqu'un qui vient en voiture, ou réserve un taxi à l'avance.",
+    html: "Pas ce soir-là : le 31 décembre, le dernier autobus de la STS part vers 18 h 45, et il n'y a pas de service le 1er janvier. Organise-toi avec quelqu'un qui vient en voiture : sur la page <a href=\"/covoiturage\">Venir ensemble</a>, tu peux réserver une place près de chez toi. Tu peux aussi réserver un taxi à l'avance.",
+    texte: "Pas ce soir-là : le 31 décembre, le dernier autobus de la STS part vers 18 h 45, et il n'y a pas de service le 1er janvier. Organise-toi avec quelqu'un qui vient en voiture : sur la page Venir ensemble du site, tu peux réserver une place près de chez toi. Tu peux aussi réserver un taxi à l'avance.",
   },
   {
     q: 'Je ne peux pas venir. Puis-je suivre la soirée ?',

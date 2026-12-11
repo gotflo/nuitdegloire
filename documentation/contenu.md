@@ -42,6 +42,10 @@ Chaque question a un `q` et une réponse, soit en `texte` simple, soit en `html`
 
 Stationnement, autobus de la STS (avec les horaires des fêtes), covoiturage. Les horaires de la STS changent chaque année : vérifier les liens en décembre.
 
+### Le covoiturage : `src/data/covoiturage.js`
+
+Les heures de départ proposées, les heures de retour, le nombre de places et les lieux suggérés. Le serveur vérifie les mêmes valeurs dans `public/api/_covoiturage/Validateur.php` : un changement se fait aux deux endroits (voir [covoiturage.md](covoiturage.md#changer-une-date-une-heure-ou-une-limite)). La liste des lieux suggérés, elle, peut changer seule.
+
 ### Les versets : `src/data/versets.js`
 
 Texte de la Bible Louis Segond 1910, avec sa référence. Avant d'en ajouter un, vérifier le texte mot pour mot dans une source fiable. Chaque personne reçoit un verset au hasard dans cette liste. Son appareil le garde en mémoire, et le même prénom retrouve le même verset.

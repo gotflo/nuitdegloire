@@ -1,0 +1,380 @@
+---
+import Page from '../layouts/Page.astro';
+import TraitMain from '../components/TraitMain.astro';
+import { event } from '../data/event.js';
+import { covoiturage, heureTexte } from '../data/covoiturage.js';
+import { breadcrumbJsonLd } from '../data/seo.js';
+import '../styles/covoiturage.css';
+
+const { departs, retours, placesMax, longueurs, secteurs, fermetureTexte, effacementTexte } = covoiturage;
+const nombres = Array.from({ length: placesMax }, (_, i) => i + 1);
+---
+<Page
+  title="Venir ensemble : le covoiturage | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Tu as de la place dans ta voiture, ou tu cherches un trajet pour la Nuit de Gloire du 31 décembre à Chicoutimi ? Offre des places ou réserve la tienne, près de chez toi."
+  active="covoiturage"
+  jsonLd={breadcrumbJsonLd([{ name: 'Venir ensemble', path: '/covoiturage' }])}
+>
+  <div class="sr-only" aria-live="polite" data-annonce></div>
+
+  <header class="tete-page nuit lueur">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Venir ensemble</span></nav>
+      <p class="repere">Venir ensemble</p>
+      <h1>On arrive ensemble, on repart ensemble.</h1>
+      <p class="chapo">
+        <span data-covoit-etat="ouvert">Tu as de la place dans ta voiture ? Offre-la. Tu n'as pas d'auto, ou tu préfères ne pas conduire cette nuit-là ? Trouve un trajet qui part près de chez toi.</span>
+        <span data-covoit-etat="ferme">La soirée a commencé. Tu as un trajet ? Le lien privé reçu par courriel te donne toujours les coordonnées de tes compagnons de route.</span>
+        <span data-covoit-etat="termine">La Nuit de Gloire 26-27 est passée, et le covoiturage avec elle.</span>
+      </p>
+      <div class="actions" data-covoit-etat="ouvert" style="margin-top: 2rem">
+        <a class="btn btn-or" href="#trajets">Trouver une place</a>
+        <a class="btn btn-trait" href="#proposer">Offrir des places</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ LES TRAJETS ============ -->
+  <section class="bloc papier" id="trajets" aria-label="Les trajets">
+    <div class="cadre" data-covoiturage>
+      <noscript>
+        <div class="avis">
+          <p>Pour voir les trajets et en proposer un, il faut activer JavaScript dans ton navigateur.
+          Tu peux aussi nous appeler au <a href={event.phoneHref}>{event.phone}</a>.</p>
+        </div>
+      </noscript>
+
+      <!-- avant la soirée -->
+      <div data-covoit-etat="ouvert">
+        <div class="trajets-tete">
+          <div class="pile">
+            <p class="repere apparait">Les trajets proposés</p>
+            <h2 class="apparait" data-delai="1" id="titre-trajets" tabindex="-1">Trouve une place près de chez toi.</h2>
+            <TraitMain />
+          </div>
+          <p class="apparait discret trajets-pourquoi" data-delai="2">
+            Le 31 décembre, le dernier autobus part vers 18 h 45, et après minuit il est interdit de stationner
+            dans les rues de Saguenay. À plusieurs dans une même voiture, on règle les deux.
+          </p>
+        </div>
+
+        <div class="filtre" data-filtre hidden>
+          <label class="filtre-etiquette" for="filtre-secteur">D'où pars-tu ?</label>
+          <div class="filtre-ligne">
+            <input id="filtre-secteur" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ta ville ou ton quartier" aria-describedby="filtre-aide" data-filtre-champ />
+          </div>
+          <p class="aide" id="filtre-aide">Écris une ville ou un quartier, ou choisis un lieu ci-dessous.</p>
+          <div class="puces" role="group" aria-label="Lieux de départ des trajets" data-puces></div>
+        </div>
+
+        <p class="trajets-compte" data-compte></p>
+
+        <div class="chargement" data-chargement>
+          <p class="chargement-mot">Un instant, on regarde les trajets proposés.</p>
+          <div class="trajets squelette" aria-hidden="true"><div></div><div></div><div></div></div>
+        </div>
+
+        <div class="avis" data-ton="erreur" data-erreur-liste hidden>
+          <p>Les trajets n'ont pas pu s'afficher. Vérifie ta connexion, puis réessaie.</p>
+          <button class="btn btn-trait petit-btn" type="button" data-recharger>Réessayer</button>
+        </div>
+
+        <ul class="trajets" data-liste aria-labelledby="titre-trajets" hidden></ul>
+
+        <div class="vide" data-vide hidden>
+          <p class="vide-mot main">pas encore de trajet</p>
+          <p class="colonne">Personne n'a encore offert de places. Tu viens en voiture ? Offre les places libres : quelqu'un de ton coin les attend peut-être.</p>
+          <div class="actions"><a class="btn" href="#proposer">Offrir des places</a></div>
+        </div>
+
+        <div class="vide" data-vide-filtre hidden>
+          <p class="colonne"><span data-vide-filtre-texte></span> Essaie un lieu voisin, ou reviens voir un peu plus tard : de nouveaux trajets s'ajoutent souvent.</p>
+          <div class="actions">
+            <button class="btn btn-trait" type="button" data-filtre-tout>Voir tous les trajets</button>
+            <a class="btn btn-trait" href="#proposer">Offrir des places</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- pendant la soirée -->
+      <div class="etat-bloc" data-covoit-etat="ferme">
+        <p class="repere">Ce soir</p>
+        <h2 tabindex="-1" data-titre-ferme>La soirée a commencé, les réservations sont fermées.</h2>
+        <TraitMain />
+        <p class="colonne">Depuis {fermetureTexte}, on ne peut plus offrir de trajet ni réserver de place sur le site. Tu as déjà un trajet ? Le lien privé reçu par courriel marche encore : tu y retrouves les coordonnées de ton conducteur ou de tes passagers.</p>
+        <p class="colonne">Tu cherches encore quelqu'un pour rentrer ? Demande autour de toi ce soir : quelqu'un va peut-être dans ta direction.</p>
+      </div>
+
+      <!-- après la soirée -->
+      <div class="etat-bloc" data-covoit-etat="termine">
+        <p class="repere">Merci</p>
+        <h2 tabindex="-1" data-titre-termine>Merci d'avoir fait la route ensemble.</h2>
+        <TraitMain />
+        <p class="colonne">Merci à chaque personne qui a fait de la place dans sa voiture, et à chaque passager qui a dit oui.</p>
+        <p class="colonne discret">Les prénoms, courriels et téléphones du covoiturage seront effacés {effacementTexte}.</p>
+        <div class="actions">
+          <a class="btn" href="/photos">Voir l'album photo</a>
+          <a class="btn btn-trait" href="/temoignages#raconter">Raconter ma soirée</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFFRIR DES PLACES ============ -->
+  <section class="bloc nuit-2" id="proposer" aria-labelledby="titre-proposer" data-covoit-etat="ouvert">
+    <div class="cadre grille-2 decale">
+      <div class="pile colle">
+        <p class="repere apparait">Offrir des places</p>
+        <h2 id="titre-proposer" class="apparait" data-delai="1">Tu as de la place dans ta voiture ?</h2>
+        <p class="apparait discret" data-delai="2">Deux minutes suffisent. Ton trajet s'ajoute tout de suite à la liste.</p>
+        <ol class="etapes apparait" data-delai="2">
+          <li><span class="main" aria-hidden="true">1</span><span>Tu offres tes places. La liste montre seulement ton prénom, ton lieu de départ, l'heure et ton mot.</span></li>
+          <li><span class="main" aria-hidden="true">2</span><span>Quand quelqu'un réserve, tu reçois un courriel avec son prénom et ses coordonnées.</span></li>
+          <li><span class="main" aria-hidden="true">3</span><span>Vous vous appelez pour vous entendre sur le lieu exact et l'heure.</span></li>
+        </ol>
+        <div class="confidentialite apparait" data-delai="3">
+          <p class="repere">Tes coordonnées</p>
+          <p>
+            Ton courriel et ton téléphone ne sont jamais affichés sur le site. Ils sont transmis seulement entre le conducteur
+            et les passagers d'un même trajet. L'équipe de l'église reçoit une copie de chaque trajet offert, pour pouvoir
+            retirer un trajet qui n'aurait pas sa place ici. Tout est effacé {effacementTexte}.
+            <a href={event.links.privacy}>Confidentialité</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="proposer-zone">
+        <form class="formulaire pile-l" data-proposer novalidate>
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Toi</legend>
+            <div class="champ" data-champ="prenom">
+              <label for="p-prenom">Ton prénom</label>
+              <input id="p-prenom" name="prenom" type="text" autocomplete="given-name" maxlength={longueurs.prenom} required aria-describedby="p-prenom-err" />
+              <p class="champ-erreur" id="p-prenom-err" data-erreur="prenom" hidden></p>
+            </div>
+            <div class="champ" data-champ="courriel">
+              <label for="p-courriel">Ton courriel</label>
+              <input id="p-courriel" name="courriel" type="email" inputmode="email" autocomplete="email" maxlength={longueurs.courriel} required aria-describedby="p-courriel-aide p-courriel-err" />
+              <p class="aide" id="p-courriel-aide">Jamais affiché. Tu y recevras ton lien pour gérer ton trajet.</p>
+              <p class="champ-erreur" id="p-courriel-err" data-erreur="courriel" hidden></p>
+            </div>
+            <div class="champ" data-champ="telephone">
+              <label for="p-telephone">Ton téléphone <span class="discret">(facultatif)</span></label>
+              <input id="p-telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength={longueurs.telephone} aria-describedby="p-telephone-aide p-telephone-err" />
+              <p class="aide" id="p-telephone-aide">Donné seulement aux personnes qui réservent dans ton trajet.</p>
+              <p class="champ-erreur" id="p-telephone-err" data-erreur="telephone" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Ton trajet</legend>
+            <div class="champ" data-champ="secteur">
+              <label for="p-secteur">Tu pars d'où ?</label>
+              <input id="p-secteur" name="secteur" type="text" list="liste-secteurs" autocomplete="address-level2" maxlength={longueurs.secteur} required aria-describedby="p-secteur-aide p-secteur-err" />
+              <datalist id="liste-secteurs">{secteurs.map((s) => <option value={s} />)}</datalist>
+              <p class="aide" id="p-secteur-aide">Une ville ou un quartier, visible par tous. Ton adresse n'est jamais affichée.</p>
+              <p class="champ-erreur" id="p-secteur-err" data-erreur="secteur" hidden></p>
+            </div>
+            <div class="champ" data-champ="rendez_vous">
+              <label for="p-rdv">Point de rendez-vous <span class="discret">(facultatif)</span></label>
+              <input id="p-rdv" name="rendez_vous" type="text" maxlength={longueurs.rendez_vous} aria-describedby="p-rdv-aide p-rdv-err" />
+              <p class="aide" id="p-rdv-aide">Seules les personnes qui réservent le verront. Par exemple : devant chez moi, ou le stationnement d'une épicerie.</p>
+              <p class="champ-erreur" id="p-rdv-err" data-erreur="rendez_vous" hidden></p>
+            </div>
+            <div class="champ" data-champ="depart">
+              <label for="p-depart">Heure de départ, le 31 décembre</label>
+              <select id="p-depart" name="depart" required aria-describedby="p-depart-aide p-depart-err">
+                <option value="">Choisis une heure</option>
+                {departs.map((d) => <option value={d}>{heureTexte(d)}</option>)}
+              </select>
+              <p class="aide" id="p-depart-aide">{event.doorsLabel}, au {event.place.street}.</p>
+              <p class="champ-erreur" id="p-depart-err" data-erreur="depart" hidden></p>
+            </div>
+            <fieldset class="champ" data-champ="places" aria-describedby="p-places-aide p-places-err">
+              <legend class="etiquette">Places offertes</legend>
+              <div class="choix">
+                {nombres.map((n) => (
+                  <label class="choix-puce"><input type="radio" name="places" value={String(n)} /><span>{n}</span></label>
+                ))}
+              </div>
+              <p class="aide" id="p-places-aide">Sans compter ta place de conducteur.</p>
+              <p class="champ-erreur" id="p-places-err" data-erreur="places" hidden></p>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Le retour</legend>
+            <fieldset class="champ" data-champ="retour" aria-describedby="p-retour-err">
+              <legend class="etiquette">Peux-tu aussi ramener des gens après la soirée ?</legend>
+              <div class="choix-cartes">
+                <label class="choix-carte"><input type="radio" name="retour" value="oui" data-retour-oui /><span>Oui, je peux ramener des gens</span></label>
+                <label class="choix-carte"><input type="radio" name="retour" value="non" /><span>Non, l'aller seulement</span></label>
+              </div>
+              <p class="champ-erreur" id="p-retour-err" data-erreur="retour" hidden></p>
+            </fieldset>
+            <div class="champ" data-champ="retour_vers" data-retour-vers hidden>
+              <label for="p-retour-vers">Vers quelle heure repars-tu ?</label>
+              <select id="p-retour-vers" name="retour_vers" aria-describedby="p-retour-vers-aide p-retour-vers-err">
+                {retours.map((r) => <option value={r.valeur}>{r.texte.charAt(0).toUpperCase() + r.texte.slice(1)}</option>)}
+              </select>
+              <p class="aide" id="p-retour-vers-aide">À peu près : vous pourrez en reparler ensemble.</p>
+              <p class="champ-erreur" id="p-retour-vers-err" data-erreur="retour_vers" hidden></p>
+            </div>
+          </fieldset>
+
+          <div class="champ" data-champ="note">
+            <label for="p-note">Un mot pour les passagers <span class="discret">(facultatif)</span></label>
+            <textarea id="p-note" name="note" rows="3" maxlength={longueurs.note} aria-describedby="p-note-aide p-note-err" placeholder="Par exemple : on est deux familles, il reste de la place pour toi."></textarea>
+            <p class="aide" id="p-note-aide">Visible par tous. Pas de numéro ni de courriel ici : tes passagers recevront tes coordonnées en privé. <span data-compteur>0</span> / {longueurs.note}</p>
+            <p class="champ-erreur" id="p-note-err" data-erreur="note" hidden></p>
+          </div>
+
+          <div class="piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="envoi">
+            <button class="btn btn-or" type="submit" data-envoyer><span class="roue" aria-hidden="true"></span><span data-texte>Offrir mon trajet</span></button>
+            <p class="petit discret">En envoyant, tu acceptes que ton prénom, ton lieu de départ, l'heure et ton mot soient visibles sur cette page.</p>
+          </div>
+          <div class="avis" data-avis role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <div class="succes" data-succes-proposer hidden>
+          <p class="repere">C'est en ligne</p>
+          <h3 tabindex="-1" data-x="titre">Merci, ton trajet est offert.</h3>
+          <p data-x="resume"></p>
+          <ol class="etapes">
+            <li><span class="main" aria-hidden="true">1</span><span>Ton trajet est maintenant dans la liste, avec ton prénom et ton lieu de départ seulement.</span></li>
+            <li><span class="main" aria-hidden="true">2</span><span>Quand quelqu'un réserve, tu reçois un courriel avec son prénom et ses coordonnées.</span></li>
+            <li><span class="main" aria-hidden="true">3</span><span data-x="etape-courriel"></span></li>
+          </ol>
+          <div class="lien-prive" data-lien-prive>
+            <p><strong>Ton lien privé</strong> pour voir tes passagers, changer l'heure ou les places, ou annuler. Garde-le pour toi.</p>
+            <input class="lien-champ" type="text" readonly aria-label="Ton lien privé" data-lien-champ />
+            <div class="actions">
+              <a class="btn btn-or" data-lien-ouvrir href="#">Ouvrir mon trajet</a>
+              <button class="btn btn-trait" type="button" data-lien-copier>Copier le lien</button>
+            </div>
+            <p class="petit" aria-live="polite" data-lien-etat></p>
+          </div>
+          <div class="avis" data-ton="erreur" data-courriel-echec hidden>
+            <p>Le courriel n'a pas pu partir. Garde bien ce lien : c'est le seul moyen de gérer ton trajet. En cas de besoin, écris-nous à <a href={`mailto:${event.email}`}>{event.email}</a>.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-trait" href="#trajets" data-voir-liste>Voir la liste des trajets</a>
+            <button class="btn btn-trait" type="button" data-autre-trajet>Offrir un autre trajet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RÉSERVER (fenêtre) ============ -->
+  <dialog class="rejoindre nuit-2" data-rejoindre aria-labelledby="rejoindre-titre">
+    <div class="rejoindre-corps" data-rejoindre-corps>
+      <button class="rejoindre-fermer" type="button" data-fermer aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" /></svg>
+      </button>
+
+      <div data-vue="formulaire">
+        <p class="repere">Réserver une place</p>
+        <h2 class="rejoindre-titre" id="rejoindre-titre" data-x="titre">Réserver une place</h2>
+        <p class="rejoindre-resume" data-x="resume"></p>
+        <p class="rejoindre-note" data-x="note"></p>
+        <form class="formulaire pile" data-rejoindre-form novalidate>
+          <div class="champ" data-champ="prenom">
+            <label for="r-prenom">Ton prénom</label>
+            <input id="r-prenom" name="prenom" type="text" autocomplete="given-name" maxlength={longueurs.prenom} required aria-describedby="r-prenom-err" />
+            <p class="champ-erreur" id="r-prenom-err" data-erreur="prenom" hidden></p>
+          </div>
+          <div class="champ" data-champ="courriel">
+            <label for="r-courriel">Ton courriel</label>
+            <input id="r-courriel" name="courriel" type="email" inputmode="email" autocomplete="email" maxlength={longueurs.courriel} required aria-describedby="r-courriel-aide r-courriel-err" />
+            <p class="aide" id="r-courriel-aide">Tu y recevras les coordonnées du conducteur et ton lien pour libérer ta place.</p>
+            <p class="champ-erreur" id="r-courriel-err" data-erreur="courriel" hidden></p>
+          </div>
+          <div class="champ" data-champ="telephone">
+            <label for="r-telephone">Ton téléphone <span class="discret">(facultatif)</span></label>
+            <input id="r-telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength={longueurs.telephone} aria-describedby="r-telephone-err" />
+            <p class="champ-erreur" id="r-telephone-err" data-erreur="telephone" hidden></p>
+          </div>
+          <fieldset class="champ" data-champ="places" aria-describedby="r-places-aide r-places-err">
+            <legend class="etiquette">Combien de places ?</legend>
+            <div class="choix" data-places-choix></div>
+            <p class="aide" id="r-places-aide" data-x="places-aide"></p>
+            <p class="champ-erreur" id="r-places-err" data-erreur="places" hidden></p>
+          </fieldset>
+          <div class="piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+          <p class="petit discret" data-x="partage"></p>
+          <div class="avis" data-avis role="status" aria-live="polite" hidden></div>
+          <div class="actions">
+            <button class="btn btn-or" type="submit" data-envoyer><span class="roue" aria-hidden="true"></span><span data-texte>Réserver</span></button>
+            <button class="btn btn-trait" type="button" data-fermer>Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <div data-vue="indisponible" hidden>
+        <p class="repere">Trop tard</p>
+        <h2 class="rejoindre-titre" tabindex="-1" data-x="indispo-titre">Ce trajet n'est plus disponible.</h2>
+        <p data-x="indispo-texte"></p>
+        <div class="actions"><button class="btn btn-or" type="button" data-fermer>Choisir un autre trajet</button></div>
+      </div>
+
+      <div data-vue="succes" hidden>
+        <p class="repere">C'est réservé</p>
+        <h2 class="rejoindre-titre" tabindex="-1" data-x="succes-titre">Ta place est réservée.</h2>
+        <p data-x="succes-resume"></p>
+        <div class="contact">
+          <p class="contact-titre" data-x="contact-titre"></p>
+          <ul class="contact-liste" data-contact></ul>
+        </div>
+        <ol class="etapes">
+          <li><span class="main" aria-hidden="true">1</span><span data-x="etape-1"></span></li>
+          <li><span class="main" aria-hidden="true">2</span><span data-x="etape-2"></span></li>
+          <li><span class="main" aria-hidden="true">3</span><span data-x="etape-3"></span></li>
+        </ol>
+        <div class="lien-prive" data-lien-prive>
+          <p><strong>Ton lien privé</strong> pour revoir ta place ou la libérer si tu ne peux plus venir.</p>
+          <input class="lien-champ" type="text" readonly aria-label="Ton lien privé" data-lien-champ />
+          <div class="actions">
+            <a class="btn btn-trait" data-lien-ouvrir href="#">Ouvrir ma place</a>
+            <button class="btn btn-trait" type="button" data-lien-copier>Copier le lien</button>
+          </div>
+          <p class="petit" aria-live="polite" data-lien-etat></p>
+        </div>
+        <div class="avis" data-ton="erreur" data-courriel-echec hidden>
+          <p>Le courriel n'a pas pu partir. Note les coordonnées ci-dessus et garde bien ton lien privé.</p>
+        </div>
+        <div class="actions"><button class="btn btn-or" type="button" data-fermer>C'est noté</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <template data-modele-trajet>
+    <li class="trajet">
+      <article class="trajet-carte">
+        <div class="trajet-haut">
+          <p class="trajet-heure"><span class="sr-only">Départ vers </span><span data-x="heure"></span></p>
+          <p class="trajet-places" data-places></p>
+        </div>
+        <h3 class="trajet-secteur"><span class="sr-only">Départ de </span><span data-x="secteur"></span></h3>
+        <p class="trajet-qui main" data-x="qui"></p>
+        <p class="trajet-retour" data-x="retour"></p>
+        <p class="trajet-note" data-note><span aria-hidden="true">«&nbsp;</span><span data-x="note"></span><span aria-hidden="true">&nbsp;»</span></p>
+        <button class="btn trajet-bouton" type="button" data-reserver><span>Réserver une place</span><span class="sr-only" data-x="bouton-detail"></span></button>
+      </article>
+    </li>
+  </template>
+
+  <section class="bloc-serre bloc nuit" aria-label="Une question">
+    <div class="cadre aide-bas">
+      <p class="aide-mot">Une question sur le covoiturage ? Appelle-nous.</p>
+      <a class="btn btn-or" href={event.phoneHref}>{event.phone}</a>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { mountCovoiturage } from '../scripts/covoiturage.js';
+  mountCovoiturage();
+</script>
