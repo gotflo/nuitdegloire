@@ -32,16 +32,20 @@ const photos = [
   // Couleurs d'origine (sans réchauffement), comme la photo de l'arche.
   // la bande « on loue, on prie, on se réjouit » de la Traversée (format 4:3)
   { name: 'culte-louange-v3', src: '22.jpg', zone: { left: 60, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
-  { name: 'culte-priere-v3', src: '25.jpg', zone: { left: 150, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
+  { name: 'culte-priere-v4', src: 'wa-7.jpg', zone: { left: 276, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
   { name: 'culte-joie-v3', src: '26.jpg', zone: { left: 170, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
   // « On se retrouve » sous le fil de la soirée : les accolades (16:9) et les photos entre amies (4:5)
   { name: 'retrouvailles-accolade', src: '20.jpg', zone: { left: 100, top: 0, width: 960, height: 540 }, widths: [640, 960], q: 88, chaud: false, hq: true },
   { name: 'retrouvailles-amies', src: '17.jpg', zone: { left: 0, top: 0, width: 648, height: 810 }, widths: [480, 648], q: 88, chaud: false, hq: true },
-  // une photo pour les pages qui n'en avaient pas (wa-1, wa-7, wa-3 : choisies par l'église, même bande d'affiche coupée)
-  // Album photo : un grand groupe qui pose en souriant (format 32:15, toute la largeur au-dessus de la bande)
-  { name: 'album-groupe', src: 'wa-1.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
-  // Témoignages : une sœur prie les yeux fermés, les bras ouverts (16:9)
-  { name: 'temoignage-bras-ouverts', src: 'wa-7.jpg', zone: { left: 96, top: 0, width: 960, height: 540 }, widths: [640, 960], q: 88, chaud: false, hq: true },
+  // la suite de « On se retrouve » : la danse dans l'assemblée et l'agapè (4:3), puis tout le groupe (32:15)
+  { name: 'retrouvailles-danse', src: 'wa-10.jpg', zone: { left: 150, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
+  { name: 'retrouvailles-agape', src: 'wa-4.jpg', zone: { left: 240, top: 0, width: 720, height: 540 }, widths: [480, 720], q: 88, chaud: false, hq: true },
+  { name: 'retrouvailles-groupe', src: 'wa-1.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
+  // une photo pour les pages qui n'en avaient pas (wa-9, 25, wa-3 : choisies par l'église, même bande d'affiche coupée)
+  // Album photo : on danse et on filme avec son téléphone (format 32:15, toute la largeur au-dessus de la bande)
+  { name: 'album-danse-telephones', src: 'wa-9.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
+  // Témoignages : un frère prie, la tête inclinée (16:9)
+  { name: 'temoignage-tete-inclinee', src: '25.jpg', zone: { left: 30, top: 0, width: 960, height: 540 }, widths: [640, 960], q: 88, chaud: false, hq: true },
   // Faire un don : la salle pleine pendant la louange (32:15)
   { name: 'don-salle-louange', src: 'wa-3.jpg', zone: { left: 0, top: 0, width: 1152, height: 540 }, widths: [640, 1152], q: 88, chaud: false, hq: true },
 ];

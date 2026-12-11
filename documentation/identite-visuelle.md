@@ -83,21 +83,24 @@ Où sont les photos :
 | --- | --- | --- |
 | L'arche de « Une famille qui veille » (accueil, format 4:5), « la main sur le cœur, pour dire merci à Dieu » | `priere-main-coeur-436/960.webp` | `wa-0.jpg` |
 | « on loue » (bande de la Traversée, 4:3) | `culte-louange-v3-480/720.webp` | `22.jpg` |
-| « on prie » | `culte-priere-v3-480/720.webp` | `25.jpg` |
+| « on prie » | `culte-priere-v4-480/720.webp` | `wa-7.jpg` |
 | « on se réjouit » | `culte-joie-v3-480/720.webp` | `26.jpg` |
 | « les accolades, comme en famille » (sous le fil de la soirée, 16:9) | `retrouvailles-accolade-640/960.webp` | `20.jpg` |
 | « et les photos entre amies » (à côté, 4:5) | `retrouvailles-amies-480/648.webp` | `17.jpg` |
-| Album photo, « tout le monde sur la photo » (32:15) | `album-groupe-640/1152.webp` | `wa-1.jpg` |
-| Témoignages, « les bras ouverts, le cœur reconnaissant » (16:9) | `temoignage-bras-ouverts-640/960.webp` | `wa-7.jpg` |
+| « et la joie qui fait danser » (4:3) | `retrouvailles-danse-480/720.webp` | `wa-10.jpg` |
+| « l'agapè, autour de la même table » (4:3) | `retrouvailles-agape-480/720.webp` | `wa-4.jpg` |
+| « tout le monde sur la photo » (32:15, pour finir) | `retrouvailles-groupe-640/1152.webp` | `wa-1.jpg` |
+| Album photo, « chacun garde son souvenir » (32:15) | `album-danse-telephones-640/1152.webp` | `wa-9.jpg` |
+| Témoignages, « la tête inclinée, le cœur reconnaissant » (16:9) | `temoignage-tete-inclinee-640/960.webp` | `25.jpg` |
 | Faire un don, « la louange que ton don fait vivre » (32:15) | `don-salle-louange-640/1152.webp` | `wa-3.jpg` |
 
 Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et les textes alternatifs de la bande.
 
 Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`). Les photos choisies par l'église (numérotées et `wa-`) gardent leurs couleurs d'origine. La photo de l'arche est la seule agrandie par le script (version 960, agrandie avec soin puis légère netteté), parce que l'arche s'affiche plus grand que son petit fichier.
 
-À la demande de l'église, la vidéo « Une nuit de joie » reprend les photos choisies (celles de la bande et de « On se retrouve », plus trois photos de danse), en mouvement.
+À la demande de l'église, la vidéo « Une nuit de joie » reprend les photos choisies (la louange, la prière, la danse, l'accolade, l'agapè, le groupe), en mouvement. Chaque photo reçue sert au moins une fois sur le site ; le prédicateur en violet apparaît sur deux photos, une seule est gardée (dans la vidéo).
 
-Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`, et les images reçues par WhatsApp rangées sous les noms `wa-0.jpg` à `wa-10.jpg`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes, et ne montre jamais la bande. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, deux photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (`-v4`).
+Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`, et les images reçues par WhatsApp rangées sous les noms `wa-0.jpg` à `wa-10.jpg`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes, et ne montre jamais la bande. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, cinq photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (numéro de version suivant).
 
 Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
 
@@ -110,12 +113,12 @@ Les personnes de ces images n'existent pas. Le site ne les présente jamais comm
 
 ## La vidéo « Une nuit de joie »
 
-Une boucle de 16 secondes, sans son, faite de huit photos choisies par l'église : un chantre qui chante à pleine voix, l'assemblée qui danse, un chantre qui lève les mains, des jeunes qui dansent, l'accolade, le chœur qui danse sur l'estrade, trois amies devant les ballons, un frère qui prie. Ce sont de petits fichiers : chaque plan est pris au-dessus de la bande d'affiche puis agrandi avec soin (zoom du mouvement limité à 8 %, légère netteté). Avec les originaux de l'appareil photo, il suffira de changer les fichiers et les zones dans le script. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
+Une boucle de 24 secondes, sans son, faite de douze photos choisies par l'église : un chantre qui chante à pleine voix, l'assemblée qui danse, un chantre qui lève les mains, le prédicateur et le chœur, une sœur qui prie les bras ouverts, des jeunes qui dansent, le chœur qui danse sur l'estrade, trois frères qui dansent, l'accolade, l'agapè, trois amies devant les ballons, tout le groupe sur la photo. La vidéo ne se charge qu'à l'arrivée sur sa section. Ce sont de petits fichiers : chaque plan est pris au-dessus de la bande d'affiche puis agrandi avec soin (zoom du mouvement limité à 8 %, légère netteté). Avec les originaux de l'appareil photo, il suffira de changer les fichiers et les zones dans le script. Chaque photo bouge lentement (zoom ou glissement), les plans s'enchaînent en fondu, avec une teinte légèrement chaude qui rejoint le terracotta. La fin se fond dans le début : la boucle tourne sans passage au noir.
 
 Deux versions :
 
-- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v7-1080.mp4`, image fixe `public/img/joie-poster-v7.webp` ;
-- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v7-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v7.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
+- en largeur, 1920 x 1080, pour les ordinateurs et les tablettes : `public/video/nuit-de-gloire-joie-v8-1080.mp4`, image fixe `public/img/joie-poster-v8.webp` ;
+- en hauteur, 1080 x 1920, pour les téléphones (écran de 700 pixels de large ou moins) : `public/video/nuit-de-gloire-joie-v8-portrait.mp4`, image fixe `public/img/joie-poster-portrait-v8.webp`. Sur un écran en hauteur, la version en largeur ne montrerait que son tiers central, agrandi ; chaque photo a donc aussi son cadrage en hauteur, centré sur les visages.
 
 Sur téléphone, le voile sous le titre est plus dense pour que le texte reste lisible sur les plans clairs.
 

@@ -17,7 +17,7 @@ const sommaire = pages.map((p) => ({ href: p.href, titre: p.label, note: p.resum
 // La Traversée : trois photos de nos cultes, comme un aperçu de la soirée (préparées par npm run images, 480 et 720 de large)
 const cultes = [
   { img: 'culte-louange-v3', legende: 'on loue', alt: "Sur l'estrade, un chantre lève les deux mains au ciel en souriant, le micro dans une main, entouré des autres chantres et du musicien au clavier" },
-  { img: 'culte-priere-v3', legende: 'on prie', alt: "Un frère en veston prie les yeux fermés, la tête inclinée et une main ouverte devant lui, au milieu de sœurs habillées de blanc" },
+  { img: 'culte-priere-v4', legende: 'on prie', alt: "Une sœur en veste blanche prie les yeux fermés, les bras ouverts" },
   { img: 'culte-joie-v3', legende: 'on se réjouit', alt: "Un chantre chante à pleine voix avec un grand sourire, le micro à la main, entouré des autres chantres" },
 ];
 
@@ -174,7 +174,7 @@ const idees = [
       <p class="fil-note petit discret apparait">Le déroulement détaillé de la soirée sera partagé sur nos réseaux à l'approche du 31.</p>
 
       <ul class="retrouvailles" aria-label="On se retrouve : photos de nos rencontres">
-        <li class="apparait">
+        <li class="r-accolade apparait">
           <figure>
             <div class="photo">
               <img src="/img/retrouvailles-accolade-960.webp" srcset="/img/retrouvailles-accolade-640.webp 640w, /img/retrouvailles-accolade-960.webp 960w"
@@ -184,7 +184,7 @@ const idees = [
             <figcaption class="legende">les accolades, comme en famille</figcaption>
           </figure>
         </li>
-        <li class="apparait" data-delai="1">
+        <li class="r-amies apparait" data-delai="1">
           <figure>
             <div class="photo">
               <img src="/img/retrouvailles-amies-648.webp" srcset="/img/retrouvailles-amies-480.webp 480w, /img/retrouvailles-amies-648.webp 648w"
@@ -194,6 +194,36 @@ const idees = [
             <figcaption class="legende">et les photos entre amies</figcaption>
           </figure>
         </li>
+        <li class="r-danse apparait">
+          <figure>
+            <div class="photo">
+              <img src="/img/retrouvailles-danse-720.webp" srcset="/img/retrouvailles-danse-480.webp 480w, /img/retrouvailles-danse-720.webp 720w"
+                   sizes="(min-width: 760px) 26rem, 80vw" width="720" height="540" loading="lazy" decoding="async"
+                   alt="Dans l'assemblée, un frère en chandail bleu danse les bras tendus, entouré de sœurs qui dansent et sourient" />
+            </div>
+            <figcaption class="legende">et la joie qui fait danser</figcaption>
+          </figure>
+        </li>
+        <li class="r-agape apparait" data-delai="1">
+          <figure>
+            <div class="photo">
+              <img src="/img/retrouvailles-agape-720.webp" srcset="/img/retrouvailles-agape-480.webp 480w, /img/retrouvailles-agape-720.webp 720w"
+                   sizes="(min-width: 760px) 26rem, 84vw" width="720" height="540" loading="lazy" decoding="async"
+                   alt="À l'agapè, des frères et sœurs se servent autour d'une table garnie, une assiette à la main, sous le regard d'un enfant" />
+            </div>
+            <figcaption class="legende">l'agapè, autour de la même table</figcaption>
+          </figure>
+        </li>
+        <li class="r-groupe apparait">
+          <figure>
+            <div class="photo">
+              <img src="/img/retrouvailles-groupe-1152.webp" srcset="/img/retrouvailles-groupe-640.webp 640w, /img/retrouvailles-groupe-1152.webp 1152w"
+                   sizes="(min-width: 760px) 44rem, 92vw" width="1152" height="540" loading="lazy" decoding="async"
+                   alt="Un grand groupe de frères et sœurs habillés de blanc et de bleu pose en souriant devant un mur de ballons bleus" />
+            </div>
+            <figcaption class="legende">tout le monde sur la photo</figcaption>
+          </figure>
+        </li>
       </ul>
     </div>
   </section>
@@ -201,8 +231,8 @@ const idees = [
   <!-- ============ UNE NUIT DE JOIE (vidéo faite des photos de nos cultes) ============ -->
   <section class="joie nuit" aria-labelledby="titre-joie" data-veille="23 h 15" data-joie>
     <div class="joie-fond" aria-hidden="true">
-      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v7.webp"
-             data-src-grand="/video/nuit-de-gloire-joie-v7-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v7-portrait.mp4"></video>
+      <video class="joie-video" muted loop playsinline preload="none" poster="/img/joie-poster-v8.webp"
+             data-src-grand="/video/nuit-de-gloire-joie-v8-1080.mp4" data-src-petit="/video/nuit-de-gloire-joie-v8-portrait.mp4"></video>
     </div>
     <div class="cadre joie-texte">
       <p class="repere apparait">Une nuit de joie</p>
@@ -456,7 +486,7 @@ const idees = [
     min-height: clamp(28rem, 82vh, 48rem);
     padding: var(--rythme) var(--bord) clamp(3rem, 7vw, 5rem);
   }
-  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v7.webp') center / cover no-repeat; }
+  .joie-fond { position: absolute; inset: 0; z-index: -1; background: var(--nuit) url('/img/joie-poster-v8.webp') center / cover no-repeat; }
   .joie-fond::after {
     content: ''; position: absolute; inset: 0;
     background:
@@ -466,7 +496,7 @@ const idees = [
   }
   /* sur téléphone : la vidéo et l'image fixe en hauteur, et un voile plus dense sous le texte */
   @media (max-width: 700px) {
-    .joie-fond { background-image: url('/img/joie-poster-portrait-v7.webp'); }
+    .joie-fond { background-image: url('/img/joie-poster-portrait-v8.webp'); }
     .joie-fond::after {
       background:
         radial-gradient(110% 70% at 10% 100%, rgba(192, 92, 51, 0.42), transparent 62%),
@@ -521,19 +551,27 @@ const idees = [
   .cultes .legende { margin-top: 0.6rem; }
   .cultes-note { margin: 0.4rem 0 0; }
 
-  /* « On se retrouve » : deux photos de petite taille d'origine (960 et 648 de large), donc gardées à taille modeste */
+  /* « On se retrouve » : cinq photos de petite taille d'origine (648 à 1152 de large), donc gardées à taille modeste */
   .retrouvailles { list-style: none; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding: 0; display: grid; gap: 1.6rem; max-width: 52rem; }
   .retrouvailles figure { margin: 0; }
   .retrouvailles .photo { border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(42, 24, 16, 0.75); }
-  .retrouvailles li:first-child .photo { aspect-ratio: 16 / 9; }
-  .retrouvailles li:last-child .photo { aspect-ratio: 4 / 5; }
-  .retrouvailles li:first-child { max-width: 30rem; }
-  .retrouvailles li:last-child { width: min(15rem, 68%); justify-self: end; }
+  .r-accolade .photo { aspect-ratio: 16 / 9; }
+  .r-amies .photo { aspect-ratio: 4 / 5; }
+  .r-danse .photo, .r-agape .photo { aspect-ratio: 4 / 3; }
+  .r-groupe .photo { aspect-ratio: 32 / 15; }
+  .r-accolade, .r-groupe { width: 100%; max-width: 30rem; }
+  .r-amies { width: min(15rem, 68%); justify-self: end; }
+  .r-danse { width: min(20rem, 84%); }
+  .r-agape { width: min(22rem, 90%); justify-self: end; }
   .retrouvailles .legende { margin-top: 0.6rem; }
   @media (min-width: 760px) {
-    .retrouvailles { grid-template-columns: minmax(0, 35fr) minmax(0, 16fr); align-items: end; gap: clamp(1.2rem, 2.4vw, 2rem); }
-    .retrouvailles li:first-child { max-width: none; }
-    .retrouvailles li:last-child { width: auto; justify-self: stretch; margin-bottom: 2.5rem; }
+    .retrouvailles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.6rem, 3vw, 2.6rem) clamp(1.2rem, 2.4vw, 2rem); }
+    .retrouvailles > li { width: auto; max-width: none; justify-self: stretch; }
+    .retrouvailles > .r-accolade { grid-column: 1 / span 4; align-self: end; }
+    .retrouvailles > .r-amies { grid-column: 5 / span 2; align-self: end; margin-bottom: 2.5rem; }
+    .retrouvailles > .r-danse { grid-column: 1 / span 3; align-self: start; }
+    .retrouvailles > .r-agape { grid-column: 4 / span 3; align-self: start; margin-top: 3rem; }
+    .retrouvailles > .r-groupe { grid-column: 1 / -1; justify-self: center; width: min(100%, 44rem); }
   }
   .fil { list-style: none; margin: clamp(3.5rem, 8vw, 6rem) 0 0; padding: 0; display: grid; gap: 0; position: relative; counter-reset: fil; }
   .fil li { position: relative; padding: 0 0 2.2rem 2.4rem; }
