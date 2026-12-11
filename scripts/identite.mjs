@@ -1,7 +1,7 @@
-// Identité visuelle : logo VH recadré, photo du pasteur, icônes du site et image de partage.
-// Usage : npm run identite (à relancer seulement si le logo, la photo ou l'affiche changent).
+// Identité visuelle : logo VH recadré, logo officiel de la soirée, photo du pasteur, icônes du site et image de partage.
+// Usage : npm run identite (à relancer seulement si un logo, la photo ou l'affiche changent).
 // L'image de partage est dessinée en HTML puis photographiée par Chrome ou Edge en mode sans fenêtre,
-// pour garder exactement les polices et la lampe du site.
+// pour garder exactement les polices du site autour du logo officiel.
 import sharp from 'sharp';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -20,6 +20,22 @@ const logoSrc = join(IMG, 'logo-evh-300.png');
 const logo = await sharp(logoSrc).ensureAlpha().extract({ left: 31, top: 52, width: 229, height: 198 }).png().toBuffer();
 await sharp(logo).png({ palette: true, quality: 95 }).toFile(join(IMG, 'vh-or.png'));
 console.log('vh-or.png 229x198');
+
+// ---------- 1 bis. Logo officiel de la Nuit de Gloire (fichier d'origine dans ressources/) ----------
+// Logo complet (accueil, invitation) et partie haute seule, l'horloge et « Nuit de Gloire » (en-tête).
+const officiel = await sharp('ressources/logo-nuit-de-gloire-officiel.png').trim({ threshold: 10 }).png().toBuffer();
+const { width: LW, height: LH } = await sharp(officiel).metadata();
+// transparence gardée (le fond du site n'est pas uni) ; qualité réglée à l'œil, sans perte visible sur l'or
+for (const w of [640, 960, 1280]) {
+  await sharp(officiel).resize({ width: Math.min(w, LW) }).webp({ quality: 76, alphaQuality: 40, smartSubsample: true, effort: 6 })
+    .toFile(join(IMG, `logo-nuit-de-gloire-${w}.webp`));
+}
+const motLogo = await sharp(officiel).extract({ left: 0, top: 0, width: LW, height: Math.round(LH * 0.655) }).png().toBuffer();
+for (const w of [260, 520]) {
+  await sharp(motLogo).resize({ width: w }).webp({ quality: 82, alphaQuality: 60, smartSubsample: true, effort: 6 })
+    .toFile(join(IMG, `logo-nuit-de-gloire-mot-${w}.webp`));
+}
+console.log(`logo-nuit-de-gloire 640 / 960 / 1280 (${LW}x${LH}), partie haute 260 / 520`);
 
 // ---------- 2. Photo du pasteur (vient du site principal) ----------
 // dossier du site principal : variable EVH_SITE, sinon le dossier voisin ../evh_site
@@ -77,41 +93,20 @@ await writeFile(join(PUB, 'site.webmanifest'), JSON.stringify({
 // ---------- 4. Image de partage 1200 x 630 ----------
 const b64 = async (p) => (await readFile(p)).toString('base64');
 const police = (p) => `node_modules/${p}`;
-const lampeAstro = await readFile('src/components/Lampe.astro', 'utf8');
-const lampe = lampeAstro.slice(lampeAstro.indexOf('<svg'), lampeAstro.indexOf('</svg>') + 6)
-  .replace(/class=\{`[^`]*`\}/, 'class="lampe"')
-  .replace(/\{`url\(#\$\{g\('(\w+)'\)\}\)`\}/g, '"url(#l-$1)"')
-  .replace(/=\{g\('(\w+)'\)\}/g, '="l-$1"');
-
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
-@font-face{font-family:Gloock;src:url(data:font/woff2;base64,${await b64(police('@fontsource/gloock/files/gloock-latin-400-normal.woff2'))}) format('woff2')}
 @font-face{font-family:Newsreader;font-weight:200 800;src:url(data:font/woff2;base64,${await b64(police('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2'))}) format('woff2')}
-@font-face{font-family:Main;src:url(data:font/woff2;base64,${await b64(police('@fontsource/waiting-for-the-sunrise/files/waiting-for-the-sunrise-latin-400-normal.woff2'))}) format('woff2')}
 *{box-sizing:border-box}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:${NUIT}}
-.c{position:relative;width:1200px;height:630px;overflow:hidden;color:#e6cfa3;
-  background:radial-gradient(circle at 84% 36%,rgba(242,207,99,.20),rgba(192,92,51,.10) 30%,transparent 58%),radial-gradient(circle at 10% 110%,rgba(192,92,51,.16),transparent 45%),${NUIT}}
+.c{position:relative;width:1200px;height:630px;overflow:hidden;color:#e6cfa3;text-align:center;
+  background:radial-gradient(ellipse at 50% 36%,rgba(242,207,99,.20),rgba(192,92,51,.10) 34%,transparent 62%),radial-gradient(circle at 6% 112%,rgba(192,92,51,.18),transparent 45%),radial-gradient(circle at 96% 112%,rgba(192,92,51,.14),transparent 42%),${NUIT}}
 .grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
-.marque{position:absolute;left:74px;top:56px;display:flex;align-items:center;gap:20px}
-.marque img{height:58px;width:auto}
-.marque p{margin:0;font:500 23px/1.25 Newsreader;letter-spacing:.01em;padding-left:20px;border-left:1px solid rgba(230,207,163,.3)}
-.marque p span{display:block;font-weight:400;font-size:19px;opacity:.72}
-h1{position:absolute;left:68px;top:168px;margin:0;font:400 146px/.86 Gloock;color:#f3e8d4;letter-spacing:-.025em}
-h1>span{display:block}
-h1 .l2{padding-left:.42em;position:relative}
-.annee{position:absolute;font:400 66px/1 Main;letter-spacing:0;color:#f2cf63;transform:rotate(-10deg);top:-.35em;margin-left:.18em;white-space:nowrap;text-shadow:0 0 22px rgba(242,207,99,.45)}
-.infos{position:absolute;left:76px;bottom:60px;margin:0;font:400 27px/1.42 Newsreader}
+.logo{position:absolute;left:50%;top:26px;width:780px;height:auto;transform:translateX(-50%)}
+.infos{position:absolute;left:0;right:0;bottom:42px;margin:0;font:400 27px/1.45 Newsreader}
 .infos b{font-weight:600;color:#f3e8d4}
-.lampe{position:absolute;right:6px;top:150px;width:540px;height:auto;overflow:visible}
-.mot{position:absolute;right:92px;bottom:74px;margin:0;font:400 34px/1 Main;color:#d8b23f;transform:rotate(-3deg);text-align:right}
-.mot span{display:block;font:500 15px/1.6 Newsreader;letter-spacing:.14em;text-transform:uppercase;color:rgba(230,207,163,.7);transform:none}
 </style></head><body><div class="c">
 <svg class="grain" width="1200" height="630" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .9 0"/></filter><rect width="1200" height="630" filter="url(#g)"/></svg>
-<div class="marque"><img src="data:image/png;base64,${logo.toString('base64')}" alt=""><p>Église Vases d'Honneur Chicoutimi<span>Assemblée Plénitude d'Amour</span></p></div>
-<h1><span>Nuit de</span><span class="l2">Gloire <span class="annee">26-27</span></span></h1>
-${lampe}
-<p class="mot">« Au milieu de la nuit, on cria »<span>Matthieu 25:6</span></p>
-<p class="infos"><b>Jeudi 31 décembre 2026</b>, accueil dès 21 h<br>70, rue Racine Est, Chicoutimi · entrée libre</p>
+<img class="logo" src="data:image/png;base64,${officiel.toString('base64')}" alt="">
+<p class="infos"><b>Jeudi 31 décembre 2026</b>, accueil dès 21 h · entrée libre<br>Église Vases d'Honneur Chicoutimi · 70, rue Racine Est</p>
 </div></body></html>`;
 
 const page = resolve(TMP, 'partage.html');

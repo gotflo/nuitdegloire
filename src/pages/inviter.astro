@@ -1,6 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Lampe from '../components/Lampe.astro';
 import { event } from '../data/event.js';
 import { eventJsonLd, breadcrumbJsonLd } from '../data/seo.js';
 
@@ -59,7 +58,9 @@ const mots = [
       <div class="atelier-apercu">
         <p class="repere">Ce qu'elle ou il recevra</p>
         <article class="carton" data-carton aria-live="polite">
-          <div class="carton-lampe"><Lampe id="lampe-carton" /></div>
+          <img class="carton-logo" src="/img/logo-nuit-de-gloire-640.webp"
+               srcset="/img/logo-nuit-de-gloire-640.webp 640w, /img/logo-nuit-de-gloire-960.webp 960w" sizes="(min-width: 900px) 26rem, 80vw"
+               width="1589" height="922" loading="lazy" decoding="async" alt="Nuit de Gloire 26-27, le 31 décembre" />
           <p class="carton-salut main" data-salut>Bonjour,</p>
           <p class="carton-mot" data-mot>{mots[0]}</p>
           <dl class="carton-infos">
@@ -68,7 +69,7 @@ const mots = [
             <div><dt>Entrée</dt><dd>Libre</dd></div>
           </dl>
           <p class="carton-signe main" data-signe></p>
-          <p class="carton-titre">Nuit de Gloire <span>26-27</span></p>
+          <p class="carton-titre">Église Vases d'Honneur Chicoutimi</p>
         </article>
 
         <div class="envoyer">
@@ -129,7 +130,7 @@ const mots = [
     box-shadow: 0 40px 70px -40px rgba(42, 24, 16, 0.9), 0 0 0 1px rgba(230, 207, 163, 0.08) inset;
     transform: rotate(0.8deg);
   }
-  .carton-lampe { width: 42%; max-width: 13rem; margin: -0.5rem -0.8rem 0.4rem auto; }
+  .carton-logo { display: block; width: 84%; max-width: 26rem; height: auto; margin: -0.4rem auto 1.4rem; }
   .carton-salut { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem); margin: 0 0 0.6rem; transform: rotate(-2deg); transform-origin: left; }
   .carton-mot { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); font-style: italic; line-height: 1.5; max-width: 28rem; white-space: pre-line; overflow-wrap: anywhere; }
   .carton-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.8rem 1.4rem; margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(230, 207, 163, 0.16); }
@@ -137,7 +138,6 @@ const mots = [
   .carton-infos dd { margin: 0.2rem 0 0; font-size: 0.98rem; }
   .carton-signe { font-size: 1.9rem; text-align: right; margin: 1.2rem 0 0; min-height: 1em; transform: rotate(-3deg); }
   .carton-titre { font-family: var(--f-titre); font-size: 1.1rem; margin: 1.4rem 0 0; color: color-mix(in srgb, var(--champagne) 70%, transparent); }
-  .carton-titre span { font-family: var(--f-main); color: var(--or-vif); font-size: 1.3rem; }
 
   .envoyer { margin-top: 2.2rem; }
   .envoyer .btn { min-height: 2.9rem; }

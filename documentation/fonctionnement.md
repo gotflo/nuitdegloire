@@ -50,7 +50,7 @@ Page `/inviter`, code `src/scripts/invitation.js`.
 - La personne écrit le prénom de l'invité, le sien et, si elle veut, un mot.
 - Le site fabrique un **lien personnel** (`/?pour=Marie&de=Paul`). À l'arrivée, l'accueil affiche un mot écrit à la main au nom de l'invité. Les prénoms sont nettoyés : lettres, espaces, apostrophes et traits d'union seulement, 40 caractères au plus.
 - Le lien part par le partage natif du téléphone, WhatsApp, texto, courriel ou Messenger.
-- Le site dessine aussi une **image d'invitation** dans le navigateur (canvas) : la lampe, le prénom, le mot, la date et l'adresse. Les textes trop longs rapetissent jusqu'à tenir.
+- Le site dessine aussi une **image d'invitation** dans le navigateur (canvas) : le logo officiel, le prénom, le mot, la date, l'adresse et l'église. Les textes trop longs rapetissent jusqu'à tenir.
 - Le prénom de la personne qui invite est gardé sur son appareil pour la prochaine fois.
 
 ## Le verset pour 2027
@@ -106,4 +106,4 @@ Sur l'accueil, entre la Traversée et le code vestimentaire. Code `src/scripts/j
 
 ## Les icônes et l'image de partage
 
-`scripts/identite.mjs` (`npm run identite`) produit le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste, la photo du pasteur et l'image de partage. L'image de partage est dessinée en HTML puis photographiée par Chrome ou Edge sans fenêtre.
+`scripts/identite.mjs` (`npm run identite`) produit les fichiers du logo officiel (complet et partie haute), le logo VH or, les icônes (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), le manifeste, la photo du pasteur et l'image de partage. L'image de partage est dessinée en HTML puis photographiée par Chrome ou Edge sans fenêtre.

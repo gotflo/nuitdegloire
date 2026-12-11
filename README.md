@@ -73,7 +73,7 @@ Pour voir le site dans un autre moment de la soirée, ajoute `?phase=avant`, `?p
 | `npm run preview` | Sert le contenu de `dist/` pour une dernière vérification |
 | `npm run check-text` | Contrôle les textes : aucun tiret long, emoji, flèche, symbole décoratif ni apostrophe courbe |
 | `npm run images` | Prépare les photos du site (WebP, plusieurs tailles) à partir des photos d'origine |
-| `npm run identite` | Refait le logo, les icônes, le manifeste et l'image de partage (il faut Chrome ou Edge) |
+| `npm run identite` | Refait les fichiers du logo officiel, le logo VH, les icônes, le manifeste et l'image de partage (il faut Chrome ou Edge) |
 | `npm run video` | Refait la vidéo d'ambiance « Une nuit de joie » (il faut ffmpeg) |
 
 Les trois dernières commandes lisent les fichiers d'origine dans le dossier du site principal. Par défaut, c'est le dossier voisin `../evh_site`. Un autre chemin se donne avec la variable `EVH_SITE`.
@@ -97,6 +97,7 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 │   ├── data/photos.json     lien de l'album photo, modifiable sans rebuild
 │   ├── img/                 photos, logo, image de partage
 │   └── video/               vidéo d'ambiance (1080p et 720p)
+├── ressources/              fichiers d'origine (logo officiel de la soirée), jamais mis en ligne tels quels
 ├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte)
 ├── src/
 │   ├── components/          en-tête, pied de page, lampe, tissus, carte, compte à rebours...

@@ -147,23 +147,12 @@ function ajuste(ctx, texte, base, min, police, largeur) {
   while (ctx.measureText(texte).width > largeur && t > min) { t -= 2; ctx.font = police(t); }
 }
 
-async function chargerLampe() {
-  const svg = document.querySelector('.carton-lampe svg');
-  if (!svg) return null;
-  const copie = svg.cloneNode(true);
-  copie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  copie.setAttribute('width', '840');
-  copie.setAttribute('height', '520');
-  const blob = new Blob([new XMLSerializer().serializeToString(copie)], { type: 'image/svg+xml' });
-  const url = URL.createObjectURL(blob);
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    return img;
-  } finally {
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+// le logo officiel, servi par le site lui-même (même origine : l'image reste exportable)
+async function chargerLogo() {
+  const img = new Image();
+  img.src = '/img/logo-nuit-de-gloire-1280.webp';
+  await img.decode();
+  return img;
 }
 
 export async function fabriquerImage(pour, mot, de) {
@@ -184,15 +173,15 @@ export async function fabriquerImage(pour, mot, de) {
   fond.addColorStop(0.7, '#160c08');
   ctx.fillStyle = fond;
   ctx.fillRect(0, 0, W, H);
-  const halo = ctx.createRadialGradient(860, 250, 20, 860, 250, 620);
+  const halo = ctx.createRadialGradient(540, 250, 20, 540, 250, 640);
   halo.addColorStop(0, 'rgba(242, 207, 99, 0.30)');
   halo.addColorStop(0.45, 'rgba(192, 92, 51, 0.10)');
   halo.addColorStop(1, 'rgba(22, 12, 8, 0)');
   ctx.fillStyle = halo;
   ctx.fillRect(0, 0, W, H);
 
-  const lampe = await chargerLampe().catch(() => null);
-  if (lampe) ctx.drawImage(lampe, 330, 40, 700, 433);
+  const logo = await chargerLogo().catch(() => null);
+  if (logo) ctx.drawImage(logo, (W - 760) / 2, 44, 760, Math.round((760 * logo.naturalHeight) / logo.naturalWidth));
 
   const x = 96;
   ctx.textBaseline = 'alphabetic';
@@ -201,7 +190,7 @@ export async function fabriquerImage(pour, mot, de) {
   const salut = pour ? `${pour},` : 'Bonjour,';
   ajuste(ctx, salut, 84, 40, ecriture, W - 2 * x);
   ctx.save();
-  ctx.translate(x, 560);
+  ctx.translate(x, 590);
   ctx.rotate(-0.035);
   ctx.fillText(salut, 0, 0);
   ctx.restore();
@@ -213,11 +202,11 @@ export async function fabriquerImage(pour, mot, de) {
     ctx.font = `italic ${taille}px "Newsreader Variable", Georgia, serif`;
     ls = lignes(ctx, mot, W - 2 * x);
     pas = Math.round(taille * 1.39);
-  } while (ls.length * pas > 310 && (taille -= 2) >= 26);
-  let y = 660;
-  for (const l of ls.slice(0, Math.floor(310 / pas) + 1)) { ctx.fillText(l, x, y); y += pas; }
+  } while (ls.length * pas > 290 && (taille -= 2) >= 26);
+  let y = 686;
+  for (const l of ls.slice(0, Math.floor(290 / pas) + 1)) { ctx.fillText(l, x, y); y += pas; }
 
-  y = Math.max(y + 40, 1010);
+  y = Math.max(y + 40, 1030);
   ctx.strokeStyle = 'rgba(230, 207, 163, 0.22)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(x, y - 50); ctx.lineTo(W - x, y - 50); ctx.stroke();
@@ -237,12 +226,8 @@ export async function fabriquerImage(pour, mot, de) {
   }
 
   ctx.fillStyle = '#e6cfa3';
-  ctx.font = '58px Gloock, Georgia, serif';
-  ctx.fillText('Nuit de Gloire', x, H - 92);
-  const largeurTitre = ctx.measureText('Nuit de Gloire').width;
-  ctx.fillStyle = '#f2cf63';
-  ctx.font = '54px "Waiting for the Sunrise", "Newsreader Variable", cursive';
-  ctx.fillText('26-27', x + largeurTitre + 22, H - 106);
+  ctx.font = '40px Gloock, Georgia, serif';
+  ctx.fillText("Église Vases d'Honneur Chicoutimi", x, H - 92);
   ctx.fillStyle = 'rgba(230, 207, 163, 0.6)';
   ctx.font = '24px "Newsreader Variable", Georgia, serif';
   ctx.fillText('nuitdegloire.vasesdhonneurchicoutimi.org', x, H - 48);

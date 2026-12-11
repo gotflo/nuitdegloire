@@ -21,10 +21,9 @@ const avisApres = !['accueil', 'photos', 'temoignages'].includes(active);
   <div class="entete-barre">
     <a class="marque" href="/" aria-label="Nuit de Gloire 26-27, Église Vases d'Honneur Chicoutimi : accueil">
       <img class="marque-vh" src="/img/vh-or.png" width="229" height="198" alt="" />
-      <span class="marque-texte">
-        <span class="marque-nom">Nuit de Gloire</span>
-        <span class="marque-lieu">Vases d'Honneur Chicoutimi</span>
-      </span>
+      <img class="marque-logo" src="/img/logo-nuit-de-gloire-mot-260.webp"
+           srcset="/img/logo-nuit-de-gloire-mot-260.webp 260w, /img/logo-nuit-de-gloire-mot-520.webp 520w" sizes="8rem"
+           width="260" height="99" alt="" />
     </a>
 
     <nav class="nav-large" aria-label="Navigation principale">
@@ -90,11 +89,10 @@ const avisApres = !['accueil', 'photos', 'temoignages'].includes(active);
   .marque-vh { width: auto; height: 2.3rem; filter: drop-shadow(0 0 10px rgba(242, 207, 99, 0.25)); transition: height 0.5s var(--doux); }
   :global(.entete.defile) .marque-vh { height: 2rem; }
   :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .marque-vh { filter: brightness(0.82) saturate(1.25); }
-  .marque-texte { display: grid; gap: 0.18rem; padding-left: 0.75rem; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
-  .marque-nom { font-family: var(--f-titre); font-size: 1.22rem; line-height: 1; letter-spacing: -0.01em; }
-  .marque-lieu { font-size: 0.64rem; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--or); }
-  :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .marque-lieu { color: var(--terracotta-fonce); }
-  @media (max-width: 360px) { .marque-texte { border-left: 0; padding-left: 0; } .marque { gap: 0.5rem; } .marque-lieu { letter-spacing: 0.08em; } }
+  /* la partie haute du logo officiel : l'horloge et « Nuit de Gloire » */
+  .marque-logo { width: auto; height: 3rem; padding-left: 0.75rem; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); box-sizing: content-box; transition: height 0.5s var(--doux); }
+  :global(.entete.defile) .marque-logo { height: 2.6rem; }
+  @media (max-width: 360px) { .marque-logo { border-left: 0; padding-left: 0; height: 2.6rem; } .marque { gap: 0.5rem; } }
 
   .nav-large { display: none; }
   .nav-large ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }

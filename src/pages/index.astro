@@ -41,8 +41,10 @@ const idees = [
         <p class="mot-perso main" data-perso hidden></p>
         <p class="repere apparait">L'Église Vases d'Honneur Chicoutimi t'invite</p>
         <h1 id="titre-nuit" class="ouverture-titre apparait" data-delai="1">
-          <span class="l1">Nuit de</span>
-          <span class="l2">Gloire <span class="annee main" aria-label="26-27">26-27</span></span>
+          <img class="ouverture-logo" src="/img/logo-nuit-de-gloire-960.webp"
+               srcset="/img/logo-nuit-de-gloire-640.webp 640w, /img/logo-nuit-de-gloire-960.webp 960w, /img/logo-nuit-de-gloire-1280.webp 1280w"
+               sizes="(min-width: 900px) min(38rem, 52vw), 92vw" width="1589" height="922" fetchpriority="high" decoding="async"
+               alt="Nuit de Gloire 26-27, le 31 décembre : la Traversée des Églises VH" />
         </h1>
 
         <div class="only-avant">
@@ -351,14 +353,9 @@ const idees = [
   @media (min-width: 900px) { .ouverture-grille { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; } }
   .ouverture-texte { display: grid; gap: 1.6rem; }
   .ouverture-texte > div { display: grid; gap: 1.6rem; }
-  .ouverture-titre { font-size: clamp(3.6rem, 1.2rem + 10.5vw, 9.6rem); line-height: 0.88; letter-spacing: -0.025em; }
-  .ouverture-titre .l1, .ouverture-titre .l2 { display: block; }
-  .ouverture-titre .l2 { padding-left: 0.42em; position: relative; }
-  .ouverture-titre .annee {
-    position: absolute; font-size: 0.42em; letter-spacing: 0; line-height: 1; white-space: nowrap;
-    margin-left: 0.12em; top: -0.5em; transform: rotate(-10deg); color: var(--or-vif);
-    text-shadow: 0 0 22px rgba(242, 207, 99, 0.45);
-  }
+  /* le titre, c'est le logo officiel de la soirée */
+  .ouverture-titre { margin: 0; line-height: 0; }
+  .ouverture-logo { display: block; width: min(100%, 38rem); height: auto; margin-left: -1%; filter: drop-shadow(0 0 40px rgba(242, 207, 99, 0.16)); }
   .ouverture-compte { margin-top: 0.2rem; }
   .ouverture-lampe { margin: 0; justify-self: end; width: min(100%, 34rem); }
   .ouverture-lampe figcaption { font-size: 1.5rem; color: var(--or); text-align: right; margin-top: -0.4rem; padding-right: 8%; transform: rotate(-3deg); }
