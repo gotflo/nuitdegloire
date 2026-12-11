@@ -103,6 +103,14 @@ Le journal du site principal (`evh_private/logs/`) note les erreurs et les refus
 - **Code fermé au web** : le dossier `api/_covoiturage/` a son propre `.htaccess` (refus de tout accès), et le script d'effacement refuse de tourner ailleurs qu'en ligne de commande.
 - Les liens des courriels viennent de `NDG_SITE_URL`, jamais de l'adresse demandée par le navigateur.
 
+## La mise en page des courriels
+
+Tous les courriels passent par `Courriels::gabarit()` : le logo officiel sur la nuit en bandeau, une carte couleur papier pour le message (titre, petit trait à la main, le trajet ligne par ligne, le bouton), puis le pied de la Traversée : le VH, le verset d'Ésaïe 43:2 comme sur l'accueil, la date, le lieu et l'adresse du site. Tableaux et styles en ligne, pour Gmail, Outlook et les applications mobiles ; chaque courriel garde sa version texte.
+
+Les images sont servies par le site : `public/img/courriel/entete-nuit-de-gloire.jpg` (bandeau, 1200 x 600 pour un affichage en 600 x 300), `public/img/courriel/trait.png` et `public/img/vh-or.png`. Elles se refont avec `npm run courriel-images` ; si elles changent, leur donner un nouveau nom (le CDN de l'hébergeur garde les images 30 jours). Bloquées par la messagerie, elles laissent place à leur texte de remplacement sur un fond sombre : le courriel reste lisible.
+
+Pour les voir : `node scripts/test-covoiturage.mjs --servir`, proposer un trajet sur le site local, puis ouvrir Mailpit.
+
 ## Le code
 
 | Fichier | Rôle |

@@ -19,6 +19,23 @@ final class Courriels
     private const TELEPHONE = '(438) 350-3229';
     private const COURRIEL_EGLISE = 'contact@evhca.com';
 
+    // Pied des courriels : le thème de la saison, la Traversée (même verset que sur l'accueil).
+    private const SAISON = 'Nuit de Gloire 26-27 · La Traversée des Églises VH';
+    private const DATE_HEURE = 'Jeudi 31 décembre 2026, dès 21 h';
+    private const LIEU = "Église Vases d'Honneur Chicoutimi, 70, rue Racine Est";
+    private const VERSET = '« Si tu traverses les eaux, je serai avec toi ; et les fleuves, ils ne te submergeront point. »';
+    private const VERSET_REF = 'Ésaïe 43:2';
+
+    // Couleurs du site (src/styles/global.css).
+    private const NUIT = '#160c08';
+    private const PAPIER = '#f6ecdb';
+    private const ENCRE = '#2a1810';
+    private const ENCRE_DOUCE = '#6b4a36';
+    private const TERRACOTTA = '#9a4526';
+    private const OR = '#d8b23f';
+    private const CHAMPAGNE = '#e6cfa3';
+    private const SERIF = "Georgia,'Times New Roman',Times,serif";
+
     public function __construct(private readonly Reglages $reglages)
     {
     }
@@ -268,36 +285,7 @@ final class Courriels
         ?array $bouton,
         ?string $repondreA = null,
     ): MailMessage {
-        $p = 'margin:0 0 14px;font-size:16px;line-height:1.55';
-        $html = '<div style="font-family:Georgia,\'Times New Roman\',serif;color:#2b1a12;max-width:620px;margin:0 auto">'
-            . '<p style="margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a4526">Nuit de Gloire 26-27 · Venir ensemble</p>'
-            . '<h1 style="margin:0 0 18px;font-weight:normal;font-size:26px;line-height:1.2;color:#2b1a12">' . $this->e($titre) . '</h1>';
-        foreach ($intro as $paragraphe) {
-            $html .= '<p style="' . $p . '">' . $this->e($paragraphe) . '</p>';
-        }
-        if ($lignes) {
-            $html .= '<table role="presentation" style="border-collapse:collapse;font-size:15px;margin:6px 0 18px;width:100%">';
-            foreach ($lignes as $libelle => $valeur) {
-                $html .= '<tr><td style="padding:6px 14px 6px 0;color:#8a5a3c;vertical-align:top;white-space:nowrap">' . $this->e($libelle)
-                    . '</td><td style="padding:6px 0;vertical-align:top">' . $this->valeurHtml($libelle, $valeur) . '</td></tr>';
-            }
-            $html .= '</table>';
-        }
-        foreach ($suite as $paragraphe) {
-            $html .= '<p style="' . $p . '">' . $this->e($paragraphe) . '</p>';
-        }
-        if ($bouton !== null) {
-            $html .= '<p style="margin:22px 0 8px"><a href="' . $this->e($bouton['url']) . '" style="display:inline-block;background:#9a4526;color:#fff8ec;'
-                . 'padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:bold;font-size:16px">' . $this->e($bouton['texte']) . '</a></p>'
-                . '<p style="margin:0 0 14px;font-size:13px;color:#8a5a3c;word-break:break-all">' . $this->e($bouton['url']) . '</p>';
-            if ($bouton['aide'] !== '') {
-                $html .= '<p style="' . $p . '">' . $this->e($bouton['aide']) . '</p>';
-            }
-        }
-        $html .= '<hr style="border:0;border-top:1px solid #e3cfae;margin:26px 0 14px">'
-            . '<p style="margin:0 0 6px;font-size:13px;color:#8a5a3c;line-height:1.5">' . $this->e(self::SOIREE) . '</p>'
-            . '<p style="margin:0;font-size:13px;color:#8a5a3c;line-height:1.5">' . $this->e($this->piedConfidentialite()) . '</p>'
-            . '</div>';
+        $html = $this->gabarit($sujet, $titre, $intro, $lignes, $suite, $bouton);
 
         $texte = $titre . "\n\n";
         foreach ($intro as $paragraphe) {
@@ -319,7 +307,7 @@ final class Courriels
             }
             $texte .= "\n";
         }
-        $texte .= "--\n" . self::SOIREE . "\n" . $this->piedConfidentialite() . "\n";
+        $texte .= "--\n" . self::VERSET . ' (' . self::VERSET_REF . ")\n\n" . self::SOIREE . "\n" . $this->piedConfidentialite() . "\n";
 
         return new MailMessage(
             to: $to,
@@ -329,6 +317,127 @@ final class Courriels
             replyTo: $repondreA,
             fromName: self::EXPEDITEUR,
         );
+    }
+
+    /**
+     * Mise en page des courriels, aux couleurs du site : le logo officiel sur la nuit, une carte
+     * couleur papier pour le message, puis le pied de la Traversée (verset, date, lieu).
+     * Tableaux et styles en ligne : c'est ce que lisent Gmail, Outlook et les applications mobiles.
+     * Les images (bandeau, trait, VH) ont un texte de remplacement et une couleur de fond, pour que
+     * le courriel reste lisible quand elles sont bloquées.
+     *
+     * @param list<string> $intro
+     * @param array<string, string> $lignes
+     * @param list<string> $suite
+     * @param array{texte: string, url: string, aide: string}|null $bouton
+     */
+    private function gabarit(string $sujet, string $titre, array $intro, array $lignes, array $suite, ?array $bouton): string
+    {
+        $site = $this->reglages->site();
+        $img = $site . '/img/courriel/';
+        $siteAffiche = preg_replace('#^https?://#', '', $site) ?? $site;
+        $p = 'margin:0 0 16px;font-family:' . self::SERIF . ';font-size:17px;line-height:1.6;color:' . self::ENCRE;
+
+        // Texte d'aperçu (affiché par la boîte de réception à côté du sujet), puis du blanc pour qu'il ne se mélange pas au reste.
+        $apercu = $intro[1] ?? $intro[0] ?? $titre;
+        $html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
+            . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            . '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">'
+            . '<title>' . $this->e($sujet) . '</title>'
+            . '<style>'
+            . 'body{margin:0;padding:0;-webkit-text-size-adjust:100%}'
+            . '@media (max-width:620px){.carte{padding:30px 22px 26px!important}.titre{font-size:27px!important}.pied{padding:30px 18px 6px!important}}'
+            . '</style></head>'
+            . '<body style="margin:0;padding:0;background:' . self::NUIT . '">'
+            . '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:' . self::NUIT . '">'
+            . $this->e($apercu) . str_repeat('&#8199;&#847;', 60) . '</div>'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' . self::NUIT . '" style="background:' . self::NUIT . '">'
+            . '<tr><td align="center" style="padding:24px 12px 36px">'
+            . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">';
+
+        // Bandeau : le logo officiel sur la nuit.
+        $html .= '<tr><td style="padding:0;background:#1f120c;border-radius:16px 16px 0 0">'
+            . '<a href="' . $this->e($site) . '" style="text-decoration:none">'
+            . '<img src="' . $this->e($img . 'entete-nuit-de-gloire.jpg') . '" width="600" height="300" '
+            . 'alt="Nuit de Gloire, 31 décembre. La Traversée des Églises VH 26-27" '
+            . 'style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:16px 16px 0 0;'
+            . 'background:#1f120c;color:' . self::CHAMPAGNE . ';font-family:' . self::SERIF . ';font-size:20px;line-height:1.4;text-align:center">'
+            . '</a></td></tr>';
+
+        // Carte : le message.
+        $html .= '<tr><td class="carte" bgcolor="' . self::PAPIER . '" style="background:' . self::PAPIER . ';padding:38px 44px 34px;'
+            . 'border-radius:0 0 16px 16px;border-top:3px solid ' . self::OR . '">'
+            . '<p style="margin:0 0 10px;font-family:' . self::SERIF . ';font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:' . self::TERRACOTTA . '">'
+            . 'Venir ensemble · <span style="white-space:nowrap">La Traversée 26-27</span></p>'
+            . '<h1 class="titre" style="margin:0;font-family:' . self::SERIF . ';font-weight:normal;font-size:31px;line-height:1.15;color:' . self::ENCRE . '">'
+            . $this->e($titre) . '</h1>'
+            . '<img src="' . $this->e($img . 'trait.png') . '" width="120" height="12" alt="" '
+            . 'style="display:block;width:120px;height:12px;border:0;margin:12px 0 24px">';
+        foreach ($intro as $paragraphe) {
+            $html .= '<p style="' . $p . '">' . $this->e($paragraphe) . '</p>';
+        }
+
+        // Le trajet, ligne par ligne : le libellé au-dessus de la valeur, lisible même sur un petit écran.
+        if ($lignes) {
+            $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffaf1" '
+                . 'style="width:100%;margin:8px 0 26px;background:#fffaf1;border:1px solid #e6d3b3;border-radius:12px">'
+                . '<tr><td style="padding:6px 22px">';
+            $n = count($lignes);
+            $i = 0;
+            foreach ($lignes as $libelle => $valeur) {
+                $bordure = ++$i < $n ? 'border-bottom:1px solid #efe1c8;' : '';
+                $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%"><tr>'
+                    . '<td style="padding:13px 0;' . $bordure . '">'
+                    . '<div style="margin:0 0 3px;font-family:' . self::SERIF . ';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a6a4c">'
+                    . $this->e($libelle) . '</div>'
+                    . '<div style="font-family:' . self::SERIF . ';font-size:17px;line-height:1.45;color:' . self::ENCRE . ';word-break:break-word">'
+                    . $this->valeurHtml($libelle, $valeur) . '</div>'
+                    . '</td></tr></table>';
+            }
+            $html .= '</td></tr></table>';
+        }
+        foreach ($suite as $paragraphe) {
+            $html .= '<p style="' . $p . '">' . $this->e($paragraphe) . '</p>';
+        }
+
+        // Le bouton (un tableau : seul moyen d'avoir un vrai bouton dans Outlook), le lien en clair, puis l'aide.
+        if ($bouton !== null) {
+            $rayon = 'border-radius:3px 10px 4px 12px';
+            $html .= '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 12px"><tr>'
+                . '<td bgcolor="' . self::TERRACOTTA . '" style="background:' . self::TERRACOTTA . ';' . $rayon . '">'
+                . '<a href="' . $this->e($bouton['url']) . '" style="display:inline-block;padding:15px 28px;font-family:' . self::SERIF . ';'
+                . 'font-size:17px;font-weight:bold;line-height:1.2;color:#fff8ec;text-decoration:none;' . $rayon . '">'
+                . $this->e($bouton['texte']) . '</a></td></tr></table>'
+                . '<p style="margin:0 0 20px;font-family:' . self::SERIF . ';font-size:13px;line-height:1.5;color:' . self::ENCRE_DOUCE . ';word-break:break-all">'
+                . 'Le bouton ne s\'ouvre pas ? Copie ce lien : '
+                . '<a href="' . $this->e($bouton['url']) . '" style="color:' . self::TERRACOTTA . '">' . $this->e($bouton['url']) . '</a></p>';
+            if ($bouton['aide'] !== '') {
+                $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 4px"><tr>'
+                    . '<td style="border-left:3px solid ' . self::OR . ';padding:2px 0 2px 16px;font-family:' . self::SERIF . ';'
+                    . 'font-size:15px;line-height:1.55;color:#5a3a28">' . $this->e($bouton['aide']) . '</td></tr></table>';
+            }
+        }
+        $html .= '</td></tr>';
+
+        // Pied : le VH, le verset de la Traversée, la soirée, puis la confidentialité.
+        $petit = 'font-family:' . self::SERIF . ';font-size:13px;line-height:1.6;color:#b89a7a';
+        $html .= '<tr><td class="pied" align="center" style="padding:34px 36px 6px;text-align:center">'
+            . '<img src="' . $this->e($site . '/img/vh-or.png') . '" width="44" height="38" alt="Églises Vases d\'Honneur" '
+            . 'style="display:block;margin:0 auto 18px;width:44px;height:38px;border:0;color:' . self::CHAMPAGNE . ';font-size:12px">'
+            . '<p style="margin:0 0 6px;font-family:' . self::SERIF . ';font-style:italic;font-size:18px;line-height:1.5;color:' . self::CHAMPAGNE . '">'
+            . $this->e(self::VERSET) . '</p>'
+            . '<p style="margin:0 0 24px;font-family:' . self::SERIF . ';font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:' . self::OR . '">'
+            . $this->e(self::VERSET_REF) . '</p>'
+            . '<p style="margin:0 0 4px;font-family:' . self::SERIF . ';font-size:15px;line-height:1.5;color:' . self::CHAMPAGNE . '">'
+            . $this->e(self::SAISON) . '</p>'
+            . '<p style="margin:0 0 4px;' . $petit . '">' . $this->e(self::DATE_HEURE) . '<br>' . $this->e(self::LIEU) . '</p>'
+            . '<p style="margin:0 0 22px;' . $petit . '"><a href="' . $this->e($site) . '" style="color:#f2cf63;text-decoration:none">'
+            . $this->e($siteAffiche) . '</a></p>'
+            . '<p style="margin:0;font-family:' . self::SERIF . ';font-size:12px;line-height:1.6;color:#8f765e">'
+            . $this->e($this->piedConfidentialite()) . '</p>'
+            . '</td></tr>';
+
+        return $html . '</table></td></tr></table></body></html>';
     }
 
     private function piedConfidentialite(): string

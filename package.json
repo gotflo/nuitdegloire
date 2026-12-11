@@ -12,6 +12,7 @@
     "check-text": "node scripts/check-text.mjs",
     "images": "node scripts/images.mjs",
     "identite": "node scripts/identite.mjs",
+    "courriel-images": "node scripts/courriel-images.mjs",
     "video": "node scripts/video-joie.mjs"
   },
   "dependencies": {

@@ -42,6 +42,8 @@ Les trois sont servies par le site lui-même (Fontsource), sans appel à Google 
 
 Tout se refait avec `npm run identite` (il faut Chrome ou Edge installé).
 
+- **Courriels du covoiturage** : bandeau `public/img/courriel/entete-nuit-de-gloire.jpg` (le logo officiel sur la nuit, avec une lueur dorée) et petit trait `trait.png`, tirés du logo officiel par `npm run courriel-images`. Voir `documentation/covoiturage.md`.
+
 ## Photos
 
 Les photos sont celles de nos cultes, prises dans notre salle : jamais de photos de banque d'images. Elles sont préparées par `npm run images` (WebP en 640, 1200 et 1800 pixels de large) à partir des originaux du site principal. Chaque photo a un texte alternatif qui dit ce qu'on voit.
