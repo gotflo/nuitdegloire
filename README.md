@@ -1,4 +1,4 @@
-# Nuit de Gloire 26-27 · Chicoutimi
+# Nuit de Gloire 26-27, Chicoutimi
 
 Le site de la **Nuit de Gloire** de l'Église Vases d'Honneur Chicoutimi (Assemblée Plénitude d'Amour) : la veillée du **jeudi 31 décembre 2026, dès 21 h, au 70, rue Racine Est**, pour passer de 2026 à 2027 dans la louange et la prière.
 
@@ -47,6 +47,7 @@ Les adresses sont fixes (elles comptent pour le référencement). Les noms affic
 ## Ce qui rend le site vivant
 
 - **Il suit la soirée tout seul.** Avant le 31 à 21 h, il invite. Pendant la soirée, il accueille. À partir du 1er janvier à 4 h, il remercie et renvoie vers l'album et les témoignages. Aucune intervention n'est nécessaire.
+- **La louange en fond** derrière le logo, en haut de l'accueil : une assemblée qui loue, les mains levées, en boucle et au ralenti, aux couleurs de la soirée.
 - **Le compte à rebours** jusqu'à l'ouverture des portes.
 - **L'invitation personnelle.** Un lien comme `/?pour=Marie&de=Paul` affiche un mot écrit à la main sur l'accueil. La page Inviter prépare aussi une image à envoyer.
 - **Le verset pour 2027.** La page s'ouvre à minuit et se recharge seule au bon moment.
@@ -81,6 +82,7 @@ Pour voir le site dans un autre moment de la soirée, ajoute `?phase=avant`, `?p
 | `npm run affiches` | Prépare les affiches à télécharger, leurs vignettes et l'image de partage |
 | `npm run identite` | Refait les fichiers du logo officiel, le logo VH, la photo du pasteur, les icônes et le manifeste |
 | `npm run video` | Refait la vidéo d'ambiance « Une nuit de joie » (il faut ffmpeg) |
+| `npm run video-louange` | Refait la boucle de louange du haut de l'accueil à partir de son plan d'origine (il faut ffmpeg) |
 
 Pour le covoiturage, `node scripts/test-covoiturage.mjs` lance l'essai complet de bout en bout (PHP, MySQL et Mailpit sur l'ordinateur, rien en ligne). Voir [documentation/covoiturage.md](documentation/covoiturage.md#lessai-automatique).
 
@@ -108,7 +110,7 @@ Le fichier `.env` n'est jamais versionné. Le serveur a aussi sa propre configur
 │   ├── api/visite.php       mesure des visites, et api/visites.php, la page privée des chiffres
 │   ├── data/photos.json     lien de l'album photo, modifiable sans rebuild
 │   ├── img/                 photos, logo, image de partage
-│   └── video/               vidéo d'ambiance (en largeur et en hauteur)
+│   └── video/               louange de l'ouverture et vidéo « Une nuit de joie » (en largeur et en hauteur)
 ├── ressources/              fichiers d'origine (logo officiel de la soirée), jamais mis en ligne tels quels
 ├── scripts/                 outils de préparation (images, identité, vidéo, carte, contrôle du texte) et essais du covoiturage et des visites
 ├── server/                  schéma de la base du covoiturage (à importer une fois)
@@ -157,8 +159,8 @@ Les étapes détaillées, la configuration du serveur et la liste de vérificati
 
 - **Des mots humains.** On tutoie, on écrit simplement, comme on parle à l'accueil le dimanche. Pas d'emoji, pas de tiret long, pas de flèche : `npm run check-text` le vérifie avant chaque mise en ligne.
 - **Rien d'inventé.** Aucun témoignage, aucune citation, aucun chiffre qui ne vienne de l'église. Les versets suivent la Louis Segond.
-- **Accessible.** Navigation au clavier, contrastes suffisants, textes alternatifs, et respect du réglage « réduire les animations » : la vidéo reste alors une image fixe et se met en pause d'un clic.
-- **Léger.** Pages statiques, images WebP à la bonne taille, polices réduites aux caractères utiles, vidéo chargée seulement quand on arrive dessus, et plus petite sur téléphone.
+- **Accessible.** Navigation au clavier, contrastes suffisants, textes alternatifs, et respect du réglage « réduire les animations » : les vidéos restent alors des images fixes, et chacune se met en pause d'un clic.
+- **Léger.** Pages statiques, images WebP à la bonne taille, polices réduites aux caractères utiles, vidéos chargées seulement après la page ou quand on arrive dessus, et plus petites sur téléphone.
 - **Respect de la vie privée.** Le site ne dépose aucun cookie (seul PayPal intervient, sur la page de don) et n'utilise aucun outil de mesure extérieur. Il compte lui-même ses visites, en totaux par jour, sans adresse IP ni identifiant, et respecte « Ne pas me suivre » ([visites.md](documentation/visites.md)). Le navigateur garde seulement, sur l'appareil, le prénom de la personne qui invite, les versets déjà tirés et la date de la dernière visite comptée. Le covoiturage n'affiche jamais un courriel ou un téléphone en public, et efface tout le 15 janvier 2027.
 
 ## Documentation détaillée
@@ -173,7 +175,7 @@ Les étapes détaillées, la configuration du serveur et la liste de vérificati
 ## Crédits et droits
 
 - Textes, photos et logo : Église Vases d'Honneur Chicoutimi.
-- Les images d'ambiance (les lampes d'argile, l'idée de tenue posée sur la table, les quatre idées de tenues portées et l'espace des enfants) sont générées par IA avec Figma. Les personnes qu'on y voit n'existent pas.
+- Les images d'ambiance (les lampes d'argile, l'idée de tenue posée sur la table, les quatre idées de tenues portées et l'espace des enfants) sont générées par IA avec Figma, et le plan de louange du haut de l'accueil avec Veo 3.1. Les personnes qu'on y voit n'existent pas.
 - Polices : Gloock, Newsreader et Waiting for the Sunrise, sous licence SIL Open Font License, via [Fontsource](https://fontsource.org).
 - Carte : données © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.
 - Versets : Bible Louis Segond 1910.

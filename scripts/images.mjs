@@ -20,11 +20,9 @@ const CHAUD = [
 // nom de sortie, original, largeurs, zone à découper dans l'original (en pixels), qualité facultative
 // Une photo ne doit jamais être agrandie à l'écran : la largeur demandée est plafonnée à celle de la zone.
 const photos = [
-  // l'arche de « Une famille qui veille » (format 4:5) : un frère prie les yeux fermés, la main sur le cœur (wa-0, choisie par l'église).
-  // Petit fichier (zone de 436 x 545) : la version 960 est agrandie ici avec soin (lanczos puis netteté), plus fine
-  // que l'agrandissement fait par le navigateur sur les écrans très nets. C'est la seule photo agrandie (agrandir: true).
-  { name: 'priere-main-coeur', src: 'wa-0.jpg', zone: { left: 146, top: 0, width: 436, height: 545 },
-    widths: [436, 960], q: 88, chaud: false, net: 0.8, hq: true, agrandir: true },
+  // « Une famille qui veille » : un frère prie les yeux fermés, la main sur le cœur (wa-0, choisie par l'église).
+  // La photo est montrée entière, sans recadrage, comme l'église l'a donnée (format 3:2, avec son bandeau d'affiche en bas).
+  { name: 'priere-main-coeur-v2', src: 'wa-0.jpg', widths: [640, 1152], q: 88, chaud: false, hq: true },
   // Les photos numérotées (17, 20, 22, 25, 26) sont des visuels déjà publiés : une bande d'affiche est incrustée en bas
   // (titre, date et adresse d'une autre soirée). On ne garde que le haut de l'image, au-dessus de la bande et de ses paillettes.
   // Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : on les garde à leur pleine taille, sans jamais les agrandir,

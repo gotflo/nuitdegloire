@@ -11,12 +11,16 @@ const mots = [
 
 // Les affiches officielles, préparées par npm run affiches (public/img/affiches/).
 // Les colonnes de la grille suivent la forme des affiches : elles ont toutes la même hauteur sur une rangée.
+// Une affiche par usage, dans l'ordre de la phrase d'introduction de la section.
 const affiches = [
+  { nom: 'affiche-portrait', zone: 'p', titre: 'Pour un groupe de discussion', format: 'format portrait',
+    l: 1007, h: 1600, vignettes: [360, 720], sizes: '(min-width: 1200px) 17.5rem, (min-width: 720px) 26vw, min(45vw, 17.5rem)',
+    alt: "Affiche de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, à partir de 21 h, avec l'Apôtre Mohammed Sanogo et le pasteur Abraham Andebi. Sous les feux d'artifice, six personnes dansent en tenue terracotta, champagne et or" },
   { nom: 'affiche-verticale', zone: 'v', titre: 'Pour un statut', format: 'format vertical',
-    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 750px) 16rem, 31vw',
+    l: 941, h: 1672, vignettes: [420, 941], sizes: '(min-width: 1200px) 15.6rem, (min-width: 720px) 23vw, min(40vw, 15.6rem)',
     alt: "Affiche verticale de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, sous les feux d'artifice, avec la tenue terracotta, champagne et or" },
   { nom: 'affiche-carree', zone: 'c', titre: 'Pour une publication', format: 'format carré',
-    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 750px) 29rem, 56vw',
+    l: 1254, h: 1254, vignettes: [480, 960], sizes: '(min-width: 1200px) 27.5rem, (min-width: 720px) 41vw, min(90vw, 18rem)',
     alt: "Affiche carrée de la Nuit de Gloire : le 31 décembre, la Traversée des Églises VH 26-27, avec la tenue terracotta, champagne et or" },
 ];
 ---
@@ -123,7 +127,7 @@ const affiches = [
       <div class="pile affiches-tete">
         <p class="repere">Les affiches de la soirée</p>
         <h2 id="titre-affiches">Une affiche à partager.</h2>
-        <p class="chapo">Pour ton statut, une publication ou un groupe de discussion : choisis le format, télécharge l'affiche et partage-la où tu veux.</p>
+        <p class="chapo">Pour un groupe de discussion, ton statut ou une publication : choisis le format, télécharge l'affiche et partage-la où tu veux.</p>
       </div>
       <ul class="affiches-liste">
         {affiches.map((a) => (
@@ -185,32 +189,32 @@ const affiches = [
   .idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(230, 207, 163, 0.14); }
   .idees li { padding: 1rem 0; border-bottom: 1px solid rgba(230, 207, 163, 0.14); font-size: 1.1rem; }
 
-  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (941/1672 = 0,5628 ; 1),
-     donc les deux images ont exactement la même hauteur, sans trou dessous.
-     Partout la verticale et la carrée côte à côte ; sur grand écran, à droite du titre. */
+  /* Les affiches : les colonnes ont la largeur relative de chaque affiche (1007/1600 = 0,6294 ; 941/1672 = 0,5628 ; 1),
+     donc les images d'une même rangée ont exactement la même hauteur, sans trou dessous.
+     Sur téléphone, les deux affiches en hauteur côte à côte et la carrée dessous ; ailleurs, les trois sur une rangée. */
   .affiches-tete { max-width: 40rem; }
   .affiches-liste {
-    list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0; max-width: 46rem;
-    display: grid; gap: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 2.4vw, 2rem); align-items: start;
-    grid-template-columns: minmax(0, 0.5628fr) minmax(0, 1fr);
+    list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0; max-width: 34rem;
+    display: grid; gap: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 2.4vw, 2rem);
+    grid-template-columns: minmax(0, 0.6294fr) minmax(0, 0.5628fr);
   }
-  @media (min-width: 1100px) {
-    .affiches > .cadre { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
-    .affiches-tete { grid-column: 1; grid-row: 1; }
-    .affiches-note { grid-column: 1; grid-row: 2; }
-    .affiches-liste { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; max-width: none; }
+  .affiche-c { grid-column: 1 / -1; width: min(100%, 18rem); }
+  @media (min-width: 720px) {
+    .affiches-liste { max-width: 64rem; grid-template-columns: minmax(0, 0.6294fr) minmax(0, 0.5628fr) minmax(0, 1fr); }
+    .affiche-c { grid-column: auto; width: auto; }
   }
-  .affiche { display: grid; gap: 0.9rem; min-width: 0; }
+  /* un titre sur deux lignes ne décale pas son bouton : les boutons d'une rangée restent alignés en bas */
+  .affiche { display: grid; grid-template-rows: auto 1fr; gap: 0.9rem; min-width: 0; }
   .affiche-cadre { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(42, 24, 16, 0.8), 0 0 0 1px rgba(42, 24, 16, 0.08); transition: transform 0.4s var(--doux), box-shadow 0.4s var(--doux); }
   .affiche-cadre:hover { transform: translateY(-3px); box-shadow: 0 36px 70px -36px rgba(42, 24, 16, 0.9), 0 0 0 1px rgba(42, 24, 16, 0.12); }
   .affiche-cadre:focus-visible { outline: 2px solid var(--terracotta-fonce); outline-offset: 4px; }
   .affiche-cadre img { display: block; width: 100%; height: auto; }
-  .affiche-pied { display: grid; justify-items: start; gap: 0.7rem; }
+  .affiche-pied { display: grid; justify-items: start; align-content: space-between; gap: 0.7rem; }
   .affiche-titre { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.3; }
   .affiche-titre span { display: block; font-weight: 400; font-size: 0.88rem; color: var(--encre-douce); }
   .affiche-btn { min-height: 2.75rem; padding-inline: 1.1rem; max-width: 100%; }
-  /* la colonne de l'affiche verticale est étroite sur téléphone : le bouton prend toute sa largeur */
-  @media (max-width: 559px) { .affiche-v .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
+  /* les colonnes des affiches en hauteur sont étroites sur téléphone : le bouton prend toute leur largeur */
+  @media (max-width: 719px) { :is(.affiche-p, .affiche-v) .affiche-btn { width: 100%; padding-inline: 0.4rem; justify-content: center; } }
   .affiches-note { margin: clamp(1.6rem, 4vw, 2.4rem) 0 0; max-width: 40rem; }
   @media (prefers-reduced-motion: reduce) { .affiche-cadre, .affiche-cadre:hover { transition: none; transform: none; } }
 </style>

@@ -14,7 +14,8 @@
     "affiches": "node scripts/affiches.mjs",
     "identite": "node scripts/identite.mjs",
     "courriel-images": "node scripts/courriel-images.mjs",
-    "video": "node scripts/video-joie.mjs"
+    "video": "node scripts/video-joie.mjs",
+    "video-louange": "node scripts/video-louange.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",

@@ -19,7 +19,7 @@ Le même script refait le calcul à 21 h et à 4 h (attente plafonnée à une he
 
 - Les blocs marqués `.apparait` montent doucement quand ils entrent à l'écran (`src/scripts/reveal.js`).
 - **Filet de sécurité :** si ce script ne s'est pas lancé après 3,5 secondes (réseau coupé, erreur), le `<head>` retire les animations et tout s'affiche.
-- Avec le réglage système « réduire les animations », tout s'affiche directement, la lampe ne vacille plus et la vidéo reste une image fixe.
+- Avec le réglage système « réduire les animations », tout s'affiche directement, la lampe ne vacille plus et les deux vidéos de l'accueil restent des images fixes.
 
 Les éléments dessinés sont des composants : `Lampe.astro` (la lampe d'argile allumée), `Tissus.astro` (les couleurs de la tenue en échantillons de tissu), `TraitMain.astro` (traits tracés à la main), `Veille.astro` (sur grand écran, une flamme descend de 21 h à 1 h à mesure qu'on lit la page).
 
@@ -104,6 +104,17 @@ Les robots sont écartés comme pour les témoignages (champ caché, temps minim
 ## L'album photo
 
 La page `/photos` lit `data/photos.json` à chaque visite (sans cache). Dès qu'une adresse `https://` y est inscrite, le bouton vers l'album apparaît. Le site n'a pas besoin d'être reconstruit.
+
+## La louange de l'ouverture
+
+En haut de l'accueil, derrière le logo. Code `src/scripts/louange.js`, fabrication `scripts/video-louange.mjs` (voir [identite-visuelle.md](identite-visuelle.md#la-louange-de-louverture)).
+
+- L'image fixe s'affiche tout de suite. La vidéo n'est demandée qu'une fois la page chargée, quand le navigateur est libre : elle ne retarde jamais le logo ni le texte.
+- Écran en largeur : la version 1920 x 1080 (5,1 Mo). Écran tenu droit (téléphone, tablette en hauteur) : la version 720 x 1280 (2,8 Mo), recadrée pour ce format.
+- Elle s'arrête quand l'ouverture sort de l'écran ou que l'onglet passe en arrière-plan, et un bouton permet de la mettre en pause.
+- Elle ne démarre pas si l'appareil demande moins d'animations, économise ses données ou a une connexion très lente : l'image fixe reste. Le bouton n'apparaît que si la vidéo joue vraiment.
+- Le texte reste lisible sans boîte derrière lui : un voile léger, plus dense sous l'en-tête, une ellipse sombre qui suit le bloc de texte, et un halo doux couleur de nuit autour des lettres. Les personnes et la lumière restent visibles sur les côtés. En bas, le voile rejoint exactement la couleur de la nuit de la section suivante.
+- Sur la vidéo, la règle des heures du bord gauche passe à l'or avec un halo ; plus bas, elle reprend son terracotta.
 
 ## La vidéo « Une nuit de joie »
 

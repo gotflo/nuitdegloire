@@ -41,7 +41,12 @@ const idees = [
   <Veille />
 
   <!-- ============ OUVERTURE ============ -->
-  <section class="ouverture nuit lueur" aria-labelledby="titre-nuit" data-veille="21 h">
+  <section class="ouverture nuit lueur" aria-labelledby="titre-nuit" data-veille="21 h" data-louange>
+    <!-- louange en fond, une assemblée en or et terracotta au ralenti (scripts/video-louange.mjs) : l'image fixe d'abord, la vidéo après la page -->
+    <div class="ouverture-fond" aria-hidden="true">
+      <video class="ouverture-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+             data-src-large="/video/nuit-de-gloire-louange-v1-1080.mp4" data-src-haute="/video/nuit-de-gloire-louange-v1-portrait.mp4"></video>
+    </div>
     <div class="ouverture-grille cadre">
       <div class="ouverture-texte">
         <p class="mot-perso main" data-perso hidden></p>
@@ -91,11 +96,12 @@ const idees = [
       <div><dt>Où</dt><dd><a href="/comment-se-rendre">70, rue Racine Est, Chicoutimi</a></dd><dd class="reperes-plus only-avant">Pas de voiture ? <a href="/covoiturage">Trouve un covoiturage</a></dd></div>
       <div><dt>Entrée</dt><dd>Libre, sans billet ni inscription</dd></div>
     </dl>
+    <button class="pause-video louange-pause" type="button" data-louange-pause hidden>Arrêter la vidéo</button>
   </section>
 
   <!-- ============ AU MILIEU DE LA NUIT ============ -->
   <section class="bloc nuit-2" aria-labelledby="titre-milieu" data-veille="22 h">
-    <div class="cadre grille-2 decale-inverse milieu">
+    <div class="cadre grille-2 milieu">
       <div class="pile-l">
         <p class="repere apparait">La Nuit de Gloire</p>
         <h2 id="titre-milieu" class="apparait" data-delai="1">Une famille qui veille, et une place pour toi.</h2>
@@ -116,10 +122,10 @@ const idees = [
         </blockquote>
       </div>
       <figure class="milieu-photo apparait" data-delai="2">
-        <div class="photo photo-arche">
-          <img src="/img/priere-main-coeur-960.webp" srcset="/img/priere-main-coeur-436.webp 436w, /img/priere-main-coeur-960.webp 960w"
-               sizes="(min-width: 900px) 34vw, min(92vw, 28rem)" width="960" height="1200" loading="lazy" decoding="async"
-               alt="Pendant un culte, un frère en veston bleu prie les yeux fermés, la main posée sur le cœur" />
+        <div class="photo">
+          <img src="/img/priere-main-coeur-v2-1152.webp" srcset="/img/priere-main-coeur-v2-640.webp 640w, /img/priere-main-coeur-v2-1152.webp 1152w"
+               sizes="(min-width: 900px) min(36rem, 44vw), min(92vw, 36rem)" width="1152" height="768" loading="lazy" decoding="async"
+               alt="Pendant un culte, un frère en veston bleu prie les yeux fermés, la main posée sur le cœur, assis à côté d'une sœur. En bas, le bandeau de l'affiche de la Traversée 25-26" />
         </div>
         <figcaption class="legende">la main sur le cœur, pour dire merci à Dieu</figcaption>
       </figure>
@@ -243,7 +249,7 @@ const idees = [
       </blockquote>
       <p class="legende joie-legende apparait" data-delai="3">nos cultes</p>
     </div>
-    <button class="joie-pause" type="button" data-joie-pause hidden>Mettre en pause</button>
+    <button class="pause-video joie-pause" type="button" data-joie-pause hidden>Mettre en pause</button>
   </section>
 
   <!-- ============ LES COULEURS ============ -->
@@ -435,7 +441,9 @@ const idees = [
     el.hidden = false;
   }
 
+  import { mountLouange } from '../scripts/louange.js';
   import { mountJoie } from '../scripts/joie.js';
+  mountLouange();
   mountJoie();
 </script>
 
@@ -446,9 +454,58 @@ const idees = [
 
   /* ---------- Ouverture ---------- */
   /* l'ouverture est centrée sur le logo officiel ; une lueur dorée derrière lui tient lieu de lampe */
-  .ouverture { --lx: 50%; --ly: 42%; position: relative; overflow: hidden; padding: clamp(5.5rem, 14svh, 8.5rem) var(--bord) clamp(2rem, 5svh, 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .ouverture { --lx: 50%; --ly: 42%; position: relative; isolation: isolate; overflow: hidden; padding: clamp(5.5rem, 14svh, 8.5rem) var(--bord) clamp(2rem, 5svh, 4rem); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  /* La louange en fond, sous la lueur du logo, sur la hauteur du premier écran seulement : l'ouverture est
+     souvent plus haute (repères, texte sur téléphone), et la vidéo y serait trop agrandie et rognée sur les côtés.
+     Ce voile-ci reste léger : plus sombre sous l'en-tête, puis en bas, où il rejoint exactement la couleur de la nuit.
+     Le centre est calmé par l'ellipse qui suit le bloc de texte (plus bas) : les personnes et la lumière
+     restent visibles sur les côtés. */
+  .ouverture-fond {
+    position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; z-index: -1;
+    background: var(--nuit) url('/img/louange-poster-v1.webp') center / cover no-repeat;
+  }
+  .ouverture-fond::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(26, 14, 9, 0.74) 0%, rgba(26, 14, 9, 0.3) 20%, rgba(41, 23, 15, 0.14) 56%, rgba(41, 23, 15, 0.8) 86%, var(--nuit) 100%),
+      rgba(26, 14, 9, 0.18);
+  }
+  /* sur grand écran, la règle des heures (Veille) passe sur le bord gauche : la vidéo s'y assombrit un peu */
+  @media (min-width: 1280px) {
+    .ouverture-fond::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(26, 14, 9, 0.78), rgba(26, 14, 9, 0.56) 5rem, rgba(26, 14, 9, 0) 13rem);
+    }
+  }
+  .ouverture-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 1.6s var(--doux); }
+  .ouverture-video.joue { opacity: 1; }
+  /* écran tenu droit : la vidéo et l'image fixe en hauteur, calées en haut (une tablette en rogne le bas, pas les mains levées),
+     et un voile plus dense sous l'en-tête, où les lumières de la salle sont les plus vives */
+  @media (max-aspect-ratio: 1/1) {
+    .ouverture-fond { background-image: url('/img/louange-poster-portrait-v1.webp'); background-position: center top; }
+    .ouverture-video { object-position: center top; }
+    .ouverture-fond::after {
+      background:
+        linear-gradient(180deg, rgba(26, 14, 9, 0.8) 0%, rgba(26, 14, 9, 0.46) 22%, rgba(41, 23, 15, 0.14) 50%, rgba(41, 23, 15, 0.84) 88%, var(--nuit) 100%),
+        rgba(26, 14, 9, 0.12);
+    }
+  }
+  .louange-pause { bottom: 0.7rem; }
   .ouverture-grille { display: grid; width: 100%; justify-items: center; text-align: center; }
-  .ouverture-texte { --ecart: clamp(1rem, 2.6svh, 1.5rem); display: grid; gap: var(--ecart); justify-items: center; width: 100%; max-width: 52rem; }
+  .ouverture-texte { --ecart: clamp(1rem, 2.6svh, 1.5rem); position: relative; display: grid; gap: var(--ecart); justify-items: center; width: 100%; max-width: 52rem; }
+  /* Une ellipse sombre suit le bloc de texte, quelle que soit sa hauteur, sans dessiner de boîte.
+     Les lettres ont en plus un halo doux couleur de nuit, qui éteint les reflets juste derrière elles
+     (les boutons pleins n'en ont pas besoin). */
+  .ouverture-texte::before {
+    content: ''; position: absolute; z-index: -1; inset: -22% -18%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(26, 14, 9, 0.58), rgba(26, 14, 9, 0.48) 50%, rgba(26, 14, 9, 0.24) 80%, rgba(26, 14, 9, 0));
+  }
+  .ouverture-texte, .reperes { text-shadow: 0 0 0.5em rgba(26, 14, 9, 0.8), 0 0 1.4em rgba(26, 14, 9, 0.6); }
+  .ouverture-texte .btn:not(.btn-trait) { text-shadow: none; }
+  .ouverture .repere { color: var(--or-vif); font-weight: 620; letter-spacing: 0.2em; }
+  /* le bouton secondaire en verre : il se lit sur la vidéo comme sur la nuit */
+  .ouverture-texte .btn-trait { background: rgba(41, 23, 15, 0.42); border-color: rgba(230, 207, 163, 0.5); backdrop-filter: blur(8px); }
+  .ouverture-texte .btn-trait:hover { background: rgba(230, 207, 163, 0.14); border-color: var(--champagne); }
   .ouverture-texte > div { display: grid; gap: var(--ecart); justify-items: center; }
   .ouverture-texte .chapo { margin-inline: auto; max-width: 44rem; }
   .ouverture-texte .actions { justify-content: center; }
@@ -468,11 +525,12 @@ const idees = [
   /* ---------- Au milieu de la nuit ---------- */
   .milieu { align-items: center; }
   .milieu-photo { margin: 0; }
-  .milieu-photo .photo { aspect-ratio: 4 / 5; }
-  /* sur tablette, l'arche ne remplit pas tout l'écran (et la photo n'est jamais agrandie) */
-  @media (max-width: 899px) { .milieu-photo { max-width: 28rem; } }
+  /* la photo est montrée entière, dans ses proportions d'origine (3:2), sans le voile sombre du bas des autres photos,
+     qui cacherait son bandeau ; 36rem au plus, pour qu'elle ne soit jamais agrandie sur un écran très net */
+  .milieu-photo { max-width: 36rem; }
+  .milieu-photo .photo { aspect-ratio: 3 / 2; border-radius: 1.1rem; box-shadow: 0 26px 60px -34px rgba(0, 0, 0, 0.7); }
+  .milieu-photo .photo::after { background: radial-gradient(120% 80% at 30% 20%, rgba(242, 207, 99, 0.12), transparent 60%); }
   .milieu .verset { margin-top: 2rem; }
-  @media (min-width: 900px) { .milieu-photo { margin-top: 4rem; } }
 
   .verset { margin: 0; padding-left: 1.4rem; border-left: 2px solid var(--terracotta); max-width: 32rem; }
   .verset p { font-style: italic; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.35; margin-bottom: 0.6rem; }
@@ -509,16 +567,17 @@ const idees = [
   .joie h2 { max-width: 13ch; color: var(--papier); text-shadow: 0 2px 28px rgba(22, 12, 8, 0.55); }
   .joie .verset { margin-top: 1.6rem; }
   .joie-legende { margin-top: 1.4rem; }
-  .joie-pause {
-    position: absolute; right: var(--bord); bottom: clamp(1rem, 3vw, 1.6rem);
+  .joie-pause { bottom: clamp(1rem, 3vw, 1.6rem); }
+  .pause-video {
+    position: absolute; right: var(--bord); z-index: 2;
     font: 500 0.8rem/1 var(--f-texte); letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--champagne); background: rgba(22, 12, 8, 0.55);
     border: 1px solid rgba(230, 207, 163, 0.35); border-radius: 999px;
     padding: 0.55rem 0.95rem; cursor: pointer; backdrop-filter: blur(6px);
     transition: border-color 0.3s var(--doux), background 0.3s var(--doux);
   }
-  .joie-pause:hover { border-color: var(--champagne); background: rgba(192, 92, 51, 0.45); }
-  .joie-pause[hidden] { display: none; }
+  .pause-video:hover { border-color: var(--champagne); background: rgba(192, 92, 51, 0.45); }
+  .pause-video[hidden] { display: none; }
   @media (max-width: 640px) {
     .joie-pause { top: 1rem; bottom: auto; }
   }

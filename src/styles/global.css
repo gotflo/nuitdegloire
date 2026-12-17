@@ -209,7 +209,6 @@ strong, b { font-weight: 620; }
   background: linear-gradient(180deg, rgba(22, 12, 8, 0) 45%, rgba(22, 12, 8, 0.45)), radial-gradient(120% 80% at 30% 20%, rgba(242, 207, 99, 0.12), transparent 60%);
   mix-blend-mode: multiply;
 }
-.photo-arche { border-radius: 999px 999px 6px 6px; }
 .legende { font-family: var(--f-main); font-size: 1.45rem; line-height: 1.1; text-wrap: balance; margin-top: 0.7rem; color: var(--or); transform: rotate(-1.5deg); transform-origin: left; }
 .papier .legende { color: var(--terracotta-fonce); }
 /* photo de page (album, témoignages, dons) : petits fichiers d'origine, donc 34rem de large au plus */

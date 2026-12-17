@@ -44,10 +44,11 @@ Tout cela se refait avec `npm run identite`.
 
 ## Les affiches
 
-Les affiches officielles de la soirée (feux d'artifice, horloge et la tenue terracotta, champagne et or). Deux sont en ligne :
+Les affiches officielles de la soirée (feux d'artifice, horloge et la tenue terracotta, champagne et or). Trois sont en ligne, une par usage :
 
 | Affiche | Original (dans `_photos-sources/affiches/`) | En ligne (`public/img/affiches/`) |
 | --- | --- | --- |
+| En portrait, avec l'heure (à partir de 21 h), l'Apôtre Mohammed Sanogo et le pasteur Abraham Andebi, pour un groupe de discussion | `affiche-portrait.jpg`, 1007 x 1600, reçue par WhatsApp le 14 décembre 2026 | `affiche-portrait.jpg`, vignettes `-360` et `-720` |
 | Verticale, pour un statut | `affiche-9x16.png`, 941 x 1672 | `affiche-verticale.jpg`, vignettes `-420` et `-941` |
 | Carrée « Save the date », pour une publication | `affiche-carre.png`, 1254 x 1254 | `affiche-carree.jpg`, vignettes `-480` et `-960` |
 
@@ -56,15 +57,15 @@ Deux autres affiches reçues ne sont pas en ligne :
 - l'horizontale (`affiche-16x9.png`, 1672 x 941) dit « Dressing code » là où les autres disent « Dress code » ;
 - la carrée avec l'adresse de l'église (`affiche-chicoutimi.png`) porte le titre « Nuit de Gloine ».
 
-Si une version corrigée arrive, l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`, sous un nom nouveau, et revoir la grille de la section (elle est faite pour deux affiches).
+Si une version corrigée arrive, l'ajouter au tableau `affiches` de `scripts/affiches.mjs` et de `src/pages/inviter.astro`, sous un nom nouveau, et revoir la grille de la section. Elle est faite pour ces trois affiches : sur une rangée, la largeur de chaque colonne suit la forme de son affiche, pour qu'elles aient toutes la même hauteur ; sur téléphone, les deux affiches en hauteur côte à côte et la carrée dessous.
 
 `npm run affiches` en tire :
 
-- le fichier à télécharger, en JPEG pleine taille (environ 650 Ko, dix fois moins que le PNG, sans différence visible) ;
+- le fichier à télécharger, en JPEG pleine taille (environ 650 Ko, dix fois moins que le PNG, sans différence visible). L'affiche en portrait, arrivée déjà en JPEG, est copiée telle quelle : la compresser une seconde fois la rendrait moins nette ;
 - deux vignettes WebP pour la section « Une affiche à partager » de la page Inviter quelqu'un (`/inviter#affiches`, tableau `affiches` en haut de `src/pages/inviter.astro`). Leurs largeurs suivent la place réelle de chaque affiche dans la grille, écrans haute définition compris. L'accueil y renvoie depuis « Une lampe en allume une autre » ;
 - l'**image de partage** (`public/img/partage-nuit-de-gloire-v4.jpg`, 1200 x 630) : l'affiche carrée « Save the date » entière au centre, sur la même affiche floutée et assombrie pour remplir les côtés. C'est elle qui s'affiche quand un lien est partagé sur Facebook, Messenger, WhatsApp ou par texto.
 
-Les originaux PNG ne sont jamais déposés dans `public/` ni dans git. Si une affiche change, la remplacer dans `_photos-sources/affiches/`, changer son nom en ligne (règle du CDN, voir [mise-en-ligne.md](mise-en-ligne.md#remplacer-une-image-ou-une-vidéo--changer-son-nom)) et relancer la commande.
+Les originaux ne sont jamais déposés dans `public/` ni dans git. Si une affiche change, la remplacer dans `_photos-sources/affiches/`, changer son nom en ligne (règle du CDN, voir [mise-en-ligne.md](mise-en-ligne.md#remplacer-une-image-ou-une-vidéo--changer-son-nom)) et relancer la commande.
 
 - **Courriels du covoiturage** : bandeau `public/img/courriel/entete-nuit-de-gloire.jpg` (le logo officiel sur la nuit, avec une lueur dorée) et petit trait `trait.png`, tirés du logo officiel par `npm run courriel-images`. Voir `documentation/covoiturage.md`.
 
@@ -75,13 +76,13 @@ Les photos sont celles de nos cultes : jamais de photos de banque d'images. Les 
 Pour qu'une photo reste nette, elle ne doit jamais être agrandie à l'écran. Deux règles en découlent :
 
 - toujours partir des originaux, jamais d'une image déjà réduite ou d'une capture ;
-- si le cadre n'a pas la forme de la photo (l'arche de l'accueil est en hauteur, la photo en largeur), découper la photo dans l'original avec une `zone` dans `scripts/images.mjs`, au lieu de laisser le navigateur la rogner et l'agrandir.
+- si le cadre n'a pas la forme de la photo (un cadre en hauteur pour une photo en largeur), découper la photo dans l'original avec une `zone` dans `scripts/images.mjs`, au lieu de laisser le navigateur la rogner et l'agrandir.
 
 Où sont les photos :
 
 | Cadre | Fichiers | Original |
 | --- | --- | --- |
-| L'arche de « Une famille qui veille » (accueil, format 4:5), « la main sur le cœur, pour dire merci à Dieu » | `priere-main-coeur-436/960.webp` | `wa-0.jpg` |
+| « Une famille qui veille » (accueil, photo entière en 3:2), « la main sur le cœur, pour dire merci à Dieu » | `priere-main-coeur-v2-640/1152.webp` | `wa-0.jpg` |
 | « on loue » (bande de la Traversée, 4:3) | `culte-louange-v3-480/720.webp` | `22.jpg` |
 | « on prie » | `culte-priere-v4-480/720.webp` | `wa-7.jpg` |
 | « on se réjouit » | `culte-joie-v3-480/720.webp` | `26.jpg` |
@@ -96,11 +97,11 @@ Où sont les photos :
 
 Le tableau `cultes` en haut de `src/pages/index.astro` porte les légendes et les textes alternatifs de la bande.
 
-Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`). Les photos choisies par l'église (numérotées et `wa-`) gardent leurs couleurs d'origine. La photo de l'arche est la seule agrandie par le script (version 960, agrandie avec soin puis légère netteté), parce que l'arche s'affiche plus grand que son petit fichier.
+Le décor de la salle sur ces photos est bleu et blanc, avec parfois des projecteurs violets. `scripts/images.mjs` les réchauffe légèrement (un peu plus de rouge, un peu moins de bleu) pour qu'elles s'accordent au terracotta et à l'or, puis le site ajoute son propre filtre (`.photo img`). Les photos choisies par l'église (numérotées et `wa-`) gardent leurs couleurs d'origine.
 
 À la demande de l'église, la vidéo « Une nuit de joie » reprend les photos choisies (la louange, la prière, la danse, l'accolade, l'agapè, le groupe), en mouvement. Chaque photo reçue sert au moins une fois sur le site ; le prédicateur en violet apparaît sur deux photos, une seule est gardée (dans la vidéo).
 
-Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`, et les images reçues par WhatsApp rangées sous les noms `wa-0.jpg` à `wa-10.jpg`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes, et ne montre jamais la bande. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, cinq photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (numéro de version suivant).
+Les photos numérotées (`1.jpg` à `36.jpg`) portent, incrustée en bas, la bande d'affiche d'autres soirées (« Contemplation & Célébration 04 JAN », « La Nuit de la Traversée 2025 »). Seules celles choisies par l'église servent (`17`, `20`, `22`, `25`, `26`, et les images reçues par WhatsApp rangées sous les noms `wa-0.jpg` à `wa-10.jpg`) : `scripts/images.mjs` n'en garde que le haut, au-dessus de la bande et de ses paillettes. Une seule exception, à la demande de l'église : la photo de la main sur le cœur (`wa-0.jpg`) est montrée entière, avec sa bande, sans recadrage ni voile sombre en bas. Ce sont de petits fichiers (1152 x 768, ou 648 x 971) : ils sont gardés à leur pleine taille avec une compression douce, et le site les affiche à une taille qui reste nette sur les écrans très nets (bande de trois photos, cinq photos de taille modeste sous le fil). Si les originaux de l'appareil photo arrivent, il suffit de les ranger dans `_photos-sources/photos/`, de changer `src` et `zone` dans le script, d'ajouter des largeurs et de renommer les fichiers (numéro de version suivant).
 
 Les images d'ambiance font exception. Elles sont générées par IA avec Figma, dans le fichier « Nuit de Gloire 26-27, visuels » :
 
@@ -110,6 +111,26 @@ Les images d'ambiance font exception. Elles sont générées par IA avec Figma, 
 - l'espace préparé pour les enfants (accueil, « Une place rien que pour eux ») : `public/img/espace-enfants-*.webp`.
 
 Les personnes de ces images n'existent pas. Le site ne les présente jamais comme des membres de l'église, et n'affiche aucune mention sur la façon dont elles ont été faites. Les légendes et les textes alternatifs sont dans le tableau `idees` en haut de `src/pages/index.astro`.
+
+## La louange de l'ouverture
+
+En haut de l'accueil, derrière le logo officiel : une assemblée en tenues or, champagne et terracotta, les mains levées vers les lumières, au ralenti. Une boucle de 14 secondes, sans son.
+
+Le plan d'origine (8 secondes, 1920 x 1080) a été généré avec Veo 3.1 : l'église n'avait pas encore d'extrait filmé. Les personnes qu'on y voit n'existent pas, et le site ne les présente jamais comme des membres de l'église. Il est rangé dans `_photos-sources/videos/louange-01.mp4`, hors de git. Le jour où l'église aura de vrais extraits filmés aux cultes, ils prendront sa place.
+
+`scripts/video-louange.mjs` en fait la boucle :
+
+- **La boucle** : le plan est joué à l'endroit puis à l'envers, la caméra avance puis recule, et la fin rejoint le début sans saut. La première seconde, où un bras passe vite devant la caméra, est laissée de côté. La boucle commence sur les visages qui chantent, qui servent aussi d'image fixe.
+- **L'étalonnage « nuit »** : plus sombre et plus profond que le plan d'origine, les oranges un peu moins saturés, les hautes lumières sur le champagne, les noirs vers le brun de la nuit du site, les ombres chaudes pour garder aux peaux leur couleur. Essayé contre l'or chaud d'origine et un virage terracotta et champagne : c'est lui qui garde le texte le plus lisible et le logo le plus net.
+- **Un léger débruitage** retire le grain du plan, qui pèse lourd sans se voir derrière le voile.
+- **Le texte reste lisible** (dans `src/pages/index.astro`) sans boîte derrière lui : un voile léger, une ellipse sombre qui suit le bloc de texte, un halo doux couleur de nuit autour des lettres, le sur-titre en or vif et le bouton secondaire en verre. Chaque texte passe le contraste AA, même à l'instant le plus clair de la boucle.
+
+Deux versions, chacune avec son image fixe :
+
+- en largeur, 1920 x 1080, pour les écrans en largeur : `public/video/nuit-de-gloire-louange-v1-1080.mp4` (5,1 Mo), image fixe `public/img/louange-poster-v1.webp` (101 Ko) ;
+- en hauteur, 720 x 1280, pour les écrans tenus droits (téléphones, tablettes en hauteur) : `public/video/nuit-de-gloire-louange-v1-portrait.mp4` (2,8 Mo), image fixe `public/img/louange-poster-portrait-v1.webp` (54 Ko). Elle est recadrée dans le plan en largeur, sur les mains levées puis sur la femme qui chante.
+
+Elle se refait avec `npm run video-louange` (il faut ffmpeg, environ 15 secondes). Pour changer l'étalonnage, modifier `TEINTE` au début du script, puis refaire la vidéo sous un nouveau numéro de version (`-v2`), et changer les noms dans `src/pages/index.astro`.
 
 ## La vidéo « Une nuit de joie »
 
