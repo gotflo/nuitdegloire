@@ -6,8 +6,9 @@ const { active = '' } = Astro.props;
 
 // la barre du haut : les pages qu'on cherche le plus, l'invitation a son propre bouton
 // (le covoiturage est dans le menu, et l'Itinéraire y mène)
-const barre = pages.filter((p) => !['inviter', 'verset', 'covoiturage'].includes(p.id));
+const barre = pages.filter((p) => !['inviter', 'jyserai', 'verset', 'covoiturage'].includes(p.id));
 const inviter = page('inviter');
+const jyserai = page('jyserai');
 const album = page('photos');
 // après la soirée, un mot en haut des pages qui ne s'adaptent pas d'elles-mêmes
 const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(active);
@@ -35,6 +36,7 @@ const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(
       </ul>
     </nav>
 
+    <a class="btn btn-trait entete-jyserai hide-apres" href={jyserai.href} aria-current={active === 'jyserai' ? 'page' : undefined}>{jyserai.label}</a>
     <a class="btn btn-or entete-cta hide-apres" href={inviter.href} aria-current={active === 'inviter' ? 'page' : undefined}>{inviter.label}</a>
     <a class="btn btn-or entete-cta only-apres" href={album.href} aria-current={active === 'photos' ? 'page' : undefined}>{album.label}</a>
 
@@ -105,7 +107,20 @@ const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(
   .nav-large a:hover::after, .nav-large a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
   :global(html[data-haut='papier']) .entete:not(.defile):not(.menu-ouvert) .nav-large a::after { background: var(--terracotta); }
 
-  .entete-cta { min-height: 2.6rem; padding: 0.55rem 1rem; font-size: 0.95rem; display: none; }
+  .entete-cta { min-height: 2.6rem; padding: 0.55rem 1rem; font-size: 0.95rem; white-space: nowrap; display: none; }
+
+  /* en contour : l'invitation garde le seul bouton plein. Celui-ci reste visible sur téléphone, où l'invitation est dans la barre du bas */
+  .entete-jyserai { min-height: 2.75rem; padding: 0.5rem 1rem; font-size: 0.95rem; white-space: nowrap; flex: none; }
+  .entete-jyserai[aria-current='page'] { border-color: var(--or); color: var(--or-vif); }
+  @media (min-width: 640px) { .entete-jyserai { min-height: 2.6rem; margin-right: -0.6rem; } }
+  @media (max-width: 479px) {
+    .entete-barre { gap: 0.6rem; }
+    .marque { gap: 0.5rem; }
+    .marque-vh, :global(.entete.defile) .marque-vh { height: 1.9rem; }
+    .marque-logo, :global(.entete.defile) .marque-logo { height: 2.3rem; padding-left: 0; border-left: 0; }
+    .entete-jyserai { padding-inline: 0.75rem; font-size: 0.92rem; }
+  }
+  @media (max-width: 350px) { .entete-barre { gap: 0.35rem; } .marque-logo, :global(.entete.defile) .marque-logo { height: 1.95rem; } }
 
   .menu-bouton {
     display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 0.2rem 0.4rem 0.6rem;
@@ -119,6 +134,7 @@ const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(
 
   @media (min-width: 640px) { .entete-cta { display: inline-flex; } }
   @media (min-width: 1180px) { .nav-large { display: block; } }
+  @media (min-width: 1180px) and (max-width: 1399px) { .entete-barre { gap: 1rem; } .nav-large ul { gap: 1.1rem; } .entete-jyserai { margin-right: -0.3rem; } }
   /* le mot « Menu » reste lu par les lecteurs d'écran, seul le pictogramme s'affiche */
   @media (max-width: 439px), (min-width: 1180px) {
     .menu-bouton { padding-inline: 0.5rem 0.1rem; min-width: 2.75rem; justify-content: center; }
@@ -143,6 +159,7 @@ const avisApres = !['accueil', 'photos', 'temoignages', 'covoiturage'].includes(
     .menu-plein.ouvre .sommaire li:nth-child(7) { animation-delay: 0.24s; }
     .menu-plein.ouvre .sommaire li:nth-child(8) { animation-delay: 0.28s; }
     .menu-plein.ouvre .sommaire li:nth-child(9) { animation-delay: 0.32s; }
+    .menu-plein.ouvre .sommaire li:nth-child(10) { animation-delay: 0.36s; }
   }
   @keyframes menu-ouvre { from { opacity: 0; } }
   @keyframes menu-ligne { from { opacity: 0; transform: translateY(10px); } }

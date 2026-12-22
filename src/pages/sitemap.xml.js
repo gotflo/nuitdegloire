@@ -5,6 +5,7 @@ const pages = [
   { path: '/comment-se-rendre', priority: '0.9' },
   { path: '/covoiturage', priority: '0.7' },
   { path: '/inviter', priority: '0.8' },
+  { path: '/jy-serai', priority: '0.8' },
   { path: '/temoignages', priority: '0.7' },
   { path: '/faire-un-don', priority: '0.6' },
   { path: '/photos', priority: '0.5' },

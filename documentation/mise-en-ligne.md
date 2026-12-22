@@ -90,7 +90,7 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 
 | Vérification | Attendu |
 | --- | --- |
-| Les pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/covoiturage`, `/mon-covoiturage`, `/inviter`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`, `/confidentialite`) | 200 |
+| Les pages (`/`, `/infos-pratiques`, `/comment-se-rendre`, `/covoiturage`, `/mon-covoiturage`, `/inviter`, `/jy-serai`, `/temoignages`, `/faire-un-don`, `/photos`, `/mon-verset`, `/confidentialite`) | 200 |
 | `/infos-pratiques.html` | redirection 301 vers `/infos-pratiques` |
 | Une adresse inexistante | page 404 |
 | `http://...` | redirection vers `https://` |
@@ -111,7 +111,7 @@ Seul `public_html/nuitdegloire/data/photos.json` est à modifier, directement su
 Avec `curl`, par exemple :
 
 ```bash
-for p in / /infos-pratiques /comment-se-rendre /covoiturage /mon-covoiturage /inviter /temoignages /faire-un-don /photos /mon-verset /confidentialite; do
+for p in / /infos-pratiques /comment-se-rendre /covoiturage /mon-covoiturage /inviter /jy-serai /temoignages /faire-un-don /photos /mon-verset /confidentialite; do
   curl -s -o /dev/null -w "%{http_code} $p\n" "https://nuitdegloire.vasesdhonneurchicoutimi.org$p"
 done
 ```

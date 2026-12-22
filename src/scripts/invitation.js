@@ -141,14 +141,14 @@ function lignes(ctx, texte, largeur) {
 }
 
 // Réduit la police jusqu'à ce que le texte tienne sur une ligne.
-function ajuste(ctx, texte, base, min, police, largeur) {
+export function ajuste(ctx, texte, base, min, police, largeur) {
   let t = base;
   ctx.font = police(t);
   while (ctx.measureText(texte).width > largeur && t > min) { t -= 2; ctx.font = police(t); }
 }
 
 // le logo officiel, servi par le site lui-même (même origine : l'image reste exportable)
-async function chargerLogo() {
+export async function chargerLogo() {
   const img = new Image();
   img.src = '/img/logo-nuit-de-gloire-1280.webp';
   await img.decode();

@@ -1,0 +1,135 @@
+---
+import Page from '../layouts/Page.astro';
+import { eventJsonLd, breadcrumbJsonLd } from '../data/seo.js';
+import { page } from '../data/pages.js';
+const { label } = page('jyserai');
+---
+<Page
+  title="J'y serai | Nuit de Gloire 26-27 à Chicoutimi"
+  description="Mets ta photo dans le visuel « J'y serai » de la Nuit de Gloire, le 31 décembre à Chicoutimi, puis enregistre-le ou partage-le pour inviter du monde."
+  active="jyserai"
+  jsonLd={[eventJsonLd(), breadcrumbJsonLd([{ name: label, path: '/jy-serai' }])]}
+>
+  <header class="tete-page nuit lueur" style="--lx: 78%; --ly: 45%">
+    <div class="cadre">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
+      <p class="repere">Ta photo, notre nuit</p>
+      <h1><span class="only-avant">Dis-leur que tu y seras.</span><span class="only-pendant">Dis-leur que tu y es.</span><span class="only-apres">Dis-leur que tu y étais.</span></h1>
+      <p class="chapo">Ajoute ta photo, place-la dans l'arche, puis mets l'image en statut ou envoie-la à ceux que tu aimerais voir avec nous.</p>
+    </div>
+  </header>
+
+  <section class="bloc papier" aria-label="Préparer ton visuel" data-jyserai>
+    <div class="cadre visuel-grille">
+      <div class="scene" data-scene>
+        <canvas data-visuel width="1080" height="1350" role="img" aria-label="Aperçu de ton visuel J'y serai pour la Nuit de Gloire"></canvas>
+        <div class="scene-arche" data-cadre>
+          <button type="button" class="scene-ajout" data-choisir data-ouvrir>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z" /><circle cx="12" cy="13.3" r="3.3" /></svg>
+            <span>Ajouter ma photo</span>
+          </button>
+          <div class="scene-prise" data-prise tabindex="0" role="group" aria-label="Cadrage de ta photo : glisse pour la déplacer, ou utilise les touches fléchées du clavier" hidden></div>
+        </div>
+      </div>
+
+      <div class="reglages pile-l">
+        <input type="file" accept="image/*" data-fichier hidden />
+
+        <div data-avec-photo hidden>
+          <label class="etiquette" for="jys-zoom">Taille de la photo</label>
+          <input class="zoom" id="jys-zoom" type="range" min="1" max="4" step="0.01" value="1" data-zoom />
+          <p class="petit aide">Glisse la photo dans l'arche pour la placer.</p>
+          <div class="actions reglages-photo">
+            <button type="button" class="btn btn-trait" data-ouvrir>Changer de photo</button>
+            <button type="button" class="btn btn-trait" data-recentrer>Recentrer</button>
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="jys-prenom">Ton prénom (si tu veux)</label>
+          <input id="jys-prenom" type="text" autocomplete="given-name" maxlength="30" data-prenom />
+        </div>
+
+        <fieldset class="formats">
+          <legend class="etiquette">Le format</legend>
+          <label class="format"><input type="radio" name="format" value="publication" checked /><span>Publication</span></label>
+          <label class="format"><input type="radio" name="format" value="statut" /><span>Statut</span></label>
+        </fieldset>
+
+        <div class="envoyer" data-avec-photo hidden>
+          <p class="etiquette">L'envoyer</p>
+          <div class="actions">
+            <button type="button" class="btn" data-partager hidden>Partager</button>
+            <a class="btn" data-lien="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-trait" data-lien="sms" href="#">Texto</a>
+            <a class="btn btn-trait" data-lien="courriel" href="#">Courriel</a>
+            <a class="btn btn-trait" data-lien="messenger" href="#" target="_blank" rel="noopener" hidden>Messenger</a>
+          </div>
+          <div class="actions envoyer-plus">
+            <button type="button" class="btn btn-trait" data-copier>Copier le message</button>
+            <button type="button" class="btn btn-trait" data-enregistrer>Enregistrer l'image</button>
+          </div>
+          <p class="petit aide envoyer-aide"><span data-aide-partage hidden>Partager envoie ton image avec le message. </span>WhatsApp, Texto et Courriel ouvrent le message déjà écrit : enregistre ton image et joins-la.</p>
+        </div>
+
+        <p class="etat main" data-etat aria-live="polite"></p>
+      </div>
+    </div>
+
+    <dialog class="apercu" data-apercu aria-labelledby="titre-apercu">
+      <p id="titre-apercu">Garde le doigt appuyé sur l'image pour l'enregistrer.</p>
+      <img alt="Ton visuel J'y serai, prêt à enregistrer" />
+      <button type="button" class="btn" data-fermer>Fermer</button>
+    </dialog>
+  </section>
+</Page>
+
+<script>
+  import { mountJySerai } from '../scripts/jy-serai.js';
+  mountJySerai();
+</script>
+
+<style>
+  .reglages { color-scheme: light; }
+  .visuel-grille { display: grid; gap: clamp(2rem, 6vw, 5rem); }
+  .visuel-grille > * { min-width: 0; }
+  @media (min-width: 860px) {
+    .visuel-grille { grid-template-columns: minmax(0, 32rem) minmax(0, 24rem); justify-content: center; align-items: center; }
+  }
+  /* l'aperçu entier reste visible sans défiler, même au format statut */
+  .scene { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; border-radius: 6px; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(42, 24, 16, 0.9); }
+  .scene canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(82vh, 46rem); }
+  .scene-arche { position: absolute; }
+  .scene-ajout {
+    position: absolute; inset: 0; width: 100%; border: 0; background: none; color: var(--champagne); cursor: pointer;
+    font: 600 clamp(1rem, 0.9rem + 0.5vw, 1.2rem) / 1.2 var(--f-texte);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; padding: 0 0.5rem 18%;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0; transition: color 0.3s;
+  }
+  .scene-ajout[hidden] { display: none; }
+  .scene-ajout svg { width: 3.4rem; height: 3.4rem; color: var(--or-vif); transition: transform 0.4s var(--doux); }
+  .scene-ajout:hover { color: #fff8ec; }
+  .scene-ajout:hover svg { transform: scale(1.06); }
+  .scene-prise { position: absolute; inset: 0; cursor: grab; touch-action: none; border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+  .scene-prise:active { cursor: grabbing; }
+  .papier .scene :focus-visible { outline: 3px solid var(--or-vif); outline-offset: -8px; border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+
+  .etiquette { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.6rem; display: block; }
+  .aide { color: var(--encre-douce); }
+  .zoom { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--terracotta-fonce); cursor: pointer; }
+  .reglages-photo { margin-top: 1rem; }
+  .formats { border: 0; padding: 0; margin-inline: 0; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .format { display: flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; padding: 0.5rem 1.1rem 0.5rem 0.9rem; border: 1px solid rgba(42, 24, 16, 0.2); border-radius: var(--rayon); cursor: pointer; transition: border-color 0.3s, background-color 0.3s; }
+  .format input { accent-color: var(--terracotta-fonce); width: 1.1rem; height: 1.1rem; margin: 0; }
+  .format:has(input:checked) { border-color: var(--terracotta); background: rgba(192, 92, 51, 0.07); }
+  .format:hover { border-color: rgba(154, 69, 38, 0.6); }
+  .envoyer .btn { min-height: 2.9rem; }
+  .envoyer-plus { margin-top: 0.8rem; }
+  .envoyer-aide { margin-top: 1rem; }
+  .papier .etat { color: var(--terracotta-fonce); font-size: 1.5rem; margin-top: 1rem; }
+  .etat:empty { display: none; }
+
+  .apercu { border: 0; padding: 1.2rem; max-width: min(92vw, 30rem); max-height: 94vh; background: var(--nuit); color: var(--champagne); border-radius: 10px; text-align: center; }
+  .apercu::backdrop { background: rgba(22, 12, 8, 0.8); }
+  .apercu img { margin: 0 auto 1rem; max-height: 68vh; width: auto; -webkit-touch-callout: default; }
+</style>

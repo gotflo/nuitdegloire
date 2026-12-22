@@ -35,6 +35,7 @@ final class Compteur
         '/covoiturage' => 'Venir ensemble (covoiturage)',
         '/mon-covoiturage' => 'Mon covoiturage',
         '/inviter' => "Inviter quelqu'un",
+        '/jy-serai' => "J'y serai",
         '/temoignages' => 'Témoignages',
         '/faire-un-don' => 'Faire un don',
         '/photos' => 'Album photo',

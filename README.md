@@ -34,6 +34,7 @@ La Nuit de Gloire est le nom que porte cette année la Traversée, la nuit du 31
 | Itinéraire | `/comment-se-rendre` | La carte dessinée du centre-ville, le stationnement, l'autobus, le covoiturage |
 | Venir ensemble | `/covoiturage` | Le covoiturage : offrir des places dans sa voiture, ou en réserver une près de chez soi (chacun reçoit les coordonnées de l'autre par courriel) |
 | Inviter quelqu'un | `/inviter` | Une invitation au prénom de la personne, à envoyer par lien ou en image |
+| J'y serai | `/jy-serai` | La photo de la personne dans le visuel de la soirée, à enregistrer ou à partager |
 | Témoignages | `/temoignages` | Un formulaire pour raconter ce que Dieu a fait cette année (envoyé à l'équipe, jamais publié sans accord) |
 | Faire un don | `/faire-un-don` | Le don en ligne par PayPal, carte acceptée sans compte, en dollars canadiens |
 | Album photo | `/photos` | Le lien vers l'album de la soirée, ajouté après le 31 sans reconstruire le site |
@@ -50,6 +51,7 @@ Les adresses sont fixes (elles comptent pour le référencement). Les noms affic
 - **La louange en fond** derrière le logo, en haut de l'accueil : une assemblée qui loue, les mains levées, en boucle et au ralenti, aux couleurs de la soirée.
 - **Le compte à rebours** jusqu'à l'ouverture des portes.
 - **L'invitation personnelle.** Un lien comme `/?pour=Marie&de=Paul` affiche un mot écrit à la main sur l'accueil. La page Inviter prépare aussi une image à envoyer.
+- **Le visuel J'y serai.** Chacun met sa photo dans l'arche de minuit, au format publication ou statut. La photo ne quitte pas son appareil.
 - **Le verset pour 2027.** La page s'ouvre à minuit et se recharge seule au bon moment.
 - **Une nuit de joie.** Une courte vidéo en fond, faite à partir des photos de nos cultes.
 - **La carte dessinée** du centre-ville de Chicoutimi, tirée d'OpenStreetMap.
