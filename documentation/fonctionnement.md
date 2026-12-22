@@ -65,7 +65,7 @@ Page `/jy-serai`, code `src/scripts/jy-serai.js`.
 - La personne choisit une photo, la place dans l'arche (glisser, pincer, curseur ou touches fléchées) et ajoute son prénom si elle veut.
 - Deux formats : publication (2160 x 2700) et statut (2160 x 3840, 4K). L'aperçu est dessiné en 1080 de large, puis l'image à garder est redessinée deux fois plus grande (`ECHELLE_IMAGE`). Les mesures sont dans `FORMATS`, en haut du script.
 - Tout est dessiné dans le navigateur (canvas) : **la photo n'est jamais envoyée au serveur**.
-- **Partager** ouvre le partage natif du téléphone avec l'image et le message (seulement si l'appareil sait partager une image). WhatsApp, Texto, Courriel et Messenger marchent comme sur la page Inviter : ces liens portent le message seul, l'image se joint à la main.
+- **Partager** ouvre le partage natif du téléphone avec l'image et le message : WhatsApp, Messenger, textos, courriel et les autres applications. Le bouton n'apparaît que si l'appareil sait partager une image ; sinon, il reste **Enregistrer l'image**.
 - **Enregistrer** télécharge l'image. Sur iPhone, il ouvre le menu de partage, où « Enregistrer l'image » la range dans Photos. Dans les navigateurs de Facebook, Messenger et Instagram, qui bloquent les téléchargements, l'image s'affiche pour être gardée d'un appui long.
 - Le titre suit la soirée : « J'y serai », puis « J'y suis », puis « J'y étais ».
 

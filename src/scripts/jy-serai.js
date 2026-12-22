@@ -144,7 +144,6 @@ export function mountJySerai() {
     image = null;
     dire('');
     clearTimeout(minuterie);
-    majLiens();
     if (tout) preparer(); else if (!demande) demande = requestAnimationFrame(dessiner);
     if (photo) minuterie = setTimeout(() => { fabriquer().catch(() => {}); }, 450);
   }
@@ -305,20 +304,8 @@ export function mountJySerai() {
   if (partageable(new File([''], 'essai.jpg', { type: 'image/jpeg' }))) {
     btnPartager.hidden = false;
     $('aide-partage').hidden = false;
+    $('aide-image').hidden = true;
   }
-
-  // Les mêmes envois que sur la page Inviter : ces liens portent le message, pas l'image.
-  const liens = Object.fromEntries([...racine.querySelectorAll('[data-lien]')].map((a) => [a.dataset.lien, a]));
-  const majLiens = () => {
-    const t = encodeURIComponent(message());
-    liens.whatsapp.href = `https://wa.me/?text=${t}`;
-    liens.sms.href = `sms:?&body=${t}`;
-    liens.courriel.href = `mailto:?subject=${encodeURIComponent(`${TITRES[phase()]} : Nuit de Gloire, le 31 décembre`)}&body=${t}`;
-    liens.messenger.href = `fb-messenger://share/?link=${encodeURIComponent(LIEN)}`;
-  };
-  // Messenger : seulement sur téléphone, où l'application peut s'ouvrir.
-  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) liens.messenger.hidden = false;
-  Object.values(liens).forEach((a) => a.addEventListener('click', () => dire('merci de faire briller la lampe !')));
 
   async function partager(donnees, merci) {
     try {
@@ -362,11 +349,6 @@ export function mountJySerai() {
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       dire('image enregistrée, tu peux la mettre en statut');
     } catch { dire("l'image n'a pas pu être créée sur cet appareil"); }
-  });
-
-  $('copier').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(message()); dire('message copié, colle-le où tu veux'); }
-    catch { dire('copie impossible ici'); }
   });
 
   // ---------- Départ ----------

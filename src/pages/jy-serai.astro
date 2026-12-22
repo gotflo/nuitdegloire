@@ -60,16 +60,10 @@ const { label } = page('jyserai');
           <p class="etiquette">L'envoyer</p>
           <div class="actions">
             <button type="button" class="btn" data-partager hidden>Partager</button>
-            <a class="btn" data-lien="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn-trait" data-lien="sms" href="#">Texto</a>
-            <a class="btn btn-trait" data-lien="courriel" href="#">Courriel</a>
-            <a class="btn btn-trait" data-lien="messenger" href="#" target="_blank" rel="noopener" hidden>Messenger</a>
-          </div>
-          <div class="actions envoyer-plus">
-            <button type="button" class="btn btn-trait" data-copier>Copier le message</button>
             <button type="button" class="btn btn-trait" data-enregistrer>Enregistrer l'image</button>
           </div>
-          <p class="petit aide envoyer-aide"><span data-aide-partage hidden>Partager envoie ton image avec le message. </span>WhatsApp, Texto et Courriel ouvrent le message déjà écrit : enregistre ton image et joins-la.</p>
+          <p class="petit aide envoyer-aide" data-aide-partage hidden>Partager ouvre WhatsApp, Messenger, tes textos et tes autres applications, avec ton image et le message déjà écrit.</p>
+          <p class="petit aide envoyer-aide" data-aide-image>Enregistre l'image, puis envoie-la à tes proches ou mets-la en statut.</p>
         </div>
 
         <p class="etat main" data-etat aria-live="polite"></p>
@@ -124,7 +118,6 @@ const { label } = page('jyserai');
   .format:has(input:checked) { border-color: var(--terracotta); background: rgba(192, 92, 51, 0.07); }
   .format:hover { border-color: rgba(154, 69, 38, 0.6); }
   .envoyer .btn { min-height: 2.9rem; }
-  .envoyer-plus { margin-top: 0.8rem; }
   .envoyer-aide { margin-top: 1rem; }
   .papier .etat { color: var(--terracotta-fonce); font-size: 1.5rem; margin-top: 1rem; }
   .etat:empty { display: none; }
